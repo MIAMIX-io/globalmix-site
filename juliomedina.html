@@ -84,12 +84,89 @@ blockquote{margin:30px 0 0;font:italic 400 20px/1.5 var(--serif);color:var(--bg)
 .years{display:flex;gap:60px;flex-wrap:wrap;margin:30px 0 40px}.years b{display:block;font:400 64px/1 var(--serif);color:var(--gold)}.years span{display:block;max-width:300px;margin-top:10px;color:var(--mute)}
 #phil{background:center/cover url(images/julio/PHOTO-2026-10-PAST.jpg);padding:150px 0}
 #phil h2{font-style:italic;max-width:560px;font-size:clamp(30px,4.2vw,44px)}#phil p{max-width:480px;color:var(--mute)}
-.show{position:relative;max-width:520px;margin:40px auto 0}
-.stage{position:relative;aspect-ratio:4/5;background:var(--k);overflow:hidden;cursor:zoom-in;box-shadow:12px 12px 0 rgba(0,0,0,.12);outline:1px solid var(--gold);outline-offset:-1px}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
-.stage img.on{opacity:1}
-.nv{position:absolute;top:calc(50% - 20px);width:40px;height:40px;border:1px solid var(--gold);background:rgba(14,12,12,.55);color:var(--iv);font-size:24px;line-height:1;cursor:pointer;transition:.25s}
-.nv:hover,.nv:focus-visible{background:var(--gold);color:var(--k);outline:0}.pv{left:10px}.nx{right:10px}
+
+/* Photo Gallery Carousel (3-in-a-row Center Focus + Slow Transparent Gradient Fade Out) */
+#galeria h2{text-align:center}
+.show{
+  position:relative;
+  max-width:1040px;
+  margin:36px auto 0;
+}
+.show-vp{
+  position:relative;
+  /* Slow, wide transparent gradient fading out smoothly toward both left and right edges */
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 7%,rgba(0,0,0,.55) 18%,#000 32%,#000 68%,rgba(0,0,0,.55) 82%,rgba(0,0,0,.15) 93%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 7%,rgba(0,0,0,.55) 18%,#000 32%,#000 68%,rgba(0,0,0,.55) 82%,rgba(0,0,0,.15) 93%,transparent 100%);
+}
+.show-track{
+  display:flex;
+  align-items:center;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  padding:18px 0 28px;
+}
+.show-track::-webkit-scrollbar{display:none}
+.show-track:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.g-sl{
+  flex:0 0 33.3333%;
+  width:33.3333%;
+  max-width:33.3333%;
+  box-sizing:border-box;
+  scroll-snap-align:center;
+  scroll-snap-stop:always;
+  padding:0 16px;
+  opacity:.46;
+  transform:scale(.85);
+  transition:transform .5s cubic-bezier(.25,.8,.25,1),opacity .5s ease;
+  cursor:pointer;
+}
+.g-sl.active{
+  opacity:1;
+  transform:scale(1);
+  cursor:zoom-in;
+}
+.g-sl img{
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  background:var(--k);
+  outline:1px solid rgba(184,151,90,.45);
+  outline-offset:-1px;
+  box-shadow:0 10px 24px rgba(14,12,12,.14);
+  transition:box-shadow .5s ease,outline-color .5s ease;
+}
+.g-sl.active img{
+  outline-color:var(--gold);
+  box-shadow:12px 12px 0 rgba(14,12,12,.14);
+}
+.show-ctl{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:6px;
+}
+.show-ctl .dots{margin:0}
+.show-ctl .ar{
+  width:40px;
+  height:40px;
+  border:1px solid var(--gold);
+  background:none;
+  color:var(--bg);
+  font-size:22px;
+  line-height:1;
+  cursor:pointer;
+  transition:.25s;
+}
+.show-ctl .ar:hover,.show-ctl .ar:focus-visible{
+  background:var(--gold);
+  color:var(--k);
+  outline:0;
+}
+
 .dots{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:20px}
 .dots button{width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;position:relative}
 .dots button::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid var(--bg);transition:.3s}
@@ -139,7 +216,20 @@ footer{padding:28px;text-align:center;font-size:12px;color:var(--mute);border-to
 #podcast .close .sub{font:italic 400 18px var(--serif);color:#E4DACB;margin-top:8px}
 @media(max-width:780px){.card{flex-basis:calc(25% - 14px);min-width:78px;padding:12px 2px}.card b{font-size:14px}.card i,.card u{font-size:13px}}
 @media(max-width:780px){section{padding:80px 0}.two,.story,.book{grid-template-columns:1fr;gap:40px}.book .cover{max-width:230px}#top .ph{inset:0;opacity:.45}nav div{gap:18px}nav b{display:none}.frame{margin-right:16px}.frame::before{right:0}}
-@media(max-width:780px){.nv{opacity:.85}}
+@media(max-width:780px){
+  #galeria .wrap{padding:0}
+  #galeria h2,#galeria .ig{padding:0 28px}
+  .show-vp{
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.2) 6%,rgba(0,0,0,.6) 15%,#000 26%,#000 74%,rgba(0,0,0,.6) 85%,rgba(0,0,0,.2) 94%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.2) 6%,rgba(0,0,0,.6) 15%,#000 26%,#000 74%,rgba(0,0,0,.6) 85%,rgba(0,0,0,.2) 94%,transparent 100%);
+  }
+  .g-sl{
+    flex:0 0 68%;
+    width:68%;
+    max-width:68%;
+    padding:0 10px;
+  }
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
 /* Podcast readability */
 #podcast .copy p{color:#2B2622;font-weight:400;font-size:18px;line-height:1.8}
@@ -461,9 +551,20 @@ a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:
 
 <section id="galeria" class="light"><div class="wrap"><h2>Gallery</h2>
 <div class="show" id="show" aria-roledescription="carousel" aria-label="Photo gallery">
-<div class="stage"><img src="images/julio/PHOTO-2026-10-31-20-11-11_upscale.jpg" alt="Me on ocean drive" style="object-position:center 20%" class="on"><img src="images/julio/PHOTO-2026-10-31-20-11-12%208_upscale.jpg" alt="Me seated in a classic car at night" style="object-position:55% 30%"><img src="images/julio/PHOTO-2026-10-BLAZER_upscale.jpg" alt="Me in a black blazer under warm light" style="object-position:center 25%"><img src="images/julio/PHOTO-2026-10-31-20-11-12_upscale.jpg" alt="Me in a black leather jacket beside a car" style="object-position:center 25%"><img src="images/julio/PHOTO-2026-10-31-20-11-14 2_upscale.jpg" alt="Me in suit on couch" style="object-position:28% 25%"><img src="images/julio/PHOTO-2026-10-31-20-11-13%204_upscale.jpg" alt="Me reading among old books" style="object-position:center 25%"><img src="images/julio/PHOTO-2026-10-31-20-11-13 7_upscale.jpg" alt="black suit" style="object-position:center 25%"><img src="images/julio/PHOTO-2026-10-31-20-11-13%206_upscale.jpg" alt="Me with a cap and glasses" style="object-position:center 25%"></div>
-<button class="nv pv" aria-label="Previous photo">‹</button><button class="nv nx" aria-label="Next photo">›</button>
-<div class="dots"><button aria-label="Photo 1"></button><button aria-label="Photo 2"></button><button aria-label="Photo 3"></button><button aria-label="Photo 4"></button><button aria-label="Photo 5"></button><button aria-label="Photo 6"></button><button aria-label="Photo 7"></button><button aria-label="Photo 8"></button><button aria-label="Photo 9"></button></div></div>
+<div class="show-vp">
+<div class="show-track" tabindex="0">
+<div class="g-sl"><img src="images/julio/PHOTO-2026-10-31-20-11-11_upscale.jpg" alt="Me on ocean drive" style="object-position:center 20%"></div>
+<div class="g-sl"><img src="images/julio/PHOTO-2026-10-31-20-11-12%208_upscale.jpg" alt="Me seated in a classic car at night" style="object-position:55% 30%"></div>
+<div class="g-sl"><img src="images/julio/PHOTO-2026-10-BLAZER_upscale.jpg" alt="Me in a black blazer under warm light" style="object-position:center 25%"></div>
+<div class="g-sl"><img src="images/julio/PHOTO-2026-10-31-20-11-12_upscale.jpg" alt="Me in a black leather jacket beside a car" style="object-position:center 25%"></div>
+<div class="g-sl"><img src="images/julio/PHOTO-2026-10-31-20-11-14 2_upscale.jpg" alt="Me in suit on couch" style="object-position:28% 25%"></div>
+<div class="g-sl"><img src="images/julio/PHOTO-2026-10-31-20-11-13%204_upscale.jpg" alt="Me reading among old books" style="object-position:center 25%"></div>
+<div class="g-sl"><img src="images/julio/PHOTO-2026-10-31-20-11-13 7_upscale.jpg" alt="black suit" style="object-position:center 25%"></div>
+<div class="g-sl"><img src="images/julio/PHOTO-2026-10-31-20-11-13%206_upscale.jpg" alt="Me with a cap and glasses" style="object-position:center 25%"></div>
+</div>
+</div>
+<div class="show-ctl"><button class="ar pv" aria-label="Previous photo">‹</button><div class="dots"></div><button class="ar nx" aria-label="Next photo">›</button></div>
+</div>
 <div class="ig" id="ig" data-feed="https://feeds.behold.so/NgqtlRSEtbkA8yBTNUpx" data-max="9">
 <hr class="rule" style="margin:0 auto 40px">
 <p class="small" style="margin:0">On Instagram</p>
@@ -595,17 +696,156 @@ if(!reduce)setInterval(tick,EVERY);
 })();
 </script>
 <script>
-const d=document.getElementById('lb'),im=d.querySelector('img'),sh=document.getElementById('show'),
-sl=[...sh.querySelectorAll('.stage img')],dots=[...sh.querySelectorAll('.dots button')].slice(0,sl.length);
-let cur=0,timer;
-function go(n){sl[cur].classList.remove('on');if(dots[cur])dots[cur].classList.remove('on');cur=(n+sl.length)%sl.length;sl[cur].classList.add('on');if(dots[cur])dots[cur].classList.add('on')}
-function play(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>go(cur+1),4500)}
-dots.forEach((b,i)=>b.onclick=()=>{go(i);play()});if(dots[0])dots[0].classList.add('on');
-sh.querySelector('.pv').onclick=()=>{go(cur-1);play()};sh.querySelector('.nx').onclick=()=>{go(cur+1);play()};
-sh.querySelector('.stage').onclick=()=>{im.src=sl[cur].src;im.alt=sl[cur].alt;clearInterval(timer);d.showModal()};
-d.onclick=e=>{if(e.target!==im)d.close()};d.onclose=play;
-sh.onmouseenter=()=>clearInterval(timer);sh.onmouseleave=()=>{if(!d.open)play()};
+(()=>{
+const d=document.getElementById('lb'),im=d.querySelector('img'),box=document.getElementById('show');
+if(!box)return;
+const tr=box.querySelector('.show-track'),orig=[...tr.children],ctl=box.querySelector('.show-ctl'),dots=ctl.querySelector('.dots');
+const count=orig.length;
+if(!count)return;
+if(count<2){
+  orig[0].classList.add('active');
+  ctl.style.display='none';
+  orig[0].onclick=()=>{const g=orig[0].querySelector('img');im.src=g.src;im.alt=g.alt;d.showModal()};
+  d.onclick=e=>{if(e.target!==im)d.close()};
+  return;
+}
+
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const makeClone=node=>{
+  const cl=node.cloneNode(true);
+  cl.setAttribute('aria-hidden','true');
+  return cl;
+};
+orig.map(makeClone).forEach(cl=>tr.insertBefore(cl,orig[0]));
+orig.map(makeClone).forEach(cl=>tr.appendChild(cl));
+
+const slides=[...tr.children]; // 3 * count slides for seamless full-circle loop
+const midStart=count;          // First real photo
+
+// Dynamically build exact number of pagination dots matching photo count
+orig.forEach((_,i)=>{
+  const b=document.createElement('button');
+  b.setAttribute('aria-label','Photo '+(i+1));
+  b.onclick=()=>{
+    const cur=centeredIdx();
+    const curReal=((cur%count)+count)%count;
+    let diff=i-curReal;
+    if(diff>count/2)diff-=count;
+    if(diff<-count/2)diff+=count;
+    scrollToSlide(cur+diff,true);
+    play();
+  };
+  dots.appendChild(b);
+});
+const bs=[...dots.children];
+
+function targetLeft(idx){
+  const el=slides[idx];
+  return el?el.offsetLeft-(tr.clientWidth-el.offsetWidth)/2:0;
+}
+function centeredIdx(){
+  const center=tr.scrollLeft+tr.clientWidth/2;
+  let best=midStart,minDist=Infinity;
+  for(let i=0;i<slides.length;i++){
+    const dist=Math.abs(slides[i].offsetLeft+slides[i].offsetWidth/2-center);
+    if(dist<minDist){minDist=dist;best=i}
+  }
+  return best;
+}
+function updateActive(idx){
+  const r=((idx%count)+count)%count;
+  slides.forEach((s,i)=>s.classList.toggle('active',i===idx));
+  bs.forEach((b,j)=>b.classList.toggle('on',j===r));
+}
+function jumpInstantly(idx){
+  tr.style.scrollSnapType='none';
+  tr.style.scrollBehavior='auto';
+  slides.forEach(s=>s.style.transition='none');
+  tr.scrollLeft=targetLeft(idx);
+  updateActive(idx);
+  void tr.offsetHeight;
+  requestAnimationFrame(()=>{
+    tr.style.scrollSnapType='x mandatory';
+    tr.style.scrollBehavior='';
+    slides.forEach(s=>s.style.transition='');
+  });
+}
+function scrollToSlide(idx,smooth){
+  if(!smooth||reduce){jumpInstantly(idx);return}
+  tr.scrollTo({left:targetLeft(idx),behavior:'smooth'});
+}
+
+// Clicking a side photo glides it to center; clicking the centered photo opens the lightbox
+slides.forEach((s,i)=>{
+  s.addEventListener('click',()=>{
+    const cur=centeredIdx();
+    if(i!==cur){
+      scrollToSlide(i,true);
+      play();
+    }else{
+      const g=s.querySelector('img');
+      im.src=g.src;
+      im.alt=g.alt;
+      pause();
+      d.showModal();
+    }
+  });
+});
+
+d.onclick=e=>{if(e.target!==im)d.close()};
+
+requestAnimationFrame(()=>jumpInstantly(midStart));
+window.addEventListener('resize',()=>jumpInstantly(centeredIdx()));
+
+let settleTimer;
+function normalizeLoop(){
+  const idx=centeredIdx();
+  if(idx<count)jumpInstantly(idx+count);
+  else if(idx>=count*2)jumpInstantly(idx-count);
+  else updateActive(idx);
+}
+tr.addEventListener('scroll',()=>{
+  updateActive(centeredIdx());
+  clearTimeout(settleTimer);
+  settleTimer=setTimeout(normalizeLoop,150);
+},{passive:true});
+if('onscrollend' in window){
+  tr.addEventListener('scrollend',()=>{clearTimeout(settleTimer);normalizeLoop()},{passive:true});
+}
+
+function step(dir){
+  let cur=centeredIdx();
+  if(cur<=1&&dir<0){cur+=count;jumpInstantly(cur)}
+  else if(cur>=slides.length-2&&dir>0){cur-=count;jumpInstantly(cur)}
+  requestAnimationFrame(()=>scrollToSlide(cur+dir,true));
+}
+ctl.querySelector('.pv').onclick=()=>{step(-1);play()};
+ctl.querySelector('.nx').onclick=()=>{step(1);play()};
+
+let autoTimer,inView=true;
+function play(){
+  clearInterval(autoTimer);
+  if(reduce||d.open)return;
+  autoTimer=setInterval(()=>{
+    if(document.hidden||!inView||d.open)return;
+    step(1);
+  },4500);
+}
+function pause(){clearInterval(autoTimer)}
+
+d.onclose=play;
+box.addEventListener('mouseenter',pause);
+box.addEventListener('mouseleave',()=>{if(!d.open)play()});
+box.addEventListener('touchstart',pause,{passive:true});
+box.addEventListener('touchend',()=>{if(!d.open)play()},{passive:true});
+box.addEventListener('focusin',pause);
+box.addEventListener('focusout',()=>{if(!d.open)play()});
+
+if('IntersectionObserver' in window){
+  new IntersectionObserver(e=>{inView=e[0].isIntersecting},{threshold:.25}).observe(box);
+}
 play();
+})();
 </script>
 <script>
 document.querySelectorAll('.card').forEach(c=>{
