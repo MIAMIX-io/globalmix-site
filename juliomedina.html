@@ -216,7 +216,7 @@ footer{padding:28px;text-align:center;font-size:12px;color:var(--mute);border-to
 .card b.long{font-size:15px}
 @media(max-width:780px){.card b.mid{font-size:11.5px}.card b.long{font-size:10.5px}}
 
-/* Episodes carousel (Dark Subsection) */
+/* Episodes carousel (Dark Subsection, 3-in-a-row Center Focus + Edge Gradient Fade) */
 #podcast{padding-bottom:0}
 .eps-band{
   margin-top:90px;
@@ -227,23 +227,93 @@ footer{padding:28px;text-align:center;font-size:12px;color:var(--mute);border-to
 }
 .wine #podcast .eps-band .small,#podcast .eps-band .small{color:var(--gold)}
 .eps-h{font:400 clamp(28px,5vw,38px)/1.2 var(--serif);color:var(--iv);text-align:center;margin:10px 0 0}
-.eps{max-width:520px;margin:40px auto 0}
-.eps-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.eps{
+  position:relative;
+  max-width:1040px;
+  margin:44px auto 0;
+}
+.eps-vp{
+  position:relative;
+  /* Smooth gradient fade-out on left and right edges with full visibility in the center */
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.3) 8%,#000 24%,#000 76%,rgba(0,0,0,.3) 92%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.3) 8%,#000 24%,#000 76%,rgba(0,0,0,.3) 92%,transparent 100%);
+}
+.eps-track{
+  display:flex;
+  align-items:flex-start;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  padding:18px 0 24px;
+}
 .eps-track::-webkit-scrollbar{display:none}
 .eps-track:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-.ep{flex:0 0 100%;width:100%;max-width:100%;box-sizing:border-box;scroll-snap-align:center;scroll-snap-stop:always;padding:0 14px 16px}
+/* 3 episodes visible in a row on desktop/tablet */
+.ep{
+  flex:0 0 33.3333%;
+  width:33.3333%;
+  max-width:33.3333%;
+  box-sizing:border-box;
+  scroll-snap-align:center;
+  scroll-snap-stop:always;
+  padding:0 18px;
+  opacity:.42;
+  transform:scale(.86);
+  filter:brightness(.72);
+  transition:transform .45s cubic-bezier(.25,.8,.25,1),opacity .45s ease,filter .45s ease;
+  cursor:pointer;
+}
+.ep.active{
+  opacity:1;
+  transform:scale(1);
+  filter:brightness(1);
+  cursor:default;
+}
 .ep-cv{position:relative}
-.ep-cv img{width:100%;aspect-ratio:1;object-fit:cover;outline:1px solid var(--gold);outline-offset:-1px;box-shadow:12px 12px 0 rgba(0,0,0,.45)}
-.badge{display:inline-block;margin:0 0 16px;padding:6px 12px;border:1px solid var(--gold);color:var(--gold);font:500 10px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase}
-.ep-meta{text-align:center;margin-top:30px}
+.ep-cv img{
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  outline:1px solid rgba(184,151,90,.45);
+  outline-offset:-1px;
+  box-shadow:0 10px 26px rgba(0,0,0,.45);
+  transition:box-shadow .45s ease,outline-color .45s ease;
+}
+.ep.active .ep-cv img{
+  outline-color:var(--gold);
+  box-shadow:12px 12px 0 rgba(0,0,0,.55),0 0 32px rgba(184,151,90,.16);
+}
+.badge{display:inline-block;margin:0 0 14px;padding:6px 12px;border:1px solid var(--gold);color:var(--gold);font:500 10px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.ep-meta{
+  text-align:center;
+  margin-top:26px;
+  opacity:.55;
+  transition:opacity .45s ease;
+}
+.ep.active .ep-meta{opacity:1}
 .ep-n{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0}
-.ep-t{font:400 clamp(24px,4vw,30px)/1.25 var(--serif);color:var(--iv);margin:8px 0 10px}
-.ep-d{font:400 15px/1.7 var(--sans);color:var(--mute);margin:0 auto;max-width:400px}
-.plats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
-.plat{padding:12px 16px;border:1px solid var(--gold);color:var(--iv);font:500 12px/1.3 var(--sans);letter-spacing:.06em;text-decoration:none;transition:.25s}
+.ep-t{font:400 clamp(22px,3vw,28px)/1.25 var(--serif);color:var(--iv);margin:8px 0 10px}
+.ep-d{font:400 14.5px/1.65 var(--sans);color:var(--mute);margin:0 auto;max-width:320px}
+.plats{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin-top:20px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .35s ease;
+}
+.ep.active .plats{
+  opacity:1;
+  pointer-events:auto;
+}
+.plat{padding:10px 13px;border:1px solid var(--gold);color:var(--iv);font:500 11.5px/1.3 var(--sans);letter-spacing:.05em;text-decoration:none;transition:.25s}
 a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:0}
 .plat.off{border:1px dashed rgba(184,151,90,.35);color:rgba(185,176,164,.5);cursor:default}
-.eps-ctl{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px}
+.eps-ctl{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
 .eps-ctl .dots{margin:0}
 .eps-ctl .dots button::after{border-color:var(--gold)}
 .eps-ctl .dots button.on::after{background:var(--gold)}
@@ -251,8 +321,21 @@ a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:
 .eps-ctl .ar:hover,.eps-ctl .ar:focus-visible{background:var(--gold);color:var(--k);outline:0}
 @media(max-width:780px){
   .eps-band{margin-top:64px;padding:70px 0 80px}
-  .plats{gap:8px}
-  .plat{padding:11px 12px;font-size:11.5px;letter-spacing:.02em}
+  .eps-band .wrap{padding:0}
+  .eps-band .small,.eps-band .eps-h{padding:0 28px}
+  .eps-vp{
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 7%,#000 20%,#000 80%,rgba(0,0,0,.35) 93%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 7%,#000 20%,#000 80%,rgba(0,0,0,.35) 93%,transparent 100%);
+  }
+  /* Center slide prominently framed while left & right neighbor episodes peek in with side gradient fade */
+  .ep{
+    flex:0 0 68%;
+    width:68%;
+    max-width:68%;
+    padding:0 10px;
+  }
+  .plats{gap:7px}
+  .plat{padding:9px 11px;font-size:11px;letter-spacing:.02em}
 }
 
 /* Tablet portrait: photo on top, text below (like phone, shorter photo) */
@@ -347,6 +430,7 @@ a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:
 <p class="small" style="text-align:center;margin:0">Listen</p>
 <h3 class="eps-h">Latest episodes</h3>
 <div class="eps" id="eps" aria-roledescription="carousel" aria-label="Podcast episodes">
+<div class="eps-vp">
 <div class="eps-track" tabindex="0">
 <article class="ep" data-apple="" data-spotify="" data-youtube="">
 <div class="ep-cv"><img src="images/julio/2026-12-27-44.jpeg" alt="7 Values podcast cover art"></div>
@@ -360,6 +444,7 @@ a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:
 <div class="ep-cv"><img src="images/julio/2026-12-27-44.jpeg" alt="7 Values podcast cover art"></div>
 <div class="ep-meta"><span class="badge">Coming soon</span><p class="ep-n">Episode 03</p><h3 class="ep-t">The third card</h3><p class="ep-d">A new conversation is on its way. Follow along on Apple, Spotify, and YouTube.</p></div>
 </article>
+</div>
 </div>
 <div class="eps-ctl"><button class="ar pv" aria-label="Previous episode">‹</button><div class="dots"></div><button class="ar nx" aria-label="Next episode">›</button></div>
 </div>
@@ -536,7 +621,9 @@ const tr=box.querySelector('.eps-track'),orig=[...tr.children],ctl=box.querySele
 const count=orig.length;
 const P=[['apple','Apple Podcasts'],['spotify','Spotify'],['youtube','YouTube']];
 
-orig.forEach(ep=>{
+// Populate platform buttons on original episodes before cloning
+orig.forEach((ep,idx)=>{
+  ep.dataset.real=idx;
   const w=document.createElement('div');w.className='plats';let any=false;
   P.forEach(([k,label])=>{
     const u=(ep.dataset[k]||'').trim();
@@ -547,92 +634,149 @@ orig.forEach(ep=>{
   if(any){const b=ep.querySelector('.badge');if(b)b.remove()}
 });
 
-if(count<2){ctl.style.display='none';return}
+if(count<2){
+  if(orig[0])orig[0].classList.add('active');
+  ctl.style.display='none';
+  return;
+}
 
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+// Clone a full set before and after: [Set A (0..2), Real Set B (3..5), Set C (6..8)]
+// Because 3 cards are visible simultaneously, 3 clones on each side guarantee both left & right neighbors exist at every wrap point.
+const makeClone=node=>{
+  const cl=node.cloneNode(true);
+  cl.setAttribute('aria-hidden','true');
+  cl.querySelectorAll('a,button').forEach(el=>el.tabIndex=-1);
+  return cl;
+};
+const beforeClones=orig.map(makeClone);
+const afterClones=orig.map(makeClone);
+beforeClones.forEach(cl=>tr.insertBefore(cl,orig[0]));
+afterClones.forEach(cl=>tr.appendChild(cl));
+
+const slides=[...tr.children]; // Total: 3 * count (9 slides for 3 episodes)
+const midStart=count;          // Index 3 is real Episode 01
+
+// Build pagination dots for the real episodes
 orig.forEach((_,i)=>{
   const b=document.createElement('button');
   b.setAttribute('aria-label','Episode '+(i+1));
-  b.onclick=()=>{goTo(i+1);play()};
+  b.onclick=()=>{
+    const cur=centeredIdx();
+    const curReal=((cur%count)+count)%count;
+    let diff=i-curReal;
+    if(diff>count/2)diff-=count;
+    if(diff<-count/2)diff+=count;
+    scrollToSlide(cur+diff,true);
+    play();
+  };
   dots.appendChild(b);
 });
 const bs=[...dots.children];
 
-// Clone first & last slides for seamless infinite scrolling: [Clone 3, Ep 1, Ep 2, Ep 3, Clone 1]
-const firstClone=orig[0].cloneNode(true);
-const lastClone=orig[count-1].cloneNode(true);
-firstClone.setAttribute('aria-hidden','true');
-lastClone.setAttribute('aria-hidden','true');
-[firstClone,lastClone].forEach(cl=>cl.querySelectorAll('a,button').forEach(el=>el.tabIndex=-1));
-tr.insertBefore(lastClone,orig[0]);
-tr.appendChild(firstClone);
+// Calculate scrollLeft that centers slide `idx` inside the viewport
+function targetLeft(idx){
+  const el=slides[idx];
+  if(!el)return 0;
+  return el.offsetLeft-(tr.clientWidth-el.offsetWidth)/2;
+}
 
-const pos=()=>Math.round(tr.scrollLeft/tr.clientWidth);
-const realIdx=p=>((p-1)%count+count)%count;
+// Find which slide is currently closest to the center of the track viewport
+function centeredIdx(){
+  const center=tr.scrollLeft+tr.clientWidth/2;
+  let best=midStart,minDist=Infinity;
+  for(let i=0;i<slides.length;i++){
+    const c=slides[i].offsetLeft+slides[i].offsetWidth/2;
+    const d=Math.abs(c-center);
+    if(d<minDist){minDist=d;best=i}
+  }
+  return best;
+}
 
-function mark(r){bs.forEach((b,j)=>b.classList.toggle('on',j===r))}
+function updateActive(idx){
+  const r=((idx%count)+count)%count;
+  slides.forEach((s,i)=>s.classList.toggle('active',i===idx));
+  bs.forEach((b,j)=>b.classList.toggle('on',j===r));
+}
 
-function jumpInstantly(p){
+function jumpInstantly(idx){
   tr.style.scrollSnapType='none';
-  tr.scrollLeft=p*tr.clientWidth;
-  requestAnimationFrame(()=>{tr.style.scrollSnapType='x mandatory'});
+  tr.style.scrollBehavior='auto';
+  slides.forEach(s=>s.style.transition='none');
+  tr.scrollLeft=targetLeft(idx);
+  updateActive(idx);
+  // Force reflow before restoring transitions and scroll-snap
+  void tr.offsetHeight;
+  requestAnimationFrame(()=>{
+    tr.style.scrollSnapType='x mandatory';
+    tr.style.scrollBehavior='';
+    slides.forEach(s=>s.style.transition='');
+  });
 }
 
-function goTo(p){
-  const w=tr.clientWidth;
-  if(!w)return;
-  tr.scrollTo({left:p*w,behavior:reduce?'auto':'smooth'});
+function scrollToSlide(idx,smooth){
+  if(!smooth||reduce){jumpInstantly(idx);return}
+  tr.scrollTo({left:targetLeft(idx),behavior:'smooth'});
 }
 
-// Start positioned on Episode 01 (index 1 after lastClone)
-requestAnimationFrame(()=>{jumpInstantly(1);mark(0)});
-window.addEventListener('resize',()=>jumpInstantly(pos()));
+// Clicking a faded left or right side card glides it smoothly into center focus
+slides.forEach((s,i)=>{
+  s.addEventListener('click',e=>{
+    const cur=centeredIdx();
+    if(i!==cur){
+      e.preventDefault();
+      scrollToSlide(i,true);
+      play();
+    }
+  });
+});
+
+// Start with Episode 01 in center focus (Episode 03 peeks on left, Episode 02 peeks on right)
+requestAnimationFrame(()=>jumpInstantly(midStart));
+window.addEventListener('resize',()=>jumpInstantly(centeredIdx()));
 
 let settleTimer;
-function checkLoop(){
-  const w=tr.clientWidth;
-  if(!w)return;
-  const p=Math.round(tr.scrollLeft/w);
-  mark(realIdx(p));
-  if(p===0)jumpInstantly(count);
-  else if(p===count+1)jumpInstantly(1);
+function normalizeLoop(){
+  const idx=centeredIdx();
+  if(idx<count){
+    jumpInstantly(idx+count);
+  }else if(idx>=count*2){
+    jumpInstantly(idx-count);
+  }else{
+    updateActive(idx);
+  }
 }
 
 tr.addEventListener('scroll',()=>{
-  const w=tr.clientWidth;
-  if(w)mark(realIdx(Math.round(tr.scrollLeft/w)));
+  updateActive(centeredIdx());
   clearTimeout(settleTimer);
-  settleTimer=setTimeout(checkLoop,140);
+  settleTimer=setTimeout(normalizeLoop,150);
 },{passive:true});
 
 if('onscrollend' in window){
-  tr.addEventListener('scrollend',()=>{clearTimeout(settleTimer);checkLoop()},{passive:true});
+  tr.addEventListener('scrollend',()=>{clearTimeout(settleTimer);normalizeLoop()},{passive:true});
 }
 
-ctl.querySelector('.pv').onclick=()=>{
-  const p=pos();
-  if(p<=0){jumpInstantly(count);requestAnimationFrame(()=>goTo(count-1))}
-  else goTo(p-1);
-  play();
-};
-ctl.querySelector('.nx').onclick=()=>{
-  const p=pos();
-  if(p>=count+1){jumpInstantly(1);requestAnimationFrame(()=>goTo(2))}
-  else goTo(p+1);
-  play();
-};
+function step(dir){
+  let cur=centeredIdx();
+  // If user clicks rapidly near an outer clone boundary, normalize first so we never run out of track
+  if(cur<=1&&dir<0){cur+=count;jumpInstantly(cur)}
+  else if(cur>=slides.length-2&&dir>0){cur-=count;jumpInstantly(cur)}
+  requestAnimationFrame(()=>scrollToSlide(cur+dir,true));
+}
 
-// Auto-rotate through the 3 episodes, pausing on hover/touch/focus
+ctl.querySelector('.pv').onclick=()=>{step(-1);play()};
+ctl.querySelector('.nx').onclick=()=>{step(1);play()};
+
+// Auto-rotate full circle every 5 seconds, pausing on hover/touch/focus
 let autoTimer,inView=true;
 function play(){
   clearInterval(autoTimer);
   if(reduce)return;
   autoTimer=setInterval(()=>{
     if(document.hidden||!inView)return;
-    const p=pos();
-    if(p>=count+1){jumpInstantly(1);requestAnimationFrame(()=>goTo(2))}
-    else goTo(p+1);
+    step(1);
   },5000);
 }
 function pause(){clearInterval(autoTimer)}
