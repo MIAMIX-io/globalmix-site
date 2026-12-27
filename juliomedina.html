@@ -205,7 +205,7 @@ footer{padding:28px;text-align:center;font-size:12px;color:var(--mute);border-to
   .card .f{padding:12px 2px}
   .card .back{padding:14px 8px;gap:7px}
   .card .back .t{font-size:11.5px}
-    .card .back .d{font-size:11px;line-height:1.4}
+  .card .back .d{font-size:11px;line-height:1.4}
 }
 /* Card rotation */
 .card.swap .in{transform:rotateY(90deg);transition-duration:.35s}
@@ -216,29 +216,45 @@ footer{padding:28px;text-align:center;font-size:12px;color:var(--mute);border-to
 .card b.long{font-size:15px}
 @media(max-width:780px){.card b.mid{font-size:11.5px}.card b.long{font-size:10.5px}}
 
-/* Episodes carousel */
-.eps-h{font:400 clamp(28px,5vw,38px)/1.2 var(--serif);color:var(--k);text-align:center;margin:10px 0 0}
+/* Episodes carousel (Dark Subsection) */
+#podcast{padding-bottom:0}
+.eps-band{
+  margin-top:90px;
+  padding:90px 0 110px;
+  background:radial-gradient(ellipse 80% 50% at 50% 0,rgba(184,151,90,.12),transparent 70%),#141111;
+  border-top:1px solid rgba(184,151,90,.28);
+  color:var(--iv);
+}
+.wine #podcast .eps-band .small,#podcast .eps-band .small{color:var(--gold)}
+.eps-h{font:400 clamp(28px,5vw,38px)/1.2 var(--serif);color:var(--iv);text-align:center;margin:10px 0 0}
 .eps{max-width:520px;margin:40px auto 0}
 .eps-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .eps-track::-webkit-scrollbar{display:none}
 .eps-track:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-.ep{flex:0 0 100%;width:100%;max-width:100%;box-sizing:border-box;scroll-snap-align:center;padding:0 14px 16px}
+.ep{flex:0 0 100%;width:100%;max-width:100%;box-sizing:border-box;scroll-snap-align:center;scroll-snap-stop:always;padding:0 14px 16px}
 .ep-cv{position:relative}
-.ep-cv img{width:100%;aspect-ratio:1;object-fit:cover;outline:1px solid var(--gold);outline-offset:-1px;box-shadow:12px 12px 0 rgba(0,0,0,.12)}
-.badge{display:inline-block;margin:0 0 16px;padding:6px 12px;border:1px solid var(--gold);color:#8a6d3b;font:500 10px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.ep-cv img{width:100%;aspect-ratio:1;object-fit:cover;outline:1px solid var(--gold);outline-offset:-1px;box-shadow:12px 12px 0 rgba(0,0,0,.45)}
+.badge{display:inline-block;margin:0 0 16px;padding:6px 12px;border:1px solid var(--gold);color:var(--gold);font:500 10px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase}
 .ep-meta{text-align:center;margin-top:30px}
-.ep-n{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#8a6d3b;margin:0}
-.ep-t{font:400 clamp(24px,4vw,30px)/1.25 var(--serif);color:var(--k);margin:8px 0 10px}
-.ep-d{font:400 15px/1.7 var(--sans);color:var(--ink);margin:0 auto;max-width:400px}
+.ep-n{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0}
+.ep-t{font:400 clamp(24px,4vw,30px)/1.25 var(--serif);color:var(--iv);margin:8px 0 10px}
+.ep-d{font:400 15px/1.7 var(--sans);color:var(--mute);margin:0 auto;max-width:400px}
 .plats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
-.plat{padding:12px 16px;border:1px solid var(--bg);color:var(--bg);font:500 12px/1.3 var(--sans);letter-spacing:.06em;text-decoration:none;transition:.25s}
-a.plat:hover,a.plat:focus-visible{background:var(--bg);color:var(--iv);outline:0}
-.plat.off{border:1px dashed rgba(94,26,38,.35);color:rgba(74,68,62,.55);cursor:default}
-.eps-ctl{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px}
+.plat{padding:12px 16px;border:1px solid var(--gold);color:var(--iv);font:500 12px/1.3 var(--sans);letter-spacing:.06em;text-decoration:none;transition:.25s}
+a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:0}
+.plat.off{border:1px dashed rgba(184,151,90,.35);color:rgba(185,176,164,.5);cursor:default}
+.eps-ctl{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px}
 .eps-ctl .dots{margin:0}
-.eps-ctl .ar{width:40px;height:40px;border:1px solid var(--gold);background:none;color:var(--bg);font-size:22px;line-height:1;cursor:pointer;transition:.25s}
+.eps-ctl .dots button::after{border-color:var(--gold)}
+.eps-ctl .dots button.on::after{background:var(--gold)}
+.eps-ctl .ar{width:40px;height:40px;border:1px solid var(--gold);background:rgba(14,12,12,.5);color:var(--iv);font-size:22px;line-height:1;cursor:pointer;transition:.25s}
 .eps-ctl .ar:hover,.eps-ctl .ar:focus-visible{background:var(--gold);color:var(--k);outline:0}
-@media(max-width:780px){.plats{gap:8px}.plat{padding:11px 12px;font-size:11.5px;letter-spacing:.02em}}
+@media(max-width:780px){
+  .eps-band{margin-top:64px;padding:70px 0 80px}
+  .plats{gap:8px}
+  .plat{padding:11px 12px;font-size:11.5px;letter-spacing:.02em}
+}
+
 /* Tablet portrait: photo on top, text below (like phone, shorter photo) */
 @media(min-width:781px) and (max-width:1194px) and (orientation:portrait){
   #phil{padding:0 0 100px;background:var(--k)}
@@ -324,7 +340,10 @@ a.plat:hover,a.plat:focus-visible{background:var(--bg);color:var(--iv);outline:0
 <p>Rather than seeking perfect answers, I look for real stories, deep reflection, and experiences that can inspire others.</p></div>
 <div class="choice" style="margin-top:50px"><p>In every episode, the guest must choose which of these seven values they would never be willing to betray, not even to achieve success.</p></div>
 <div class="close"><p class="big">Because, in the end, what defines us is not only what we achieve, but what we choose not to betray.</p><p class="sig">7 Values · Julio Medina</p><p class="sub">A conversation that goes beyond appearances.</p></div>
-<hr class="rule" style="margin:90px auto 40px">
+</div>
+
+<div class="eps-band">
+<div class="wrap">
 <p class="small" style="text-align:center;margin:0">Listen</p>
 <h3 class="eps-h">Latest episodes</h3>
 <div class="eps" id="eps" aria-roledescription="carousel" aria-label="Podcast episodes">
@@ -344,7 +363,9 @@ a.plat:hover,a.plat:focus-visible{background:var(--bg);color:var(--iv);outline:0
 </div>
 <div class="eps-ctl"><button class="ar pv" aria-label="Previous episode">‹</button><div class="dots"></div><button class="ar nx" aria-label="Next episode">›</button></div>
 </div>
-</div></section>
+</div>
+</div>
+</section>
 </div>
 
 <section><div class="wrap"><h2>What we feel and what we survive</h2>
@@ -355,9 +376,9 @@ a.plat:hover,a.plat:focus-visible{background:var(--bg);color:var(--iv);outline:0
 
 <section id="galeria" class="light"><div class="wrap"><h2>Gallery</h2>
 <div class="show" id="show" aria-roledescription="carousel" aria-label="Photo gallery">
-<div class="stage"><img src="images/julio/PHOTO-2026-10-31-20-11-11_upscale.jpg" alt="Me on ocean drive" style="object-position:center 20%" class=on><img src="images/julio/PHOTO-2026-10-31-20-11-12%208_upscale.jpg" alt="Me seated in a classic car at night" style="object-position:55% 30%"><img src="images/julio/PHOTO-2026-10-BLAZER_upscale.jpg" alt="Me in a black blazer under warm light" style="object-position:center 25%"><img src="images/julio/PHOTO-2026-10-31-20-11-12_upscale.jpg" alt="Me in a black leather jacket beside a car" style="object-position:center 25%"><img src="images/julio/PHOTO-2026-10-31-20-11-14 2_upscale.jpg" alt="Me in suit on couch" style="object-position:28% 25%"><img src="images/julio/PHOTO-2026-10-31-20-11-13%204_upscale.jpg" alt="Me reading among old books" style="object-position:center 25%"><img src="images/julio/PHOTO-2026-10-31-20-11-13 7_upscale.jpg" alt="black suit" style="object-position:center 25%"><img src="images/julio/PHOTO-2026-10-31-20-11-13%206_upscale.jpg" alt="Me with a cap and glasses" style="object-position:center 25%"></div>
+<div class="stage"><img src="images/julio/PHOTO-2026-10-31-20-11-11_upscale.jpg" alt="Me on ocean drive" style="object-position:center 20%" class="on"><img src="images/julio/PHOTO-2026-10-31-20-11-12%207_upscale.jpg" alt="Me in a leather jacket and white tee in Miami Beach" style="object-position:center 20%"><img src="images/julio/PHOTO-2026-10-31-20-11-12%208_upscale.jpg" alt="Me seated in a classic car at night" style="object-position:55% 30%"><img src="images/julio/PHOTO-2026-10-BLAZER_upscale.jpg" alt="Me in a black blazer under warm light" style="object-position:center 25%"><img src="images/julio/PHOTO-2026-10-31-20-11-12_upscale.jpg" alt="Me in a black leather jacket beside a car" style="object-position:center 25%"><img src="images/julio/PHOTO-2026-10-31-20-11-14 2_upscale.jpg" alt="Me in suit on couch" style="object-position:28% 25%"><img src="images/julio/PHOTO-2026-10-31-20-11-13%204_upscale.jpg" alt="Me reading among old books" style="object-position:center 25%"><img src="images/julio/PHOTO-2026-10-31-20-11-13 7_upscale.jpg" alt="black suit" style="object-position:center 25%"><img src="images/julio/PHOTO-2026-10-31-20-11-13%206_upscale.jpg" alt="Me with a cap and glasses" style="object-position:center 25%"></div>
 <button class="nv pv" aria-label="Previous photo">‹</button><button class="nv nx" aria-label="Next photo">›</button>
-<div class="dots"><button aria-label="Photo 1"></button><button aria-label="Photo 2"></button><button aria-label="Photo 3"></button><button aria-label="Photo 4"></button><button aria-label="Photo 5"></button><button aria-label="Photo 6"></button><button aria-label="Photo 7"></button><button aria-label="Photo 8"></button><button aria-label="Photo 9"></button><button aria-label="Photo 10"></button><button aria-label="Photo 11"></button></div></div>
+<div class="dots"><button aria-label="Photo 1"></button><button aria-label="Photo 2"></button><button aria-label="Photo 3"></button><button aria-label="Photo 4"></button><button aria-label="Photo 5"></button><button aria-label="Photo 6"></button><button aria-label="Photo 7"></button><button aria-label="Photo 8"></button><button aria-label="Photo 9"></button></div></div>
 <div class="ig" id="ig" data-feed="https://feeds.behold.so/NgqtlRSEtbkA8yBTNUpx" data-max="9">
 <hr class="rule" style="margin:0 auto 40px">
 <p class="small" style="margin:0">On Instagram</p>
@@ -490,11 +511,11 @@ if(!reduce)setInterval(tick,EVERY);
 </script>
 <script>
 const d=document.getElementById('lb'),im=d.querySelector('img'),sh=document.getElementById('show'),
-sl=[...sh.querySelectorAll('.stage img')],dots=[...sh.querySelectorAll('.dots button')];
+sl=[...sh.querySelectorAll('.stage img')],dots=[...sh.querySelectorAll('.dots button')].slice(0,sl.length);
 let cur=0,timer;
-function go(n){sl[cur].classList.remove('on');dots[cur].classList.remove('on');cur=(n+sl.length)%sl.length;sl[cur].classList.add('on');dots[cur].classList.add('on')}
+function go(n){sl[cur].classList.remove('on');if(dots[cur])dots[cur].classList.remove('on');cur=(n+sl.length)%sl.length;sl[cur].classList.add('on');if(dots[cur])dots[cur].classList.add('on')}
 function play(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>go(cur+1),4500)}
-dots.forEach((b,i)=>b.onclick=()=>{go(i);play()});dots[0].classList.add('on');
+dots.forEach((b,i)=>b.onclick=()=>{go(i);play()});if(dots[0])dots[0].classList.add('on');
 sh.querySelector('.pv').onclick=()=>{go(cur-1);play()};sh.querySelector('.nx').onclick=()=>{go(cur+1);play()};
 sh.querySelector('.stage').onclick=()=>{im.src=sl[cur].src;im.alt=sl[cur].alt;clearInterval(timer);d.showModal()};
 d.onclick=e=>{if(e.target!==im)d.close()};d.onclose=play;
@@ -511,9 +532,11 @@ document.querySelectorAll('.card').forEach(c=>{
 <script>
 (()=>{
 const box=document.getElementById('eps');if(!box)return;
-const tr=box.querySelector('.eps-track'),eps=[...tr.children],ctl=box.querySelector('.eps-ctl'),dots=ctl.querySelector('.dots');
+const tr=box.querySelector('.eps-track'),orig=[...tr.children],ctl=box.querySelector('.eps-ctl'),dots=ctl.querySelector('.dots');
+const count=orig.length;
 const P=[['apple','Apple Podcasts'],['spotify','Spotify'],['youtube','YouTube']];
-eps.forEach(ep=>{
+
+orig.forEach(ep=>{
   const w=document.createElement('div');w.className='plats';let any=false;
   P.forEach(([k,label])=>{
     const u=(ep.dataset[k]||'').trim();
@@ -523,17 +546,108 @@ eps.forEach(ep=>{
   ep.querySelector('.ep-meta').appendChild(w);
   if(any){const b=ep.querySelector('.badge');if(b)b.remove()}
 });
+
+if(count<2){ctl.style.display='none';return}
+
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const idx=()=>Math.round(tr.scrollLeft/tr.clientWidth);
-eps.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Episode '+(i+1));b.onclick=()=>go(i);dots.appendChild(b)});
+
+orig.forEach((_,i)=>{
+  const b=document.createElement('button');
+  b.setAttribute('aria-label','Episode '+(i+1));
+  b.onclick=()=>{goTo(i+1);play()};
+  dots.appendChild(b);
+});
 const bs=[...dots.children];
-function mark(i){bs.forEach((b,j)=>b.classList.toggle('on',j===i))}
-function go(i){i=(i+eps.length)%eps.length;tr.scrollTo({left:i*tr.clientWidth,behavior:reduce?'auto':'smooth'})}
-tr.addEventListener('scroll',()=>mark(idx()),{passive:true});
-ctl.querySelector('.pv').onclick=()=>go(idx()-1);
-ctl.querySelector('.nx').onclick=()=>go(idx()+1);
-if(eps.length<2)ctl.style.display='none';
-mark(0);
+
+// Clone first & last slides for seamless infinite scrolling: [Clone 3, Ep 1, Ep 2, Ep 3, Clone 1]
+const firstClone=orig[0].cloneNode(true);
+const lastClone=orig[count-1].cloneNode(true);
+firstClone.setAttribute('aria-hidden','true');
+lastClone.setAttribute('aria-hidden','true');
+[firstClone,lastClone].forEach(cl=>cl.querySelectorAll('a,button').forEach(el=>el.tabIndex=-1));
+tr.insertBefore(lastClone,orig[0]);
+tr.appendChild(firstClone);
+
+const pos=()=>Math.round(tr.scrollLeft/tr.clientWidth);
+const realIdx=p=>((p-1)%count+count)%count;
+
+function mark(r){bs.forEach((b,j)=>b.classList.toggle('on',j===r))}
+
+function jumpInstantly(p){
+  tr.style.scrollSnapType='none';
+  tr.scrollLeft=p*tr.clientWidth;
+  requestAnimationFrame(()=>{tr.style.scrollSnapType='x mandatory'});
+}
+
+function goTo(p){
+  const w=tr.clientWidth;
+  if(!w)return;
+  tr.scrollTo({left:p*w,behavior:reduce?'auto':'smooth'});
+}
+
+// Start positioned on Episode 01 (index 1 after lastClone)
+requestAnimationFrame(()=>{jumpInstantly(1);mark(0)});
+window.addEventListener('resize',()=>jumpInstantly(pos()));
+
+let settleTimer;
+function checkLoop(){
+  const w=tr.clientWidth;
+  if(!w)return;
+  const p=Math.round(tr.scrollLeft/w);
+  mark(realIdx(p));
+  if(p===0)jumpInstantly(count);
+  else if(p===count+1)jumpInstantly(1);
+}
+
+tr.addEventListener('scroll',()=>{
+  const w=tr.clientWidth;
+  if(w)mark(realIdx(Math.round(tr.scrollLeft/w)));
+  clearTimeout(settleTimer);
+  settleTimer=setTimeout(checkLoop,140);
+},{passive:true});
+
+if('onscrollend' in window){
+  tr.addEventListener('scrollend',()=>{clearTimeout(settleTimer);checkLoop()},{passive:true});
+}
+
+ctl.querySelector('.pv').onclick=()=>{
+  const p=pos();
+  if(p<=0){jumpInstantly(count);requestAnimationFrame(()=>goTo(count-1))}
+  else goTo(p-1);
+  play();
+};
+ctl.querySelector('.nx').onclick=()=>{
+  const p=pos();
+  if(p>=count+1){jumpInstantly(1);requestAnimationFrame(()=>goTo(2))}
+  else goTo(p+1);
+  play();
+};
+
+// Auto-rotate through the 3 episodes, pausing on hover/touch/focus
+let autoTimer,inView=true;
+function play(){
+  clearInterval(autoTimer);
+  if(reduce)return;
+  autoTimer=setInterval(()=>{
+    if(document.hidden||!inView)return;
+    const p=pos();
+    if(p>=count+1){jumpInstantly(1);requestAnimationFrame(()=>goTo(2))}
+    else goTo(p+1);
+  },5000);
+}
+function pause(){clearInterval(autoTimer)}
+
+box.addEventListener('mouseenter',pause);
+box.addEventListener('mouseleave',play);
+box.addEventListener('touchstart',pause,{passive:true});
+box.addEventListener('touchend',play,{passive:true});
+box.addEventListener('focusin',pause);
+box.addEventListener('focusout',play);
+
+if('IntersectionObserver' in window){
+  new IntersectionObserver(e=>{inView=e[0].isIntersecting},{threshold:.25}).observe(box);
+}
+play();
 })();
 </script>
 <script>
@@ -583,4 +697,3 @@ if('IntersectionObserver' in window){
 })();
 </script>
 </body></html>
-
