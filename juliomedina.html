@@ -79,6 +79,421 @@ blockquote{margin:30px 0 0;font:italic 400 20px/1.5 var(--serif);color:var(--bg)
 .book h3{font-size:34px}.book .sub{font:italic 400 18px var(--serif);margin:6px 0 16px}
 .book .yr{color:var(--gold);font-weight:500;font-size:14px}.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .light .btn{color:var(--bg);border-color:var(--bg)}.light .btn:hover{background:var(--bg);color:var(--iv)}.links .btn{margin:0;padding:11px 22px}
+
+/* Interactive 3D Book Cover Trigger & Open-Book Preview Modal */
+.bk-trig{
+  position:relative;
+  display:block;
+  width:100%;
+  max-width:230px;
+  padding:0;
+  border:0;
+  background:none;
+  cursor:pointer;
+  perspective:1000px;
+  text-align:left;
+  -webkit-tap-highlight-color:transparent;
+}
+.bk-trig:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+/* Subtle ivory page-edge stack revealed when cover cracks open on hover */
+.bk-trig::before{
+  content:"";
+  position:absolute;
+  inset:4px 3px 4px 10px;
+  background:repeating-linear-gradient(90deg,#f4efe6 0,#f4efe6 2px,#dfd6c7 2px,#dfd6c7 3px);
+  box-shadow:12px 12px 0 rgba(0,0,0,.32);
+  border:1px solid rgba(184,151,90,.45);
+  pointer-events:none;
+}
+.bk-trig .cv{
+  position:relative;
+  z-index:1;
+  transform-origin:left center;
+  transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s ease;
+  box-shadow:8px 10px 20px rgba(0,0,0,.35);
+}
+/* Spine crease highlight */
+.bk-trig::after{
+  content:"";
+  position:absolute;
+  top:0;bottom:0;left:0;width:12px;
+  z-index:2;
+  background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(255,255,255,.16) 45%,transparent);
+  pointer-events:none;
+}
+@media(hover:hover){
+  .bk-trig:hover .cv,.bk-trig:focus-visible .cv{
+    transform:rotateY(-22deg);
+    box-shadow:18px 16px 28px rgba(0,0,0,.5);
+  }
+}
+.bk-peek{
+  position:absolute;
+  left:0;right:0;bottom:12px;
+  z-index:3;
+  display:flex;
+  justify-content:center;
+  pointer-events:none;
+}
+.bk-peek span{
+  background:rgba(14,12,12,.86);
+  color:var(--gold);
+  border:1px solid var(--gold);
+  padding:5px 12px;
+  font:500 10px/1.3 var(--sans);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  backdrop-filter:blur(4px);
+  transition:background .25s,color .25s,transform .35s ease;
+}
+.bk-trig:hover .bk-peek span,.bk-trig:focus-visible .bk-peek span{
+  background:var(--gold);
+  color:var(--k);
+}
+button.btn.bk-btn{
+  font-family:inherit;
+  background:rgba(14,12,12,.28);
+  cursor:pointer;
+}
+
+/* 3D Book Reader Dialog */
+#bk-modal{
+  width:min(920px,94vw);
+  max-width:94vw;
+  max-height:92vh;
+  overflow:visible;
+  color:var(--ink);
+}
+#bk-modal::backdrop{
+  background:rgba(10,8,8,.9);
+  backdrop-filter:blur(7px);
+}
+.bkr-box{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:16px 0 6px;
+}
+#bk-modal .bkr-x{
+  position:static;
+  align-self:flex-end;
+  margin:0 0 12px;
+  width:40px;
+  height:40px;
+  background:rgba(14,12,12,.85);
+  color:var(--iv);
+  border:1px solid var(--gold);
+  font-size:22px;
+  line-height:1;
+  cursor:pointer;
+  transition:.25s;
+}
+#bk-modal .bkr-x:hover,#bk-modal .bkr-x:focus-visible{
+  background:var(--gold);
+  color:var(--k);
+  outline:0;
+}
+.bkr-stage{
+  position:relative;
+  width:100%;
+  perspective:2000px;
+}
+.bkr-book{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  width:100%;
+  min-height:min(550px,70vh);
+  background:var(--iv);
+  border:1px solid var(--gold);
+  box-shadow:0 28px 70px rgba(0,0,0,.75),0 0 0 5px #2a0d14,0 0 0 6px rgba(184,151,90,.45);
+  transform-style:preserve-3d;
+  transform:scale(.92) translateY(14px);
+  opacity:0;
+  transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .45s ease;
+}
+#bk-modal.is-open .bkr-book{
+  transform:scale(1) translateY(0);
+  opacity:1;
+}
+/* Center book spine shadow */
+.bkr-book::after{
+  content:"";
+  position:absolute;
+  top:0;bottom:0;left:50%;
+  width:38px;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(43,32,24,.12) 36%,rgba(20,14,10,.26) 50%,rgba(43,32,24,.12) 64%,transparent);
+  pointer-events:none;
+  z-index:3;
+}
+/* 3D Front Cover that swings open 180deg when modal opens */
+.bkr-fc{
+  position:absolute;
+  top:-1px;bottom:-1px;left:50%;right:-1px;
+  z-index:10;
+  transform-origin:left center;
+  transform-style:preserve-3d;
+  transform:rotateY(0deg);
+  transition:transform 1.05s cubic-bezier(.24,.82,.25,1),opacity .25s ease .85s;
+  pointer-events:none;
+}
+#bk-modal.is-open .bkr-fc{
+  transform:rotateY(-180deg);
+  opacity:0;
+}
+.bkr-fc-f,.bkr-fc-b{
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+.bkr-fc-f{
+  background:var(--k);
+  border:1px solid var(--gold);
+  box-shadow:-10px 16px 34px rgba(0,0,0,.55);
+  overflow:hidden;
+}
+.bkr-fc-f img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.bkr-fc-b{
+  transform:rotateY(180deg);
+  background:linear-gradient(135deg,#ebe3d5,#f6f1e7);
+  border:1px solid rgba(184,151,90,.45);
+}
+
+.bkr-pg{
+  position:relative;
+  padding:42px 44px 36px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  max-height:72vh;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--gold) transparent;
+}
+.bkr-l{
+  background:linear-gradient(90deg,#ece4d6 0%,#f6f1e7 14%,#f4efe6 92%,#e7decb 100%);
+  border-right:1px solid rgba(184,151,90,.3);
+}
+.bkr-r{
+  background:linear-gradient(90deg,#e7decb 0%,#f4efe6 8%,#f6f1e7 86%,#ece4d6 100%);
+}
+.bkr-head{
+  font:500 10px/1.4 var(--sans);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:#8a6d3b;
+  margin-bottom:20px;
+  text-align:center;
+}
+.bkr-body{
+  flex:1;
+  font:400 15.5px/1.82 var(--serif);
+  color:#2B2622;
+}
+.bkr-body p{margin:0 0 16px}
+.bkr-body p:last-child{margin-bottom:0}
+.bkr-body p.drop::first-letter{
+  float:left;
+  font:400 52px/.84 var(--serif);
+  color:var(--bg);
+  padding:4px 10px 0 0;
+}
+.bkr-body h4{
+  font:400 clamp(23px,2.8vw,30px)/1.22 var(--serif);
+  color:var(--bg);
+  margin:6px 0 10px;
+}
+.bkr-body .bkr-kicker{
+  font:500 10.5px/1.4 var(--sans);
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:#8a6d3b;
+  margin:0 0 8px;
+}
+.bkr-body .bkr-sub{
+  font:italic 400 15px/1.5 var(--serif);
+  color:var(--ink);
+  margin:0 0 18px;
+}
+.bkr-body .bkr-epi{
+  font:italic 400 17px/1.65 var(--serif);
+  color:var(--bg);
+  border-left:2px solid var(--gold);
+  padding-left:16px;
+  margin:24px 0;
+}
+.bkr-title-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  height:100%;
+  padding:18px 8px;
+}
+.bkr-title-card .bkr-mini{
+  width:88px;
+  height:auto;
+  margin-bottom:18px;
+  outline:1px solid var(--gold);
+  box-shadow:6px 6px 0 rgba(0,0,0,.16);
+}
+.bkr-title-card .rule{margin:16px auto}
+.bkr-cta-box{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  height:100%;
+  padding:20px 10px;
+}
+.bkr-cta-box p{
+  font:italic 400 16.5px/1.6 var(--serif);
+  color:var(--ink);
+  max-width:300px;
+  margin:0 0 20px;
+}
+.bkr-cta-links{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  width:100%;
+  max-width:250px;
+}
+.bkr-cta-links a{
+  display:block;
+  padding:11px 18px;
+  border:1px solid var(--bg);
+  color:var(--bg);
+  text-decoration:none;
+  font:500 12.5px/1.3 var(--sans);
+  letter-spacing:.06em;
+  transition:.25s;
+}
+.bkr-cta-links a:hover,.bkr-cta-links a:focus-visible{
+  background:var(--bg);
+  color:var(--iv);
+  outline:0;
+}
+.bkr-foot{
+  font:400 12px/1 var(--serif);
+  color:#8a6d3b;
+  text-align:center;
+  margin-top:22px;
+  padding-top:12px;
+  border-top:1px solid rgba(184,151,90,.25);
+}
+
+/* 3D Animated Turning Leaf when flipping between spreads */
+.bkr-leaf{
+  position:absolute;
+  top:0;bottom:0;left:50%;width:50%;
+  transform-origin:left center;
+  transform-style:preserve-3d;
+  z-index:8;
+  pointer-events:none;
+  display:none;
+}
+.bkr-leaf.turn-nx{
+  display:block;
+  animation:leafNext .62s cubic-bezier(.4,.12,.2,1) forwards;
+}
+.bkr-leaf.turn-pv{
+  display:block;
+  animation:leafPrev .62s cubic-bezier(.4,.12,.2,1) forwards;
+}
+.bkr-leaf-f,.bkr-leaf-b{
+  position:absolute;
+  inset:0;
+  padding:42px 44px 36px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+.bkr-leaf-f{
+  background:linear-gradient(90deg,#e7decb 0%,#f4efe6 10%,#f6f1e7 90%);
+  box-shadow:-8px 0 24px rgba(0,0,0,.18);
+}
+.bkr-leaf-b{
+  transform:rotateY(180deg);
+  background:linear-gradient(90deg,#f6f1e7 10%,#f4efe6 90%,#e7decb 100%);
+  border-right:1px solid rgba(184,151,90,.35);
+  box-shadow:8px 0 24px rgba(0,0,0,.18);
+}
+@keyframes leafNext{
+  0%{transform:rotateY(0deg)}
+  100%{transform:rotateY(-180deg)}
+}
+@keyframes leafPrev{
+  0%{transform:rotateY(-180deg)}
+  100%{transform:rotateY(0deg)}
+}
+
+.bkr-ctl{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  margin-top:18px;
+}
+#bk-modal .bkr-nav{
+  position:static;
+  width:auto;
+  height:38px;
+  padding:0 18px;
+  background:rgba(14,12,12,.85);
+  color:var(--iv);
+  border:1px solid var(--gold);
+  font:400 13px/1 var(--sans);
+  letter-spacing:.06em;
+  cursor:pointer;
+  transition:.25s;
+}
+#bk-modal .bkr-nav:hover:not(:disabled),#bk-modal .bkr-nav:focus-visible:not(:disabled){
+  background:var(--gold);
+  color:var(--k);
+  outline:0;
+}
+#bk-modal .bkr-nav:disabled{
+  opacity:.35;
+  cursor:default;
+}
+.bkr-stat{
+  font:500 11.5px/1 var(--sans);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--gold);
+  min-width:120px;
+  text-align:center;
+}
+
+@media(max-width:780px){
+  .bkr-book{
+    grid-template-columns:1fr;
+    min-height:min(470px,68vh);
+  }
+  .bkr-book::after,.bkr-leaf{display:none!important}
+  .bkr-fc{left:-1px}
+  .bkr-pg{
+    padding:28px 24px 24px;
+    max-height:68vh;
+  }
+  .bkr-pg.mob-hide{display:none}
+  .bkr-l{border-right:0}
+  #bk-modal .bkr-nav{padding:0 14px;font-size:12px}
+}
+
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:36px;margin-top:50px}
 .cols div{border-top:1px solid var(--gold);padding-top:20px}.cols h3{font-size:21px;margin-bottom:10px}.cols p{margin:0;font-size:14.5px;color:var(--mute)}
 .years{display:flex;gap:60px;flex-wrap:wrap;margin:30px 0 40px}.years b{display:block;font:400 64px/1 var(--serif);color:var(--gold)}.years span{display:block;max-width:300px;margin-top:10px;color:var(--mute)}
@@ -215,7 +630,7 @@ footer{padding:28px;text-align:center;font-size:12px;color:var(--mute);border-to
 #podcast .close .sig{font:500 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 #podcast .close .sub{font:italic 400 18px var(--serif);color:#E4DACB;margin-top:8px}
 @media(max-width:780px){.card{flex-basis:calc(25% - 14px);min-width:78px;padding:12px 2px}.card b{font-size:14px}.card i,.card u{font-size:13px}}
-@media(max-width:780px){section{padding:80px 0}.two,.story,.book{grid-template-columns:1fr;gap:40px}.book .cover{max-width:230px}#top .ph{inset:0;opacity:.45}nav div{gap:18px}nav b{display:none}.frame{margin-right:16px}.frame::before{right:0}}
+@media(max-width:780px){section{padding:80px 0}.two,.story,.book{grid-template-columns:1fr;gap:40px}.book .cover,.bk-trig{max-width:230px}#top .ph{inset:0;opacity:.45}nav div{gap:18px}nav b{display:none}.frame{margin-right:16px}.frame::before{right:0}}
 @media(max-width:780px){
   #galeria .wrap{padding:0}
   #galeria h2,#galeria .ig{padding:0 28px}
@@ -487,12 +902,23 @@ a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:
 
 <div class="wine">
 <section id="libros"><div class="wrap"><h2>My books</h2>
-<article class="book"><img class="cv" src="images/julio/PHOTO-2026-10-31-21-ADICTOS_upscale.jpg" alt="Cover of my book Adictos"><div>
-<h3>Adictos</h3><p class="by">Julio Medina</p><p>We are all addicted to something. To a person. To an emotion. To money. To power. To validation. To pain. To a version of ourselves we don’t know how to let go of.</p><p>ADICTOS is a raw and honest exploration of the things that quietly take control of our lives. Through personal experiences, real stories, and reflections born from survival, I explore relationships, loss, loneliness, migration, ambition, addiction, and the deeply human need to belong.</p><div class="links"><a class="btn" href="https://www.amazon.com/dp/B0HGT75RG5" target="_blank" rel="noopener">Buy on Amazon</a></div></div></article>
-<article class="book"><img class="cv" src="images/julio/PHOTO-2026-10-31-20MIAMI_upscale.jpg" alt="Cover of my book From Chamboli to Miami" loading="lazy"><div>
+<article class="book">
+<button type="button" class="bk-trig" data-preview="adictos" aria-label="Open preview of Adictos">
+<img class="cv" src="images/julio/PHOTO-2026-10-31-21-ADICTOS_upscale.jpg" alt="Cover of my book Adictos">
+<span class="bk-peek"><span>Read preview</span></span>
+</button>
+<div>
+<h3>Adictos</h3><p class="by">Julio Medina</p><p>We are all addicted to something. To a person. To an emotion. To money. To power. To validation. To pain. To a version of ourselves we don’t know how to let go of.</p><p>ADICTOS is a raw and honest exploration of the things that quietly take control of our lives. Through personal experiences, real stories, and reflections born from survival, I explore relationships, loss, loneliness, migration, ambition, addiction, and the deeply human need to belong.</p><div class="links"><button type="button" class="btn bk-btn" data-preview="adictos">Look inside</button><a class="btn" href="https://www.amazon.com/dp/B0HGT75RG5" target="_blank" rel="noopener">Buy on Amazon</a></div></div></article>
+
+<article class="book">
+<button type="button" class="bk-trig" data-preview="chamboli" aria-label="Open preview of From Chamboli to Miami">
+<img class="cv" src="images/julio/PHOTO-2026-10-31-20MIAMI_upscale.jpg" alt="Cover of my book From Chamboli to Miami" loading="lazy">
+<span class="bk-peek"><span>Read preview</span></span>
+</button>
+<div>
 <h3>From Chamboli to Miami</h3><p class="sub">A True Story of Survival and Freedom (Spanish title: De Chamboli a Miami)</p><p class="yr">Published in 2025</p>
 <p>“From Chamboli to Miami” is my real, unfiltered testimony: that of a Cuban man who went through pain, repression, prison, migration, and hope to build a new life far from fear.</p><p>From the humble corners of Chamboli, in Havana, to the lights and challenges of Miami, this autobiography traces a life marked by struggle, discrimination, resilience, and the search for freedom.</p>
-<div class="links"><a class="btn" href="https://books.apple.com/us/book/de-chamboli-a-miami/id6751433060" target="_blank" rel="noopener">Spanish edition</a><a class="btn" href="https://www.thriftbooks.com/w/from-chamboli-to-miami-a-true-story-of-survival-and-freedom_julio-medina/56320548/" target="_blank" rel="noopener">English edition</a><a class="btn" href="https://www.amazon.com/dp/B0FGP1MJK4" target="_blank" rel="noopener">Spanish ebook on Amazon</a></div></div></article>
+<div class="links"><button type="button" class="btn bk-btn" data-preview="chamboli">Look inside</button><a class="btn" href="https://books.apple.com/us/book/de-chamboli-a-miami/id6751433060" target="_blank" rel="noopener">Spanish edition</a><a class="btn" href="https://www.thriftbooks.com/w/from-chamboli-to-miami-a-true-story-of-survival-and-freedom_julio-medina/56320548/" target="_blank" rel="noopener">English edition</a><a class="btn" href="https://www.amazon.com/dp/B0FGP1MJK4" target="_blank" rel="noopener">Spanish ebook on Amazon</a></div></div></article>
 </div></section>
 
 
@@ -574,6 +1000,43 @@ a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:
 </div>
 </div></section>
 <dialog id="lb"><img alt=""><button aria-label="Close">×</button></dialog>
+
+<!-- Interactive 3D Open-Book Preview Dialog -->
+<dialog id="bk-modal" aria-label="Book preview">
+  <div class="bkr-box">
+    <button type="button" class="bkr-x" aria-label="Close book preview">×</button>
+    <div class="bkr-stage">
+      <div class="bkr-book">
+        <!-- 3D Front Cover that swings open when the reader launches -->
+        <div class="bkr-fc" aria-hidden="true">
+          <div class="bkr-fc-f"><img alt=""></div>
+          <div class="bkr-fc-b"></div>
+        </div>
+        <!-- Left & Right Spread Pages -->
+        <div class="bkr-pg bkr-l">
+          <div class="bkr-head"></div>
+          <div class="bkr-body"></div>
+          <div class="bkr-foot"></div>
+        </div>
+        <div class="bkr-pg bkr-r">
+          <div class="bkr-head"></div>
+          <div class="bkr-body"></div>
+          <div class="bkr-foot"></div>
+        </div>
+        <!-- 3D Animated Turning Page Leaf -->
+        <div class="bkr-leaf" aria-hidden="true">
+          <div class="bkr-leaf-f"><div class="bkr-head"></div><div class="bkr-body"></div><div class="bkr-foot"></div></div>
+          <div class="bkr-leaf-b"><div class="bkr-head"></div><div class="bkr-body"></div><div class="bkr-foot"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="bkr-ctl">
+      <button type="button" class="bkr-nav pv" aria-label="Previous page">‹ Previous</button>
+      <span class="bkr-stat" aria-live="polite"></span>
+      <button type="button" class="bkr-nav nx" aria-label="Next page">Next page ›</button>
+    </div>
+  </div>
+</dialog>
 
 <section id="contacto"><div class="wrap"><p class="small">Connect</p><h2 style="margin-top:14px">Julio Medina</h2>
 
@@ -693,6 +1156,189 @@ if('IntersectionObserver' in window){
   new IntersectionObserver(e=>{inView=e[0].isIntersecting},{threshold:.25}).observe(document.querySelector('.deck'));
 }
 if(!reduce)setInterval(tick,EVERY);
+})();
+</script>
+<script>
+(()=>{
+// Interactive 3D Open-Book Preview Reader
+// Edit or replace any of the page HTML strings below with your exact manuscript excerpts.
+const BOOKS={
+  adictos:{
+    title:"Adictos",
+    cover:"images/julio/PHOTO-2026-10-31-21-ADICTOS_upscale.jpg",
+    pages:[
+      {
+        head:"Julio Medina",
+        foot:"i",
+        html:'<div class="bkr-title-card"><img class="bkr-mini" src="images/julio/PHOTO-2026-10-31-21-ADICTOS_upscale.jpg" alt=""><p class="bkr-kicker">Book Preview</p><h4>Adictos</h4><hr class="rule"><p class="bkr-sub">By Julio Medina</p><blockquote class="bkr-epi">“We are all addicted to something—even when we call it love, ambition, or survival.”</blockquote></div>'
+      },
+      {
+        head:"Author’s Note",
+        foot:"1",
+        html:'<p class="bkr-kicker">Opening Pages</p><h4>The Quiet Habits</h4><p class="drop">We are all addicted to something. To a person. To an emotion. To money. To power. To validation. To pain. To a version of ourselves we still don’t know how to let go of.</p><p>Not every addiction announces itself in the dark. Some wear suits, some answer every message at midnight, and some hide inside the applause we chase just to feel worthy of existing in a room.</p>'
+      },
+      {
+        head:"Adictos",
+        foot:"2",
+        html:'<p>For years, I believed survival meant holding on tighter—to memories that hurt, to battles already over, to the hunger for a place where nobody could question my name.</p><p>When you cross an ocean carrying everything you lost inside your chest, ambition and ache start speaking the same language. You keep running long after the danger has changed its shape.</p><p>Freedom begins the exact afternoon you dare to name what silently owns you.</p>'
+      },
+      {
+        head:"Continue Reading",
+        foot:"3",
+        html:'<div class="bkr-cta-box"><p class="bkr-kicker">End of Preview</p><h4>Read the Full Book</h4><hr class="rule" style="margin:14px auto 18px"><p>Explore every chapter of <em>Adictos</em>—a raw meditation on attachment, migration, resilience, and human truth.</p><div class="bkr-cta-links"><a href="https://www.amazon.com/dp/B0HGT75RG5" target="_blank" rel="noopener">Buy on Amazon</a></div></div>'
+      }
+    ]
+  },
+  chamboli:{
+    title:"From Chamboli to Miami",
+    cover:"images/julio/PHOTO-2026-10-31-20MIAMI_upscale.jpg",
+    pages:[
+      {
+        head:"Julio Medina",
+        foot:"i",
+        html:'<div class="bkr-title-card"><img class="bkr-mini" src="images/julio/PHOTO-2026-10-31-20MIAMI_upscale.jpg" alt=""><p class="bkr-kicker">Autobiography · 2025</p><h4>From Chamboli to Miami</h4><hr class="rule"><p class="bkr-sub">A True Story of Survival and Freedom<br><em>(De Chamboli a Miami)</em></p></div>'
+      },
+      {
+        head:"Chapter I · Chamboli",
+        foot:"1",
+        html:'<p class="bkr-kicker">Page One</p><h4>Where the Dust Remembers</h4><p class="drop">Before the neon skyline of Miami ever existed in my imagination, there was Chamboli—humble rooftops in Havana where life taught you early how much dignity weighs when you have almost nothing else to carry.</p><p>In that neighborhood, every doorway held a story of endurance. Scarcity was ordinary, yet somehow laughter, music, and stubborn hope refused to surrender the street.</p>'
+      },
+      {
+        head:"From Chamboli to Miami",
+        foot:"2",
+        html:'<p>Adversity did not arrive all at once; it arrived in chapters—loss, discrimination, walls built to silence who you were, and nights behind bars where time seemed determined to erase tomorrow.</p><p>Yet even in the darkest cell, one truth remained untouched: my past could mark my skin and my memory, but it did not have permission to write my ending.</p><blockquote class="bkr-epi">“Leaving home breaks you open. Rebuilding yourself teaches you why you survived.”</blockquote>'
+      },
+      {
+        head:"Continue Reading",
+        foot:"3",
+        html:'<div class="bkr-cta-box"><p class="bkr-kicker">End of Preview</p><h4>Continue the Journey</h4><hr class="rule" style="margin:14px auto 18px"><p>Read the complete unfiltered testimony of survival, exile, and reinvention in English or Spanish.</p><div class="bkr-cta-links"><a href="https://www.thriftbooks.com/w/from-chamboli-to-miami-a-true-story-of-survival-and-freedom_julio-medina/56320548/" target="_blank" rel="noopener">English Edition</a><a href="https://books.apple.com/us/book/de-chamboli-a-miami/id6751433060" target="_blank" rel="noopener">Spanish Edition (Apple Books)</a><a href="https://www.amazon.com/dp/B0FGP1MJK4" target="_blank" rel="noopener">Spanish Ebook on Amazon</a></div></div>'
+      }
+    ]
+  }
+};
+
+const modal=document.getElementById('bk-modal');
+if(!modal)return;
+const fcImg=modal.querySelector('.bkr-fc-f img'),
+      pgL=modal.querySelector('.bkr-l'),
+      pgR=modal.querySelector('.bkr-r'),
+      leaf=modal.querySelector('.bkr-leaf'),
+      leafF=modal.querySelector('.bkr-leaf-f'),
+      leafB=modal.querySelector('.bkr-leaf-b'),
+      btnPv=modal.querySelector('.bkr-nav.pv'),
+      btnNx=modal.querySelector('.bkr-nav.nx'),
+      stat=modal.querySelector('.bkr-stat'),
+      btnClose=modal.querySelector('.bkr-x');
+
+const isMob=()=>matchMedia('(max-width:780px)').matches;
+const reduce=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+let curBook=null,idx=0,flipping=false;
+
+function fillPage(node,pg){
+  node.querySelector('.bkr-head').textContent=pg?pg.head:'';
+  node.querySelector('.bkr-body').innerHTML=pg?pg.html:'';
+  node.querySelector('.bkr-foot').textContent=pg?pg.foot:'';
+  node.scrollTop=0;
+}
+
+function render(){
+  if(!curBook)return;
+  const pgs=curBook.pages;
+  if(isMob()){
+    pgR.classList.add('mob-hide');
+    fillPage(pgL,pgs[idx]);
+    btnPv.disabled=idx<=0;
+    btnNx.disabled=idx>=pgs.length-1;
+    stat.textContent='Page '+(idx+1)+' of '+pgs.length;
+  }else{
+    pgR.classList.remove('mob-hide');
+    const spreadStart=idx-(idx%2);
+    idx=spreadStart;
+    fillPage(pgL,pgs[spreadStart]);
+    fillPage(pgR,pgs[spreadStart+1]||null);
+    const totalSpreads=Math.ceil(pgs.length/2);
+    const curSpread=Math.floor(spreadStart/2)+1;
+    btnPv.disabled=spreadStart<=0;
+    btnNx.disabled=spreadStart+2>=pgs.length;
+    stat.textContent='Pages '+(spreadStart+1)+'–'+Math.min(spreadStart+2,pgs.length)+' of '+pgs.length;
+  }
+}
+
+function turn(dir){
+  if(!curBook||flipping)return;
+  const pgs=curBook.pages;
+  if(isMob()||reduce()){
+    const step=isMob()?dir:dir*2;
+    const next=idx+step;
+    if(next<0||next>=pgs.length)return;
+    idx=next;
+    render();
+    return;
+  }
+  const next=idx+dir*2;
+  if(next<0||next>=pgs.length)return;
+  flipping=true;
+
+  if(dir>0){
+    // Turning forward: front of leaf = current right page; back of leaf = next left page; underneath right = next right page
+    fillPage(leafF,pgs[idx+1]||null);
+    fillPage(leafB,pgs[next]);
+    fillPage(pgR,pgs[next+1]||null);
+    leaf.className='bkr-leaf turn-nx';
+  }else{
+    // Turning backward: start rotated -180deg (showing current left page), swing back to 0deg (showing previous right page)
+    fillPage(leafB,pgs[idx]);
+    fillPage(leafF,pgs[next+1]||null);
+    fillPage(pgL,pgs[next]);
+    leaf.className='bkr-leaf turn-pv';
+  }
+
+  setTimeout(()=>{
+    idx=next;
+    render();
+    leaf.className='bkr-leaf';
+    flipping=false;
+  },620);
+}
+
+function openBook(key){
+  const b=BOOKS[key];
+  if(!b)return;
+  curBook=b;
+  idx=0;
+  flipping=false;
+  leaf.className='bkr-leaf';
+  fcImg.src=b.cover;
+  fcImg.alt=b.title+' cover';
+  modal.classList.remove('is-open');
+  render();
+  modal.showModal();
+  if(reduce()){
+    modal.classList.add('is-open');
+  }else{
+    requestAnimationFrame(()=>requestAnimationFrame(()=>modal.classList.add('is-open')));
+  }
+}
+
+function closeBook(){
+  modal.classList.remove('is-open');
+  modal.close();
+}
+
+document.querySelectorAll('[data-preview]').forEach(el=>{
+  el.addEventListener('click',()=>openBook(el.dataset.preview));
+});
+
+btnPv.onclick=()=>turn(-1);
+btnNx.onclick=()=>turn(1);
+btnClose.onclick=closeBook;
+modal.addEventListener('click',e=>{if(e.target===modal)closeBook()});
+modal.addEventListener('close',()=>modal.classList.remove('is-open'));
+modal.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')turn(1);
+  else if(e.key==='ArrowLeft')turn(-1);
+});
+window.addEventListener('resize',()=>{if(modal.open)render()});
 })();
 </script>
 <script>
