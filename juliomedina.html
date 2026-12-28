@@ -1077,6 +1077,31 @@ a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:
   .card .back .t{font-size:10px;letter-spacing:.08em}
   .card .back .d{font-size:10.8px;line-height:1.35}
 }
+/* Mobile Hero: keep text completely below Julio's face & chin on iPhone */
+@media(max-width:780px){
+  #top{
+    min-height:105svh;
+    align-items:end;
+    padding:56svh 0 44px;
+  }
+  #top .ph{
+    inset:48px 0 18% 0;
+    background-position:54% 8%;
+    opacity:.92;
+  }
+  #top .ph::after{
+    background:linear-gradient(180deg,rgba(14,12,12,0) 48%,rgba(14,12,12,.82) 76%,var(--k) 100%);
+  }
+  #top h1{
+    font-size:clamp(50px,13vw,64px);
+  }
+  #top .rule{
+    margin:18px 0;
+  }
+  #top .btn{
+    margin-top:20px;
+  }
+}
 </style></head><body>
 <nav><div class="wrap"><b>Julio Medina</b><div><a href="#sobre">About</a><a href="#historia">Story</a><a href="#podcast">Podcast</a><a href="#valores">7 Values</a><a href="#libros">Books</a><a href="#galeria">Gallery</a><a href="#contacto">Contact</a></div></div></nav>
 <header id="top"><div class="ph"></div><div class="wrap"><p class="small">Author · Memoirist · Storyteller</p><h1>Julio<br>Medina</h1><hr class="rule"><p class="t">A life shaped by experience. A voice shaped by truth.</p><a class="btn" href="#libros">Explore my books</a></div></header>
