@@ -1101,8 +1101,25 @@ a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:
   #top .btn{
     margin-top:20px;
   }
+  /* Desktop card text fit + slightly wider deck rhythm */
+@media(min-width:781px){
+  .deck{gap:12px}
+  .card{flex:0 1 142px;min-width:0}
+  .card .f{padding:18px 8px 16px;overflow:hidden}
+  .wine .card b,#valores .card b,#podcast .card b,.card b{
+    font-size:11.5px;
+    letter-spacing:.07em;
+    max-width:100%;
+    overflow-wrap:anywhere;
+    word-break:normal;
+  }
+  .card b.mid{font-size:10.5px;letter-spacing:.05em}
+  .card b.long{font-size:9px;letter-spacing:.02em;overflow-wrap:normal}
 }
-</style></head><body>
+}
+</style>
+
+</head><body>
 <nav><div class="wrap"><b>Julio Medina</b><div><a href="#sobre">About</a><a href="#historia">Story</a><a href="#podcast">Podcast</a><a href="#valores">7 Values</a><a href="#libros">Books</a><a href="#galeria">Gallery</a><a href="#contacto">Contact</a></div></div></nav>
 <header id="top"><div class="ph"></div><div class="wrap"><p class="small">Author · Memoirist · Storyteller</p><h1>Julio<br>Medina</h1><hr class="rule"><p class="t">A life shaped by experience. A voice shaped by truth.</p><a class="btn" href="#libros">Explore my books</a></div></header>
 
