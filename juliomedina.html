@@ -1116,6 +1116,36 @@ a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:
   .card b.mid{font-size:10.5px;letter-spacing:.05em}
   .card b.long{font-size:9px;letter-spacing:.02em;overflow-wrap:normal}
 }
+  /* Fix front-card text overflow & keep all 7 cards in one desktop row */
+@media(min-width:781px){
+  .deck{
+    flex-wrap:nowrap;
+    gap:10px;
+    max-width:100%;
+  }
+  .card{
+    flex:1 1 0;
+    min-width:0;
+    aspect-ratio:auto;
+    height:215px;
+  }
+  .card .f{
+    padding:16px 6px 14px;
+    overflow:hidden;
+  }
+  .wine .card b,#valores .card b,#podcast .card b,.card b{
+    font-size:clamp(8.5px,0.82vw,11px);
+    letter-spacing:.03em;
+    white-space:nowrap;
+  }
+  .card b.mid,.card b.long{
+    font-size:clamp(7.5px,0.72vw,9.5px);
+    letter-spacing:.01em;
+    white-space:nowrap;
+  }
+  .card i{font-size:10px;letter-spacing:.14em}
+  .card u{width:82%}
+}
 }
 </style>
 
