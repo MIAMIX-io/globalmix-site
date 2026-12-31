@@ -45,10 +45,10 @@ header.on,header.open{border-color:var(--line);background:color-mix(in srgb,var(
 .mobile{display:none;flex-direction:column;border-top:1px solid var(--line);padding:0 1.25rem}
 header.open .mobile{display:flex}
 .mobile a{text-decoration:none;border-bottom:1px solid var(--line);padding:1rem 0}
-#top{position:relative;min-height:100svh;overflow:hidden;background:var(--ink)}
-.hero-grade{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 42%;transform:scale(1.65);transform-origin:center 42%;filter:contrast(1.5) brightness(.92) saturate(.15) grayscale(.7)}
+#top{position:relative;min-height:136svh;overflow:hidden;background:var(--ink)}
+.hero-grade{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center top;filter:contrast(1.5) brightness(.92) saturate(.15) grayscale(.7)}
 .hero-wash{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 72%,transparent) 0%,color-mix(in srgb,var(--ink) 34%,transparent) 20%,color-mix(in srgb,var(--ink) 22%,transparent) 42%,color-mix(in srgb,var(--ink) 78%,transparent) 70%,var(--ink) 90%),linear-gradient(102deg,color-mix(in srgb,var(--signal) 18%,transparent),transparent 40% 72%,color-mix(in srgb,var(--ink) 28%,transparent))}
-.hero-copy{position:relative;z-index:1;max-width:72rem;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:7rem 1.25rem 2.5rem}
+.hero-copy{position:relative;z-index:1;max-width:72rem;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:8rem 1.25rem 4.5rem}
 .display{font-weight:800;font-size:clamp(3.35rem,14vw,10.75rem);line-height:.8;letter-spacing:-.05em;margin:.9rem 0 0}
 .quote{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.75rem,3.4vw,2.75rem);line-height:1.25;margin:1.4rem 0 0}
 .actions{display:flex;flex-direction:column;gap:.75rem;margin-top:2rem}
@@ -131,7 +131,7 @@ body.playing{padding-bottom:5rem}
   .bpm{display:block}
   .foot{flex-direction:row;align-items:flex-end;justify-content:space-between}
 }
-@media(max-width:639px){.bpm{display:none}.hero-grade{transform:scale(1.15);transform-origin:center 34%;object-position:center 34%}}
+@media(max-width:639px){#top{min-height:118svh}.hero-copy{padding-bottom:3.5rem}.bpm{display:none}.hero-grade{object-position:center top}}
 @media(min-width:768px){.desk{display:flex}.menu-btn,.mobile{display:none!important}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
