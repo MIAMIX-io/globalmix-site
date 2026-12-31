@@ -70,15 +70,16 @@ header.open .mobile{display:flex}
 .rail{border-bottom:1px solid color-mix(in srgb,var(--paper) 20%,transparent)}
 .rail-in,.wrap{max-width:72rem;margin:0 auto;padding-left:1.25rem;padding-right:1.25rem}
 .rail-in{display:flex;justify-content:space-between;align-items:baseline;padding-top:1rem;padding-bottom:1rem}
-#music{border-top:1px solid color-mix(in srgb,var(--paper) 30%,transparent);text-align:center}
-.music-in{max-width:48rem;margin:0 auto;padding:5rem 1.25rem}
-.poster-title{font-family:"Bodoni Moda",Didot,serif;font-weight:500;font-size:clamp(3.6rem,14vw,8rem);line-height:.92;text-transform:uppercase;margin:.8rem 0 0}
-.marks{display:flex;justify-content:center;gap:1rem;margin-top:1rem}
+#music{border-top:1px solid color-mix(in srgb,var(--paper) 30%,transparent);text-align:left}
+.music-in{max-width:72rem;margin:0 auto;padding:4.5rem 1.25rem 5.5rem}
+.music-split{display:grid;gap:2.75rem;align-items:center}
+.poster-title{font-family:"Bodoni Moda",Didot,serif;font-weight:500;font-size:clamp(3.4rem,8vw,6.75rem);line-height:.92;text-transform:uppercase;margin:.8rem 0 0}
+.marks{display:flex;justify-content:flex-start;gap:1rem;margin-top:1rem}
+.signup-slot{max-width:26rem;width:100%;margin:0}
 .mark{width:3rem;height:3rem;display:grid;place-items:center}
 .mark svg{width:1.5rem;height:1.5rem}
 .spot{background:#1DB954;color:var(--ink);border-radius:999px}
 .apple{background:#FC3C44;color:var(--paper);border-radius:.7rem}
-.signup-slot{max-width:28rem;margin:2.5rem auto 0}
 .form h3{margin:0;font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
 .form p{color:var(--ash);font-size:.875rem;line-height:1.55}
 label{display:block;margin-top:1.25rem;font-size:.875rem;font-weight:700}
@@ -137,6 +138,10 @@ footer{border-top:8px solid var(--signal);background:var(--ink);color:var(--pape
 .dock .steps i.beat{background:color-mix(in srgb,var(--ink) 55%,transparent)}
 .dock .steps i:not(.on):not(.beat){background:color-mix(in srgb,var(--ink) 20%,transparent)}
 body.playing{padding-bottom:5rem}
+@media(min-width:860px){
+  .music-split{grid-template-columns:minmax(0,1.15fr) minmax(16rem,.85fr);gap:3.5rem;align-items:center}
+  .signup-slot{justify-self:end}
+}
 @media(min-width:640px){
   .actions{flex-direction:row}
   .lanes-mini{grid-template-columns:repeat(4,1fr)}
@@ -204,18 +209,22 @@ body.playing{padding-bottom:5rem}
   <section id="music">
     <div class="rail"><div class="rail-in"><p class="kicker" style="color:var(--signal)">01</p><p class="kicker" style="color:color-mix(in srgb,var(--paper) 70%,transparent)">The single</p></div></div>
     <div class="music-in">
-      <p class="kicker">Julio Medina</p>
-      <h2 class="poster-title">Say Less</h2>
-      <p class="kicker" style="margin-top:2rem;color:color-mix(in srgb,var(--paper) 80%,transparent)">Available on</p>
-      <div class="marks" aria-hidden="true">
-        <span class="mark spot"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.4 16.2a.65.65 0 0 1-.9.22c-2.45-1.5-5.54-1.84-9.18-1a.65.65 0 1 1-.3-1.27c4-.9 7.42-.52 10.16 1.15.3.18.4.57.22.9Zm1.16-2.6a.8.8 0 0 1-1.1.27c-2.8-1.72-7.08-2.22-10.4-1.22a.8.8 0 0 1-.46-1.54c3.8-1.14 8.53-.59 11.76 1.4.35.22.46.68.2 1.09Zm.12-2.7C15.3 9.05 9.55 8.86 6.4 9.82a.95.95 0 1 1-.55-1.82c3.6-1.1 9.95-.88 13.88 1.4a.95.95 0 0 1-.95 1.65Z"/></svg></span>
-        <span class="mark apple"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.2 17.6a2.3 2.3 0 1 1-1.84-2.25V6.4l9.2-1.85v8.55a2.3 2.3 0 1 1-1.84-2.25V7.15l-5.52 1.1v9.35Z"/></svg></span>
-      </div>
-      <p class="sr">Spotify and Apple Music</p>
-      <p class="kicker" style="margin-top:2rem">Out January 22</p>
-      <p class="kicker" style="margin-top:.75rem;color:var(--ash)">Prod. by Allan Blank</p>
-      <div class="signup-slot">
-        <div class="ml-embedded" data-form="jnay2x"></div>
+      <div class="music-split">
+        <div>
+          <p class="kicker">Julio Medina</p>
+          <h2 class="poster-title">Say Less</h2>
+          <p class="kicker" style="margin-top:2rem;color:color-mix(in srgb,var(--paper) 80%,transparent)">Available on</p>
+          <div class="marks" aria-hidden="true">
+            <span class="mark spot"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.4 16.2a.65.65 0 0 1-.9.22c-2.45-1.5-5.54-1.84-9.18-1a.65.65 0 1 1-.3-1.27c4-.9 7.42-.52 10.16 1.15.3.18.4.57.22.9Zm1.16-2.6a.8.8 0 0 1-1.1.27c-2.8-1.72-7.08-2.22-10.4-1.22a.8.8 0 0 1-.46-1.54c3.8-1.14 8.53-.59 11.76 1.4.35.22.46.68.2 1.09Zm.12-2.7C15.3 9.05 9.55 8.86 6.4 9.82a.95.95 0 1 1-.55-1.82c3.6-1.1 9.95-.88 13.88 1.4a.95.95 0 0 1-.95 1.65Z"/></svg></span>
+            <span class="mark apple"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.2 17.6a2.3 2.3 0 1 1-1.84-2.25V6.4l9.2-1.85v8.55a2.3 2.3 0 1 1-1.84-2.25V7.15l-5.52 1.1v9.35Z"/></svg></span>
+          </div>
+          <p class="sr">Spotify and Apple Music</p>
+          <p class="kicker" style="margin-top:2rem">Out January 22</p>
+          <p class="kicker" style="margin-top:.75rem;color:var(--ash)">Prod. by Allan Blank</p>
+        </div>
+        <div class="signup-slot">
+          <div class="ml-embedded" data-form="jnay2x"></div>
+        </div>
       </div>
     </div>
   </section>
