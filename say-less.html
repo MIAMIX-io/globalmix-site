@@ -45,10 +45,12 @@ header.on,header.open{border-color:var(--line);background:color-mix(in srgb,var(
 .mobile{display:none;flex-direction:column;border-top:1px solid var(--line);padding:0 1.25rem}
 header.open .mobile{display:flex}
 .mobile a{text-decoration:none;border-bottom:1px solid var(--line);padding:1rem 0}
-#top{position:relative;min-height:185svh;overflow:hidden;background:var(--ink)}
+#top{position:relative;display:flex;flex-direction:column;min-height:185svh;overflow:hidden;background:var(--ink)}
 .hero-grade{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center center;transform:scale(1.12);transform-origin:center center;filter:contrast(1.5) brightness(.92) saturate(.15) grayscale(.7)}
 .hero-wash{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 72%,transparent) 0%,color-mix(in srgb,var(--ink) 34%,transparent) 20%,color-mix(in srgb,var(--ink) 22%,transparent) 42%,color-mix(in srgb,var(--ink) 78%,transparent) 70%,var(--ink) 90%),linear-gradient(102deg,color-mix(in srgb,var(--signal) 18%,transparent),transparent 40% 72%,color-mix(in srgb,var(--ink) 28%,transparent))}
-.hero-copy{position:relative;z-index:1;max-width:72rem;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:8rem 1.25rem 4.5rem}
+.hero-copy{position:relative;z-index:1;max-width:72rem;margin:0 auto;width:100%;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:8rem 1.25rem 2.5rem}
+.hero-foot{position:relative;z-index:1;max-width:72rem;width:100%;margin:auto auto 0;padding:2rem 1.25rem 4.5rem}
+.hero-foot .actions{margin-top:0}
 .display{font-weight:800;font-size:clamp(3.35rem,14vw,10.75rem);line-height:.8;letter-spacing:-.05em;margin:.9rem 0 0}
 .quote{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.75rem,3.4vw,2.75rem);line-height:1.25;margin:1.4rem 0 0}
 .actions{display:flex;flex-direction:column;gap:.75rem;margin-top:2rem}
@@ -131,7 +133,7 @@ body.playing{padding-bottom:5rem}
   .bpm{display:block}
   .foot{flex-direction:row;align-items:flex-end;justify-content:space-between}
 }
-@media(max-width:639px){#top{min-height:165svh}.hero-copy{padding-bottom:3.5rem}.bpm{display:none}.hero-grade{transform:none;object-position:center center}}
+@media(max-width:639px){#top{min-height:165svh}.hero-foot{padding-bottom:3.5rem}.bpm{display:none}.hero-grade{transform:none;object-position:center center}}
 @media(min-width:768px){.desk{display:flex}.menu-btn,.mobile{display:none!important}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -166,6 +168,8 @@ body.playing{padding-bottom:5rem}
     <p class="kicker">New single · Miami</p>
     <h1 class="display">Julio<br>Medina</h1>
     <p class="quote">Say Less.</p>
+  </div>
+  <div class="hero-foot">
     <div class="actions">
       <a class="btn btn-solid" href="#music">Out January 22</a>
       <button class="btn btn-line" type="button" id="hear">Hear the lanes</button>
