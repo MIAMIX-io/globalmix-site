@@ -1,5 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="#070707"/>
-  <rect width="4" height="32" fill="#C8102E"/>
-  <path fill="#F3F3F0" d="M9 7h16v4H13v3h12v4H13v3h12v4H9v-4h12v-3H9v-4h12V11H9V7z"/>
+  <style>
+    .tile { fill: #070707; }
+    .ring { fill: none; stroke: transparent; stroke-width: 2; }
+    .bar { fill: #C8102E; }
+    .mark { fill: #F3F3F0; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #101010; }
+      .ring { stroke: #F3F3F0; }
+      .bar { fill: #E1062E; }
+      .mark { fill: #FFFFFF; }
+    }
+  </style>
+  <rect class="tile" width="32" height="32"/>
+  <rect class="ring" x="1" y="1" width="30" height="30"/>
+  <rect class="bar" width="4" height="32"/>
+  <g class="mark">
+    <rect x="9" y="7" width="16" height="4"/>
+    <rect x="9" y="7" width="4" height="11"/>
+    <rect x="9" y="14" width="16" height="4"/>
+    <rect x="21" y="14" width="4" height="11"/>
+    <rect x="9" y="21" width="16" height="4"/>
+  </g>
 </svg>
