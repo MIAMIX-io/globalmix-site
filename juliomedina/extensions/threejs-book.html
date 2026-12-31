@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Julio Medina — Three.js Book Preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #0e0c0c; color: #f4efe6; font-family: system-ui, sans-serif; overflow: hidden; }
+  #stage { position: absolute; inset: 0; }
+  #stage canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+  .hint { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); font-size: 14px; letter-spacing: .08em; opacity: .7; pointer-events: none; text-align: center; }
+  .hint b { color: #b8975a; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<p class="hint">Drag or click a page · <b>Julio Medina</b> book preview</p>
+
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+// --- paper-material.js (adapted from zjy365/threejs-page-flip) ---
+const deformation = /* glsl */ `
+uniform float uProgress;
+uniform float uBend;
+uniform float uDirection;
+uniform float uLift;
+uniform vec2 uFold;
+uniform vec2 uCurl;
+uniform vec2 uRotation;
+varying vec2 vPaperUv;
+
+float paperRipple(vec2 p) {
+  return (sin(p.x * 7.2 + p.y * 2.7 + 0.8) * 0.4
+        + sin(p.x * 3.1 - p.y * 4.9) * 0.35
+        + cos(p.x * 13.4 + p.y * 8.1) * 0.12) * 0.012;
+}
+vec3 paperPosition(vec2 p) {
+  float x = p.x;
+  float y = (p.y - 0.5) * 1.377;
+  float along = x * uFold.x + y * uFold.y;
+  float across = -x * uFold.y + y * uFold.x;
+  float distance = max(0.0, along - uCurl.x);
+  float angle = distance / max(uCurl.y, 0.001) * uBend;
+  float sinc = abs(angle) < 0.0001 ? 1.0 : sin(angle) / angle;
+  float versine = abs(angle) < 0.0001 ? 0.0 : (1.0 - cos(angle)) / angle;
+  float curved = along - distance + distance * sinc;
+  vec3 shape = vec3(curved * uFold.x - across * uFold.y,
+                    curved * uFold.y + across * uFold.x,
+                    -uDirection * distance * versine);
+  vec3 result = vec3(shape.x * uRotation.x - shape.z * uRotation.y,
+                     shape.y,
+                     shape.x * uRotation.y + shape.z * uRotation.x);
+  float lift = 0.039 * sin(min(x / 0.145, 1.0) * 1.5707963);
+  lift -= 0.006 * smoothstep(0.145, 0.56, x);
+  lift += 0.006 * smoothstep(0.56, 0.73, x);
+  lift -= 0.012 * smoothstep(0.73, 1.0, x);
+  result.z += (lift + paperRipple(vec2(x,y)) * smoothstep(0.0,0.35,x)
+              * -cos(uProgress * 3.14159265)) * uLift;
+  return result;
+}
+`;
+
+function createPaperMaterial(front, back) {
+  const uniforms = {
+    uProgress: { value: 0 }, uBend: { value: 0 },
+    uDirection: { value: 1 }, uLift: { value: 1 },
+    uFold: { value: new THREE.Vector2(1, 0) },
+    uCurl: { value: new THREE.Vector2(0, 1) },
+    uRotation: { value: new THREE.Vector2(1, 0) },
+    uReverse: { value: back },
+  };
+  const material = new THREE.MeshStandardMaterial({
+    map: front, side: THREE.DoubleSide, roughness: 0.62, metalness: 0.08,
+  });
+  material.onBeforeCompile = shader => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = deformation + shader.vertexShader;
+    shader.vertexShader = shader.vertexShader.replace('#include <beginnormal_vertex>', `
+      vec3 center = paperPosition(uv);
+      vec3 dx = paperPosition(uv + vec2(0.012,0.0)) - center;
+      vec3 dy = paperPosition(uv + vec2(0.0,0.012)) - center;
+      vec3 objectNormal = normalize(cross(dx,dy));
+    `).replace('#include <begin_vertex>', `
+      vec3 transformed = paperPosition(uv);
+      vPaperUv = uv;
+    `);
+    shader.fragmentShader = 'uniform sampler2D uReverse;\nvarying vec2 vPaperUv;\n' + shader.fragmentShader;
+    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
+      vec4 frontInk = texture2D(map, vMapUv);
+      vec4 backInk = texture2D(uReverse, vec2(1.0-vPaperUv.x,vPaperUv.y));
+      vec4 ink = gl_FrontFacing ? frontInk : backInk;
+      vec3 throughInk = gl_FrontFacing ? backInk.rgb : frontInk.rgb;
+      diffuseColor *= ink;
+      diffuseColor.rgb *= mix(vec3(1.0),throughInk,0.035);
+      float fiber = fract(sin(dot(vPaperUv * 1500.0,vec2(12.9898,78.233))) * 43758.5453);
+      diffuseColor.rgb *= 0.98 + fiber * 0.02;
+    `);
+  };
+  const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide });
+  depth.onBeforeCompile = shader => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = deformation + shader.vertexShader;
+    shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = paperPosition(uv);');
+  };
+  return { material, depth, uniforms };
+}
+
+const clamp = THREE.MathUtils.clamp;
+const smooth = t => (t = clamp(t, 0, 1), t * t * (3 - 2 * t));
+const damp = (a, b, dt, seconds) => THREE.MathUtils.lerp(a, b, 1 - Math.exp(-dt / seconds));
+
+class PaperBook {
+  constructor(stage, textures, onChange) {
+    this.stage = stage;
+    this.onChange = onChange;
+    this.count = Math.ceil(textures.length / 2);
+    this.page = 0;
+    this.curl = 0.83;
+    this.speed = 1;
+    this.animations = new Map();
+    this.abort = new AbortController();
+    this.dirty = true;
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.PerspectiveCamera(40, 1, 0.1, 20);
+    this.camera.position.set(0, 0, 3.1);
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.1;
+    this.canvas = this.renderer.domElement;
+    this.canvas.tabIndex = 0;
+    stage.append(this.canvas);
+    this.group = new THREE.Group();
+    this.scene.add(this.group);
+    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x9ca79b, 2.0));
+    const light = new THREE.DirectionalLight(0xffffff, 2.6);
+    light.position.set(-3.5, 1.3, 4.1);
+    light.castShadow = true;
+    light.shadow.mapSize.set(2048, 2048);
+    Object.assign(light.shadow.camera, { left: -1.65, right: 1.65, top: 1.05, bottom: -1.05, near: 1, far: 8 });
+    light.shadow.bias = -0.0004;
+    this.scene.add(light);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.ShadowMaterial({ opacity: 0.11 }));
+    floor.position.z = -0.015;
+    floor.receiveShadow = true;
+    this.scene.add(floor);
+    this.sheets = Array.from({ length: this.count }, (_, i) => {
+      const { material, depth, uniforms } = createPaperMaterial(textures[i * 2], textures[i * 2 + 1] ?? textures[i * 2]);
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1.377, 48, 66), material);
+      mesh.customDepthMaterial = depth;
+      mesh.frustumCulled = false;
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      this.group.add(mesh);
+      return { mesh, uniforms, progress: i < this.page ? 1 : 0, angle: 0, angleTarget: 0, arc: 0, arcTarget: 0, direction: 1, directionTarget: 1 };
+    });
+    this.ray = new THREE.Raycaster();
+    this.plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+    this.hit = new THREE.Vector3();
+    this.pointerNdc = new THREE.Vector2();
+    this.bindPointer();
+    this.resizeObserver = new ResizeObserver(() => this.resize());
+    this.resizeObserver.observe(stage);
+    this.resize();
+    this.visible = true;
+    this.updateLoop();
+    this.emit();
+  }
+
+  resize() {
+    const { width, height } = this.stage.getBoundingClientRect();
+    this.camera.aspect = width / height;
+    this.viewHeight = Math.max(1.377 / 0.8, 2.3 / this.camera.aspect);
+    this.camera.fov = 2 * Math.atan(this.viewHeight / 2 / 3.1) * 180 / Math.PI;
+    this.camera.updateProjectionMatrix();
+    this.renderer.setSize(width, height, false);
+    this.dirty = true;
+  }
+
+  updateLoop() {
+    this.previousTime = 0;
+    this.dirty = true;
+    this.renderer.setAnimationLoop(time => this.frame(time));
+  }
+
+  point(event) {
+    const rect = this.canvas.getBoundingClientRect();
+    this.pointerNdc.set((event.clientX - rect.left) / rect.width * 2 - 1, -(event.clientY - rect.top) / rect.height * 2 + 1);
+    this.ray.setFromCamera(this.pointerNdc, this.camera);
+    this.ray.ray.intersectPlane(this.plane, this.hit);
+    return { x: this.hit.x - this.group.position.x, y: this.hit.y };
+  }
+
+  curve(sheet, point) {
+    const angle = clamp(-Math.atan2(point.y, Math.abs(point.x) + 0.15) * 0.48, -0.68, 0.68);
+    sheet.angleTarget = angle;
+    sheet.arcTarget = this.curl * (0.94 + Math.abs(point.y) * 0.08);
+  }
+
+  bindPointer() {
+    const listen = (type, handler) => this.canvas.addEventListener(type, handler);
+    listen('pointerdown', event => {
+      if (event.button !== 0 || this.gesture) return;
+      const point = this.point(event);
+      if (Math.abs(point.x) > 1.08 || Math.abs(point.y) > 0.75) return;
+      const forward = point.x >= 0;
+      const index = forward ? this.page : this.page - 1;
+      const sheet = this.sheets[index];
+      if (!sheet) return;
+      this.animations.delete(index);
+      this.curve(sheet, point);
+      sheet.directionTarget = forward ? 1 : -1;
+      this.gesture = { index, forward, startX: event.clientX, base: sheet.progress, target: sheet.progress, moved: false, speed: 0, pointerId: event.pointerId };
+      this.canvas.setPointerCapture(event.pointerId);
+      this.dirty = true;
+    });
+    listen('pointermove', event => {
+      const gesture = this.gesture;
+      if (!gesture || gesture.pointerId !== event.pointerId) return;
+      const dx = event.clientX - gesture.startX;
+      if (Math.abs(dx) > 6) gesture.moved = true;
+      const rect = this.canvas.getBoundingClientRect();
+      const sheetPixels = rect.height / this.viewHeight;
+      gesture.target = clamp(gesture.base - dx / (sheetPixels * 1.4), 0, 1);
+      this.curve(this.sheets[gesture.index], this.point(event));
+      this.dirty = true;
+    });
+    const release = event => {
+      const gesture = this.gesture;
+      if (!gesture || gesture.pointerId !== event.pointerId) return;
+      this.gesture = null;
+      if (this.canvas.hasPointerCapture(event.pointerId)) this.canvas.releasePointerCapture(event.pointerId);
+      const sheet = this.sheets[gesture.index];
+      const displacement = gesture.forward ? gesture.target - gesture.base : gesture.base - gesture.target;
+      const commit = !gesture.moved || displacement > 0.18;
+      const target = commit ? Number(gesture.forward) : Number(!gesture.forward);
+      if (commit) this.page += gesture.forward ? 1 : -1;
+      this.animate(gesture.index, target, gesture.speed);
+      this.emit();
+    };
+    listen('pointerup', release);
+    listen('pointercancel', release);
+  }
+
+  animate(index, target, velocity = 0) {
+    const sheet = this.sheets[index];
+    const distance = Math.abs(target - sheet.progress);
+    const duration = Math.max(0.22, 1.05 * Math.sqrt(distance)) / this.speed;
+    const launch = distance < 0.001 ? 0 : clamp(velocity * duration / (target - sheet.progress), 0, 2.3);
+    this.animations.set(index, { from: sheet.progress, to: target, start: performance.now(), duration: duration * 1000, launch });
+    this.dirty = true;
+  }
+
+  emit() {
+    this.onChange?.(this.page, this.count);
+  }
+
+  frame(time) {
+    const dt = this.previousTime ? Math.min((time - this.previousTime) / 1000, 0.05) : 1 / 60;
+    this.previousTime = time;
+    for (const [i, animation] of this.animations) {
+      const t = clamp((time - animation.start) / animation.duration, 0, 1);
+      const curve = (t ** 3 - 2 * t ** 2 + t) * animation.launch + smooth(t);
+      this.sheets[i].progress = THREE.MathUtils.lerp(animation.from, animation.to, curve);
+      if (t >= 1) this.animations.delete(i);
+    }
+    if (this.gesture) {
+      const sheet = this.sheets[this.gesture.index];
+      const next = damp(sheet.progress, this.gesture.target, dt, 0.12);
+      this.gesture.speed = (next - sheet.progress) / dt;
+      sheet.progress = next;
+    }
+    for (let i = 0; i < this.count; i++) {
+      const sheet = this.sheets[i];
+      if (!this.animations.has(i) && this.gesture?.index !== i) {
+        let rest = i < this.page ? 1 : 0;
+        if (Math.abs(sheet.progress - rest) > 0.00005) sheet.progress = damp(sheet.progress, rest, dt, 0.28);
+        else sheet.progress = rest;
+      }
+      for (const [key, seconds] of [['angle', 0.09], ['arc', 0.1], ['direction', 0.13]]) {
+        if (Math.abs(sheet[key] - sheet[key + 'Target']) > 0.00005) sheet[key] = damp(sheet[key], sheet[key + 'Target'], dt, seconds);
+        else sheet[key] = sheet[key + 'Target'];
+      }
+      const p = sheet.progress;
+      const angle = sheet.angle;
+      const cos = Math.cos(angle), sin = Math.sin(angle);
+      const curlLength = 1 - 0.6885 * Math.sin(Math.abs(angle));
+      const curlStart = 1 - curlLength;
+      const bend = Math.sin(p * Math.PI) * Math.PI * sheet.arc;
+      const edgeDistance = Math.max(0, cos + sin * (0.6885 * Math.sign(sin)) - curlStart);
+      const cornerAngle = edgeDistance / curlLength * bend;
+      const rotation = p * Math.PI + sheet.direction * edgeDistance * (Math.abs(cornerAngle) < 0.0001 ? 0 : (1 - Math.cos(cornerAngle)) / cornerAngle) * 0.5;
+      const u = sheet.uniforms;
+      u.uProgress.value = p;
+      u.uDirection.value = sheet.direction;
+      u.uBend.value = bend;
+      u.uFold.value.set(cos, sin);
+      u.uCurl.value.set(curlStart, curlLength);
+      u.uRotation.value.set(Math.cos(rotation), Math.sin(rotation));
+      u.uLift.value = 1;
+    }
+    this.renderer.render(this.scene, this.camera);
+  }
+}
+
+function makePage(title, lines, color = '#f4efe6', ink = '#2b2622') {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 705;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, 512, 705);
+  for (let i = 0; i < 800; i++) {
+    ctx.fillStyle = `rgba(0,0,0,${Math.random() * 0.03})`;
+    ctx.fillRect(Math.random() * 512, Math.random() * 705, 1, 1);
+  }
+  ctx.fillStyle = ink;
+  ctx.font = 'italic 28px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(title, 256, 80);
+  ctx.font = '16px Georgia, serif';
+  ctx.textAlign = 'left';
+  lines.forEach((line, i) => ctx.fillText(line, 48, 140 + i * 28));
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const pages = [
+  makePage('Adictos', ['Everyone is addicted to something.', 'To a person. To an emotion.', 'To money. To power. To pain.', '', 'A raw exploration of what', 'quietly takes control of our lives.'], '#1a0a10', '#f4efe6'),
+  makePage('Dedication', ['To the person I was when I thought', 'I wasn’t going to make it.', '', 'To my sister, Yanita.', 'To Maria S. · To Bri B.', 'And to Israel S.']),
+  makePage('Prologue', ['I did not write this book because', 'I had reached any conclusions.', '', 'I wrote it because I grew tired', 'of running from certain questions.']),
+  makePage('Hotel Lobby', ['I am not staying at this hotel.', 'And yet, I have been sitting in the', 'lobby for nearly an hour…']),
+  makePage('From Chamboli', ['to Miami', '', 'A true story of survival', 'and freedom.', '', 'Published 2025']),
+  makePage('Chapter 1', ['I was born in a forgotten corner', 'of Havana called Chamboli…', '', 'A place where life isn’t lived—', 'it is survived.']),
+  makePage('7 Values', ['Love · Integrity · Honesty', 'Respect · Responsibility', 'Gratitude · Perseverance', '', 'The values we refuse to betray.']),
+  makePage('Julio Medina', ['Cuban author · Miami', '', 'A life shaped by experience.', 'A voice shaped by truth.']),
+];
+
+const stage = document.getElementById('stage');
+const book = new PaperBook(stage, pages, (page, total) => {
+  console.log(`Page ${page} / ${total}`);
+});
+
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') book.turn?.(1);
+  if (e.key === 'ArrowLeft') book.turn?.(-1);
+});
+</script>
+</body>
+</html>
