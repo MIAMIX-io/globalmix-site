@@ -1847,34 +1847,22 @@ vec3 paperPosition(vec2 p){
 }`;
 
 function createPaperMaterial(front, back) {
+  // Reliable materials that always show content (no custom shader that can fail on some GPUs)
+  const frontMat = new THREE.MeshBasicMaterial({
+    map: front,
+    side: THREE.FrontSide
+  });
+  const backMat = new THREE.MeshBasicMaterial({
+    map: back,
+    side: THREE.FrontSide
+  });
+  // Dummy uniforms so the rest of the code doesn't break
   const uniforms = {
-    uProgress:{value:0}, uBend:{value:0}, uDirection:{value:1}, uLift:{value:1},
-    uFold:{value:new THREE.Vector2(1,0)}, uCurl:{value:new THREE.Vector2(0,1)},
-    uRotation:{value:new THREE.Vector2(1,0)}, uReverse:{value:back}
+    uProgress: {value: 0}, uBend: {value: 0}, uDirection: {value: 1},
+    uFold: {value: new THREE.Vector2(1,0)}, uCurl: {value: new THREE.Vector2(0,1)},
+    uRotation: {value: new THREE.Vector2(1,0)}
   };
-  const material = new THREE.MeshStandardMaterial({map:front, side:THREE.DoubleSide, roughness:0.62, metalness:0.08});
-  material.onBeforeCompile = shader => {
-    Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = deformation + shader.vertexShader;
-    shader.vertexShader = shader.vertexShader.replace('#include <beginnormal_vertex>', `
-      vec3 center=paperPosition(uv); vec3 dx=paperPosition(uv+vec2(0.012,0))-center; vec3 dy=paperPosition(uv+vec2(0,0.012))-center;
-      vec3 objectNormal=normalize(cross(dx,dy));`).replace('#include <begin_vertex>', `
-      vec3 transformed=paperPosition(uv); vPaperUv=uv;`);
-    shader.fragmentShader = 'uniform sampler2D uReverse;\nvarying vec2 vPaperUv;\n' + shader.fragmentShader;
-    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
-      vec4 frontInk=texture2D(map,vMapUv); vec4 backInk=texture2D(uReverse,vec2(1.0-vPaperUv.x,vPaperUv.y));
-      vec4 ink=gl_FrontFacing?frontInk:backInk; vec3 throughInk=gl_FrontFacing?backInk.rgb:frontInk.rgb;
-      diffuseColor*=ink; diffuseColor.rgb*=mix(vec3(1.0),throughInk,0.035);
-      float fiber=fract(sin(dot(vPaperUv*1500.0,vec2(12.9898,78.233)))*43758.5453);
-      diffuseColor.rgb*=0.98+fiber*0.02;`);
-  };
-  const depth = new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking, side:THREE.DoubleSide});
-  depth.onBeforeCompile = shader => {
-    Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = deformation + shader.vertexShader;
-    shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed=paperPosition(uv);');
-  };
-  return {material, depth, uniforms};
+  return {material: frontMat, backMat, depth: null, uniforms};
 }
 
 const clamp = THREE.MathUtils.clamp;
@@ -1892,7 +1880,8 @@ class PaperBook {
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(40, 1, 0.1, 20);
     this.camera.position.set(0, 0, 3.1);
-    this.renderer = new THREE.WebGLRenderer({antialias:false, alpha:true, powerPreference:'default'});
+    this.renderer = new THREE.WebGLRenderer({antialias:true, alpha:false});
+    this.renderer.setClearColor(0x1a1515, 1);
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1906,6 +1895,7 @@ class PaperBook {
     this.canvas.style.display = 'block';
     this.group = new THREE.Group();
     this.scene.add(this.group);
+    this.scene.background = new THREE.Color(0x0e0c0c);
     this.scene.add(new THREE.HemisphereLight(0xffffff, 0x9ca79b, 2.0));
     const light = new THREE.DirectionalLight(0xffffff, 2.6);
     light.position.set(-3.5, 1.3, 4.1);
@@ -1913,12 +1903,14 @@ class PaperBook {
     light.shadow.mapSize.set(1024, 1024);
     this.scene.add(light);
     this.sheets = Array.from({length:this.count}, (_,i) => {
-      const {material, depth, uniforms} = createPaperMaterial(textures[i*2], textures[i*2+1] ?? textures[i*2]);
-      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1.377, 32, 44), material);
-      mesh.customDepthMaterial = depth;
+      const {material, backMat, uniforms} = createPaperMaterial(textures[i*2], textures[i*2+1] ?? textures[i*2]);
+      const geo = new THREE.PlaneGeometry(1.6, 2.2);
+      const mesh = new THREE.Mesh(geo, material);
+      const backMesh = new THREE.Mesh(geo, backMat);
+      backMesh.rotation.y = Math.PI;
+      mesh.add(backMesh);
       mesh.frustumCulled = false;
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
+      mesh.position.x = 0;
       this.group.add(mesh);
       return {mesh, uniforms, progress:0, angle:0, angleTarget:0, arc:0, arcTarget:0, direction:1, directionTarget:1};
     });
@@ -2020,25 +2012,11 @@ class PaperBook {
         if (Math.abs(sheet.progress - rest) > 0.00005) sheet.progress = damp(sheet.progress, rest, dt, 0.28);
         else sheet.progress = rest;
       }
-      for (const [key, seconds] of [['angle',0.09],['arc',0.1],['direction',0.13]]) {
-        if (Math.abs(sheet[key] - sheet[key+'Target']) > 0.00005) sheet[key] = damp(sheet[key], sheet[key+'Target'], dt, seconds);
-        else sheet[key] = sheet[key+'Target'];
-      }
-      const p = sheet.progress, angle = sheet.angle;
-      const cos = Math.cos(angle), sin = Math.sin(angle);
-      const curlLength = 1 - 0.6885 * Math.sin(Math.abs(angle));
-      const curlStart = 1 - curlLength;
-      const bend = Math.sin(p * Math.PI) * Math.PI * sheet.arc;
-      const edgeDistance = Math.max(0, cos + sin * (0.6885 * Math.sign(sin)) - curlStart);
-      const cornerAngle = edgeDistance / curlLength * bend;
-      const rotation = p * Math.PI + sheet.direction * edgeDistance * (Math.abs(cornerAngle) < 0.0001 ? 0 : (1 - Math.cos(cornerAngle)) / cornerAngle) * 0.5;
-      const u = sheet.uniforms;
-      u.uProgress.value = p;
-      u.uDirection.value = sheet.direction;
-      u.uBend.value = bend;
-      u.uFold.value.set(cos, sin);
-      u.uCurl.value.set(curlStart, curlLength);
-      u.uRotation.value.set(Math.cos(rotation), Math.sin(rotation));
+      // Simple reliable page turn: rotate around the left edge
+      const p = sheet.progress;
+      sheet.mesh.rotation.y = -p * Math.PI;
+      sheet.mesh.position.x = -0.8 + Math.cos(p * Math.PI) * 0.8;
+      sheet.mesh.position.z = Math.sin(p * Math.PI) * 0.15;
     }
     this.renderer.render(this.scene, this.camera);
   }
