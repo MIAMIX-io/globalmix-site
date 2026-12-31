@@ -1813,300 +1813,143 @@ if('IntersectionObserver' in window){
 </div>
 
 <script type="importmap">
-{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "leafthrough": "https://cdn.jsdelivr.net/npm/leafthrough@0.1.8/dist/index.js"
+  }
+}
 </script>
 
 <script type="module">
-import * as THREE from 'three';
+import { LeafThrough } from 'leafthrough';
 
-// === paper-material (from zjy365/threejs-page-flip) ===
-const deformation = /* glsl */ `
-precision highp float;
-uniform float uProgress;
-uniform float uBend;
-uniform float uDirection;
-uniform float uLift;
-uniform vec2 uFold;
-uniform vec2 uCurl;
-uniform vec2 uRotation;
-varying vec2 vPaperUv;
-float paperRipple(vec2 p){return (sin(p.x*7.2+p.y*2.7+0.8)*0.4+sin(p.x*3.1-p.y*4.9)*0.35+cos(p.x*13.4+p.y*8.1)*0.12)*0.012;}
-vec3 paperPosition(vec2 p){
-  float x=p.x; float y=(p.y-0.5)*1.377;
-  float along=x*uFold.x+y*uFold.y; float across=-x*uFold.y+y*uFold.x;
-  float distance=max(0.0,along-uCurl.x);
-  float angle=distance/max(uCurl.y,0.001)*uBend;
-  float sinc=abs(angle)<0.0001?1.0:sin(angle)/angle;
-  float versine=abs(angle)<0.0001?0.0:(1.0-cos(angle))/angle;
-  float curved=along-distance+distance*sinc;
-  vec3 shape=vec3(curved*uFold.x-across*uFold.y,curved*uFold.y+across*uFold.x,-uDirection*distance*versine);
-  vec3 result=vec3(shape.x*uRotation.x-shape.z*uRotation.y,shape.y,shape.x*uRotation.y+shape.z*uRotation.x);
-  float lift=0.039*sin(min(x/0.145,1.0)*1.5707963)-0.006*smoothstep(0.145,0.56,x)+0.006*smoothstep(0.56,0.73,x)-0.012*smoothstep(0.73,1.0,x);
-  result.z+=(lift+paperRipple(vec2(x,y))*smoothstep(0.0,0.35,x)*-cos(uProgress*3.14159265))*uLift;
-  return result;
-}`;
-
-function createPaperMaterial(front, back) {
-  // Reliable materials that always show content (no custom shader that can fail on some GPUs)
-  const frontMat = new THREE.MeshBasicMaterial({
-    map: front,
-    side: THREE.FrontSide
-  });
-  const backMat = new THREE.MeshBasicMaterial({
-    map: back,
-    side: THREE.FrontSide
-  });
-  // Dummy uniforms so the rest of the code doesn't break
-  const uniforms = {
-    uProgress: {value: 0}, uBend: {value: 0}, uDirection: {value: 1},
-    uFold: {value: new THREE.Vector2(1,0)}, uCurl: {value: new THREE.Vector2(0,1)},
-    uRotation: {value: new THREE.Vector2(1,0)}
-  };
-  return {material: frontMat, backMat, depth: null, uniforms};
-}
-
-const clamp = THREE.MathUtils.clamp;
-const smooth = t => (t = clamp(t,0,1), t*t*(3-2*t));
-const damp = (a,b,dt,s) => THREE.MathUtils.lerp(a,b,1-Math.exp(-dt/s));
-
-class PaperBook {
-  constructor(stage, textures) {
-    this.stage = stage;
-    this.count = Math.ceil(textures.length / 2);
-    this.page = 0;
-    this.curl = 0.83;
-    this.speed = 1;
-    this.animations = new Map();
-    this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera(40, 1, 0.1, 20);
-    this.camera.position.set(0, 0, 3.1);
-    this.renderer = new THREE.WebGLRenderer({antialias:true, alpha:false});
-    this.renderer.setClearColor(0x1a1515, 1);
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.1;
-    this.canvas = this.renderer.domElement;
-    stage.append(this.canvas);
-    this.canvas.style.width = '100%';
-    this.canvas.style.height = '100%';
-    this.canvas.style.display = 'block';
-    this.group = new THREE.Group();
-    this.scene.add(this.group);
-    this.scene.background = new THREE.Color(0x0e0c0c);
-    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x9ca79b, 2.0));
-    const light = new THREE.DirectionalLight(0xffffff, 2.6);
-    light.position.set(-3.5, 1.3, 4.1);
-    light.castShadow = true;
-    light.shadow.mapSize.set(1024, 1024);
-    this.scene.add(light);
-    this.sheets = Array.from({length:this.count}, (_,i) => {
-      const {material, backMat, uniforms} = createPaperMaterial(textures[i*2], textures[i*2+1] ?? textures[i*2]);
-      const geo = new THREE.PlaneGeometry(1.6, 2.2);
-      const mesh = new THREE.Mesh(geo, material);
-      const backMesh = new THREE.Mesh(geo, backMat);
-      backMesh.rotation.y = Math.PI;
-      mesh.add(backMesh);
-      mesh.frustumCulled = false;
-      mesh.position.x = 0;
-      this.group.add(mesh);
-      return {mesh, uniforms, progress:0, angle:0, angleTarget:0, arc:0, arcTarget:0, direction:1, directionTarget:1};
-    });
-    this.ray = new THREE.Raycaster();
-    this.plane = new THREE.Plane(new THREE.Vector3(0,0,1), 0);
-    this.hit = new THREE.Vector3();
-    this.pointerNdc = new THREE.Vector2();
-    this.bindPointer();
-    this.resize();
-    new ResizeObserver(() => this.resize()).observe(stage);
-    this.renderer.setAnimationLoop(t => this.frame(t));
-  }
-  resize() {
-    const r = this.stage.getBoundingClientRect();
-    this.camera.aspect = r.width / r.height;
-    this.viewHeight = Math.max(1.377 / 0.8, 2.3 / this.camera.aspect);
-    this.camera.fov = 2 * Math.atan(this.viewHeight / 2 / 3.1) * 180 / Math.PI;
-    this.camera.updateProjectionMatrix();
-    this.renderer.setSize(r.width, r.height, false);
-  }
-  point(e) {
-    const rect = this.canvas.getBoundingClientRect();
-    this.pointerNdc.set((e.clientX-rect.left)/rect.width*2-1, -(e.clientY-rect.top)/rect.height*2+1);
-    this.ray.setFromCamera(this.pointerNdc, this.camera);
-    this.ray.ray.intersectPlane(this.plane, this.hit);
-    return {x: this.hit.x, y: this.hit.y};
-  }
-  curve(sheet, point) {
-    const angle = clamp(-Math.atan2(point.y, Math.abs(point.x)+0.15)*0.48, -0.68, 0.68);
-    sheet.angleTarget = angle;
-    sheet.arcTarget = this.curl * (0.94 + Math.abs(point.y)*0.08);
-  }
-  bindPointer() {
-    const listen = (t, h) => this.canvas.addEventListener(t, h);
-    listen('pointerdown', e => {
-      if (e.button !== 0 || this.gesture) return;
-      const p = this.point(e);
-      if (Math.abs(p.x) > 1.08 || Math.abs(p.y) > 0.75) return;
-      const forward = p.x >= 0;
-      const index = forward ? this.page : this.page - 1;
-      const sheet = this.sheets[index];
-      if (!sheet) return;
-      this.animations.delete(index);
-      this.curve(sheet, p);
-      sheet.directionTarget = forward ? 1 : -1;
-      this.gesture = {index, forward, startX: e.clientX, base: sheet.progress, target: sheet.progress, moved: false, speed: 0, pointerId: e.pointerId};
-      this.canvas.setPointerCapture(e.pointerId);
-    });
-    listen('pointermove', e => {
-      const g = this.gesture;
-      if (!g || g.pointerId !== e.pointerId) return;
-      const dx = e.clientX - g.startX;
-      if (Math.abs(dx) > 6) g.moved = true;
-      const rect = this.canvas.getBoundingClientRect();
-      const sheetPixels = rect.height / this.viewHeight;
-      g.target = clamp(g.base - dx / (sheetPixels * 1.4), 0, 1);
-      this.curve(this.sheets[g.index], this.point(e));
-    });
-    const release = e => {
-      const g = this.gesture;
-      if (!g || g.pointerId !== e.pointerId) return;
-      this.gesture = null;
-      if (this.canvas.hasPointerCapture(e.pointerId)) this.canvas.releasePointerCapture(e.pointerId);
-      const displacement = g.forward ? g.target - g.base : g.base - g.target;
-      const commit = !g.moved || displacement > 0.18;
-      const target = commit ? Number(g.forward) : Number(!g.forward);
-      if (commit) this.page += g.forward ? 1 : -1;
-      this.animate(g.index, target, g.speed);
-    };
-    listen('pointerup', release);
-    listen('pointercancel', release);
-  }
-  animate(index, target, velocity = 0) {
-    const sheet = this.sheets[index];
-    const distance = Math.abs(target - sheet.progress);
-    const duration = Math.max(0.22, 1.05 * Math.sqrt(distance)) / this.speed;
-    const launch = distance < 0.001 ? 0 : clamp(velocity * duration / (target - sheet.progress), 0, 2.3);
-    this.animations.set(index, {from: sheet.progress, to: target, start: performance.now(), duration: duration * 1000, launch});
-  }
-  frame(time) {
-    const dt = this.previousTime ? Math.min((time - this.previousTime)/1000, 0.05) : 1/60;
-    this.previousTime = time;
-    for (const [i, a] of this.animations) {
-      const t = clamp((time - a.start) / a.duration, 0, 1);
-      const curve = (t**3 - 2*t**2 + t) * a.launch + smooth(t);
-      this.sheets[i].progress = THREE.MathUtils.lerp(a.from, a.to, curve);
-      if (t >= 1) this.animations.delete(i);
-    }
-    if (this.gesture) {
-      const sheet = this.sheets[this.gesture.index];
-      const next = damp(sheet.progress, this.gesture.target, dt, 0.12);
-      this.gesture.speed = (next - sheet.progress) / dt;
-      sheet.progress = next;
-    }
-    for (let i = 0; i < this.count; i++) {
-      const sheet = this.sheets[i];
-      if (!this.animations.has(i) && this.gesture?.index !== i) {
-        let rest = i < this.page ? 1 : 0;
-        if (Math.abs(sheet.progress - rest) > 0.00005) sheet.progress = damp(sheet.progress, rest, dt, 0.28);
-        else sheet.progress = rest;
-      }
-      // Simple reliable page turn: rotate around the left edge
-      const p = sheet.progress;
-      sheet.mesh.rotation.y = -p * Math.PI;
-      sheet.mesh.position.x = -0.8 + Math.cos(p * Math.PI) * 0.8;
-      sheet.mesh.position.z = Math.sin(p * Math.PI) * 0.15;
-    }
-    this.renderer.render(this.scene, this.camera);
-  }
-}
-
-// === Page texture helpers ===
-const loader = new THREE.TextureLoader();
-function loadCover(url) {
-  return new Promise(resolve => {
-    loader.load(url, tex => {
-      tex.colorSpace = THREE.SRGBColorSpace;
-      resolve(tex);
-    }, undefined, () => resolve(makeTextPage('Cover', ['Image unavailable'])));
-  });
-}
-function makeTextPage(title, lines, bg = '#f4efe6', ink = '#2b2622') {
-  const c = document.createElement('canvas');
-  c.width = 512; c.height = 705;
-  const ctx = c.getContext('2d');
-  ctx.fillStyle = bg; ctx.fillRect(0,0,512,705);
-  for (let i=0;i<600;i++){ctx.fillStyle=`rgba(0,0,0,${Math.random()*0.025})`; ctx.fillRect(Math.random()*512,Math.random()*705,1,1);}
-  ctx.fillStyle = ink;
-  ctx.font = 'italic 26px Georgia,serif'; ctx.textAlign='center';
-  ctx.fillText(title, 256, 70);
-  ctx.font = '15px Georgia,serif'; ctx.textAlign='left';
-  lines.forEach((l,i) => ctx.fillText(l, 40, 120 + i*26));
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
-// Real covers (paths relative to extensions/ or absolute)
 const ADICTOS_COVER = 'https://www.globalmix.network/images/julio/PHOTO-2026-10-31-21-ADICTOS_upscale.jpg';
 const CHAMBOLI_COVER = 'https://www.globalmix.network/images/julio/PHOTO-2026-10-31-20MIAMI_upscale.jpg';
 
-async function buildBook(key) {
-  const stage = document.getElementById('bk-stage');
-  stage.innerHTML = '';
-  let textures = [];
-  if (key === 'adictos') {
-    const cover = await loadCover(ADICTOS_COVER);
-    textures = [
-      cover,
-      makeTextPage('Adictos', ['Everyone is addicted to something.', 'To a person. To an emotion. To money.', 'To power. To validation. To pain.', '', 'A raw and honest exploration of the', 'things that quietly take control of our lives.']),
-      makeTextPage('Dedication', ['To the person I was when I thought', 'I wasn’t going to make it.', '', 'To my sister, Yanita.', 'To Maria S. · To Bri B. · To Israel S.']),
-      makeTextPage('Prologue', ['I did not write this book because I had', 'reached any conclusions.', '', 'I wrote it because I grew tired of', 'running from certain questions.']),
-      makeTextPage('Hotel Lobby', ['I am not staying at this hotel.', 'And yet, I have been sitting in the lobby', 'for nearly an hour as if I belong here…']),
-      cover // back cover
-    ];
-  } else {
-    const cover = await loadCover(CHAMBOLI_COVER);
-    textures = [
-      cover,
-      makeTextPage('From Chamboli to Miami', ['A True Story of Survival and Freedom', '', 'From the humble corners of Chamboli,', 'in Havana, to the lights and challenges', 'of Miami.']),
-      makeTextPage('Chapter 1 · Chamboli', ['I was born in a forgotten corner of Havana', 'called Chamboli, a place where life isn’t', 'lived—it is survived.', '', 'Unplastered cinder-block walls, zinc roofs…']),
-      makeTextPage('Survival', ['My mother was the core that kept our', 'family standing. She was as strong as a rock', 'and as silent as a tomb.']),
-      cover
-    ];
+function makeTextPage(title, lines) {
+  const c = document.createElement('canvas');
+  c.width = 800; c.height = 1100;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#f4efe6';
+  ctx.fillRect(0, 0, 800, 1100);
+  // subtle paper noise
+  for (let i = 0; i < 800; i++) {
+    ctx.fillStyle = `rgba(0,0,0,${Math.random() * 0.03})`;
+    ctx.fillRect(Math.random() * 800, Math.random() * 1100, 1, 1);
   }
-  // ensure even count
-  if (textures.length % 2) textures.push(textures[textures.length-1]);
-  new PaperBook(stage, textures);
+  ctx.fillStyle = '#2b2622';
+  ctx.font = 'italic 36px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(title, 400, 90);
+  ctx.font = '20px Georgia, serif';
+  ctx.textAlign = 'left';
+  lines.forEach((l, i) => ctx.fillText(l, 60, 160 + i * 36));
+  return c.toDataURL('image/jpeg', 0.85);
 }
 
+function pagesFor(key) {
+  if (key === 'adictos') {
+    return [
+      ADICTOS_COVER,
+      makeTextPage('Adictos', [
+        'Everyone is addicted to something.',
+        'To a person. To an emotion. To money.',
+        'To power. To validation. To pain.',
+        '',
+        'A raw and honest exploration of the',
+        'things that quietly take control of our lives.'
+      ]),
+      makeTextPage('Dedication', [
+        'To the person I was when I thought',
+        'I wasn’t going to make it.',
+        '',
+        'To my sister, Yanita.',
+        'To Maria S. · To Bri B. · To Israel S.'
+      ]),
+      makeTextPage('Prologue', [
+        'I did not write this book because I had',
+        'reached any conclusions.',
+        '',
+        'I wrote it because I grew tired of',
+        'running from certain questions.'
+      ]),
+      makeTextPage('Hotel Lobby', [
+        'I am not staying at this hotel.',
+        'And yet, I have been sitting in the lobby',
+        'for nearly an hour as if I belong here…'
+      ]),
+      ADICTOS_COVER
+    ];
+  }
+  return [
+    CHAMBOLI_COVER,
+    makeTextPage('From Chamboli to Miami', [
+      'A True Story of Survival and Freedom',
+      '',
+      'From the humble corners of Chamboli,',
+      'in Havana, to the lights and challenges',
+      'of Miami.'
+    ]),
+    makeTextPage('Chapter 1 · Chamboli', [
+      'I was born in a forgotten corner of Havana',
+      'called Chamboli, a place where life isn’t',
+      'lived—it is survived.',
+      '',
+      'Unplastered cinder-block walls, zinc roofs…'
+    ]),
+    makeTextPage('Survival', [
+      'My mother was the core that kept our',
+      'family standing. She was as strong as a rock',
+      'and as silent as a tomb.'
+    ]),
+    CHAMBOLI_COVER
+  ];
+}
+
+let currentBook = null;
 const modal = document.getElementById('bk-modal');
+const stage = document.getElementById('bk-stage');
 const closeBtn = document.getElementById('bk-close');
-function closeModal(){ modal.style.display = 'none'; }
+
+function closeModal() {
+  modal.style.display = 'none';
+  if (currentBook) {
+    currentBook.dispose?.();
+    currentBook = null;
+  }
+  stage.innerHTML = '';
+}
 closeBtn.onclick = closeModal;
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 
-// Close mobile menu on any nav link click (including logo)
 document.querySelectorAll('nav a').forEach(a => {
   a.addEventListener('click', () => document.querySelector('nav').classList.remove('open'));
 });
 
-// Wire existing buttons
 document.querySelectorAll('[data-preview]').forEach(el => {
   el.addEventListener('click', async () => {
     modal.style.display = 'flex';
-    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    stage.innerHTML = '<div style="color:#f4efe6;padding:40px;text-align:center;font-family:Georgia,serif;">Opening book…</div>';
     try {
-      await buildBook(el.dataset.preview);
+      const pages = pagesFor(el.dataset.preview);
+      stage.innerHTML = '';
+      const container = document.createElement('div');
+      container.style.cssText = 'width:100%;height:100%;';
+      stage.appendChild(container);
+      currentBook = new LeafThrough(container, {
+        pages,
+        layout: 'single',
+        pageAspect: 1.377,
+        startPage: 0
+      });
     } catch (err) {
-      const stage = document.getElementById('bk-stage');
-      stage.innerHTML = '<div style="color:#f4efe6;padding:40px;text-align:center;font-family:Georgia,serif;">Preview unavailable<br><small>' + (err.message || err) + '</small></div>';
+      stage.innerHTML = '<div style="color:#f4efe6;padding:40px;text-align:center;">Could not open preview<br><small>' + (err.message || err) + '</small></div>';
     }
-    setTimeout(() => window.dispatchEvent(new Event('resize')), 100);
-    setTimeout(() => window.dispatchEvent(new Event('resize')), 400);
   });
 });
 </script>
+
+
 
 </body></html>
