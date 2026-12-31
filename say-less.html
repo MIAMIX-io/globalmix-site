@@ -54,11 +54,11 @@ header.open .mobile{display:flex}
 .display{font-weight:800;font-size:clamp(3.35rem,14vw,10.75rem);line-height:.8;letter-spacing:-.05em;margin:.9rem 0 0}
 .quote{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.75rem,3.4vw,2.75rem);line-height:1.25;margin:1.4rem 0 0}
 .actions{display:flex;flex-direction:column;gap:.75rem;margin-top:2rem}
-.btn{min-height:3rem;display:inline-flex;align-items:center;justify-content:center;padding:0 1.5rem;font-size:.875rem;font-weight:700;letter-spacing:.02em;text-decoration:none;border:0}
+.btn{min-height:3rem;display:inline-flex;align-items:center;justify-content:center;padding:0 1.5rem;font-size:.875rem;font-weight:700;letter-spacing:.02em;text-decoration:none;border:0;transition:background .18s ease,color .18s ease,border-color .18s ease}
 .btn-solid{background:var(--signal);color:var(--paper)}
 .btn-line{background:color-mix(in srgb,var(--ink) 30%,transparent);color:var(--paper);border:1px solid color-mix(in srgb,var(--paper) 70%,transparent);backdrop-filter:blur(6px)}
+.lanes-mini button{width:100%;text-align:left;background:none;border:0;border-top:1px solid color-mix(in srgb,var(--paper) 40%,transparent);color:inherit;padding:.75rem 0 0;transition:border-color .18s ease,color .18s ease}
 .lanes-mini{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.75rem 1.5rem}
-.lanes-mini button{width:100%;text-align:left;background:none;border:0;border-top:1px solid color-mix(in srgb,var(--paper) 40%,transparent);color:inherit;padding:.75rem 0 0}
 .lanes-mini .kicker{color:var(--signal);display:block}
 .lanes-mini span+span{display:block;margin-top:.25rem;font-size:.875rem;font-weight:700}
 .ticker{overflow:hidden;border-block:1px solid color-mix(in srgb,var(--paper) 28%,transparent)}
@@ -84,7 +84,18 @@ header.open .mobile{display:flex}
 label{display:block;margin-top:1.25rem;font-size:.875rem;font-weight:700}
 input{width:100%;margin-top:.5rem;background:transparent;border:1px solid color-mix(in srgb,var(--paper) 30%,transparent);color:var(--paper);padding:.75rem;font:inherit;font-size:1rem}
 input:focus{outline:none;border-color:var(--paper)}
-.form button{width:100%;margin-top:1.25rem;background:var(--paper);color:var(--ink)}
+.form button{width:100%;margin-top:1.25rem;background:var(--paper);color:var(--ink);transition:background .18s ease,color .18s ease}
+.play,.menu-btn,.dock button,.row-main{transition:background .18s ease,color .18s ease,border-color .18s ease,filter .18s ease}
+@media(hover:hover){
+  .btn-solid:hover{background:var(--paper);color:var(--ink)}
+  .btn-line:hover{background:var(--signal);color:var(--paper);border-color:var(--signal)}
+  .lanes-mini button:hover{border-top-color:var(--signal)}
+  .lanes-mini button:hover span+span{color:var(--signal)}
+  .form button:hover{background:var(--signal);color:var(--paper)}
+  .play:hover,.dock button:hover{filter:brightness(1.2)}
+  .menu-btn:hover{border-color:var(--signal);color:var(--signal)}
+  .row-main:hover b{color:var(--signal)}
+}
 .err{margin-top:.75rem;background:var(--signal);color:var(--paper);padding:.5rem .75rem;font-size:.875rem;font-weight:700}
 #lanes{background:var(--paper);color:var(--ink);border-top:8px solid var(--signal);scroll-margin-top:4.25rem}
 #music{scroll-margin-top:4.25rem}
