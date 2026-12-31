@@ -53,7 +53,7 @@ section{padding:110px 0}
 .small{font:500 12px var(--sans);letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
 nav{position:fixed;inset:0 0 auto;z-index:20;padding:calc(14px + env(safe-area-inset-top,0px)) 0 14px;background:rgba(14,12,12,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(184,151,90,.25)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px}
-nav b{font:400 19px var(--serif)}.nav-links{display:flex;gap:26px;font-size:13px;overflow-x:auto}
+nav b{font:400 19px var(--serif)}.logo{text-decoration:none;color:var(--iv)}.logo:hover{color:var(--gold)}.nav-links{display:flex;gap:26px;font-size:13px;overflow-x:auto}
 nav a{text-decoration:none;color:var(--mute);white-space:nowrap}nav a:hover,nav a:focus-visible{color:var(--gold);outline:0}
 #top{min-height:100svh;display:grid;align-items:center;position:relative;overflow:hidden;padding:120px 0 80px}
 #top .ph{position:absolute;inset:0 0 0 38%;background:center 15%/cover url(../../images/julio/PHOTO-2026-10-31-20-11-11%202_upscalev2.jpg)}
@@ -1158,7 +1158,7 @@ a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:
 </style>
 
 </head><body>
-<nav><div class="wrap"><b>Julio Medina</b><button class="hamburger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><div class="nav-links"><a href="#sobre">About</a><a href="#historia">Story</a><a href="#podcast">Podcast</a><a href="#valores">7 Values</a><a href="#libros">Books</a><a href="#galeria">Gallery</a><a href="#contacto">Contact</a></div></div></nav>
+<nav><div class="wrap"><a href="#top" class="logo"><b>Julio Medina</b></a><button class="hamburger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><div class="nav-links"><a href="#sobre">About</a><a href="#historia">Story</a><a href="#podcast">Podcast</a><a href="#valores">7 Values</a><a href="#libros">Books</a><a href="#galeria">Gallery</a><a href="#contacto">Contact</a></div></div></nav>
 <header id="top"><div class="ph"></div><div class="wrap"><p class="small">Author · Memoirist · Storyteller</p><h1>Julio<br>Medina</h1><hr class="rule"><p class="t">A life shaped by experience. A voice shaped by truth.</p><a class="btn" href="#libros">Explore my books</a><a class="btn" href="#podcast">7 Values Podcast</a></div></header>
 
 <section id="sobre" class="light"><div class="wrap two"><div>
@@ -2080,8 +2080,8 @@ const closeBtn = document.getElementById('bk-close');
 closeBtn.onclick = () => modal.close();
 modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
 
-// Close mobile menu on link click
-document.querySelectorAll('.nav-links a').forEach(a => {
+// Close mobile menu on any nav link click (including logo)
+document.querySelectorAll('nav a').forEach(a => {
   a.addEventListener('click', () => document.querySelector('nav').classList.remove('open'));
 });
 
