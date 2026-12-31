@@ -1161,15 +1161,16 @@ a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:
   line-height:1.15;
   padding:0 2px;
 }
-.card .front b.long{font-size:clamp(9px,2vw,13px)}
-.card .front b.mid{font-size:clamp(10px,2.2vw,14px)}
+.card .front b{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.card .front b.long{font-size:clamp(7.5px,1.6vw,10.5px);letter-spacing:-.01em}
+.card .front b.mid{font-size:clamp(8.5px,1.8vw,12px)}
 .card .back .d{font-size:clamp(11px,2.2vw,14px);line-height:1.35;max-width:100%;overflow-wrap:anywhere}
 .card .back .t{font-size:clamp(12px,2.4vw,16px);max-width:100%}
 @media(min-width:781px){
   .deck{flex-wrap:nowrap;gap:10px}
   .card{flex:1 1 0;min-width:0;max-width:none;height:210px;aspect-ratio:auto}
   .card .front b{font-size:clamp(9px,0.9vw,13px);white-space:nowrap}
-  .card .front b.long,.card .front b.mid{font-size:clamp(8px,0.75vw,11px)}
+  .card .front b.long{font-size:clamp(7px,0.65vw,9.5px);letter-spacing:-.015em}.card .front b.mid{font-size:clamp(7.5px,0.7vw,10.5px)}
 }
 .hamburger{display:none;background:none;border:0;color:var(--gold);font-size:24px;cursor:pointer;padding:4px;z-index:40}
 @media(max-width:780px){
@@ -1804,12 +1805,12 @@ if('IntersectionObserver' in window){
 }else load();
 })();
 </script>
-<dialog id="bk-modal" aria-label="Book preview" style="width:min(920px,94vw);max-height:92vh;background:transparent;border:0;padding:0;">
-  <div style="position:relative;width:100%;height:min(70vh,640px);background:#0e0c0c;border:1px solid #b8975a;">
+<div id="bk-modal" role="dialog" aria-label="Book preview" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(14,12,12,.92);align-items:center;justify-content:center;padding:20px;">
+  <div style="position:relative;width:min(920px,94vw);height:min(70vh,640px);min-height:420px;background:#0e0c0c;border:1px solid #b8975a;">
     <button type="button" id="bk-close" aria-label="Close" style="position:absolute;top:8px;right:8px;z-index:10;width:40px;height:40px;background:rgba(14,12,12,.85);color:#f4efe6;border:1px solid #b8975a;font-size:22px;cursor:pointer;">×</button>
-    <div id="bk-stage" style="width:100%;height:100%;min-height:420px;position:relative;"></div>
+    <div id="bk-stage" style="width:100%;height:100%;position:relative;"></div>
   </div>
-</dialog>
+</div>
 
 <script type="importmap">
 { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
@@ -2104,8 +2105,9 @@ async function buildBook(key) {
 
 const modal = document.getElementById('bk-modal');
 const closeBtn = document.getElementById('bk-close');
-closeBtn.onclick = () => modal.close();
-modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+function closeModal(){ modal.style.display = 'none'; }
+closeBtn.onclick = closeModal;
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 
 // Close mobile menu on any nav link click (including logo)
 document.querySelectorAll('nav a').forEach(a => {
@@ -2115,10 +2117,14 @@ document.querySelectorAll('nav a').forEach(a => {
 // Wire existing buttons
 document.querySelectorAll('[data-preview]').forEach(el => {
   el.addEventListener('click', async () => {
-    modal.showModal();
-    // Give iOS Safari a frame to compute dialog size before creating WebGL
+    modal.style.display = 'flex';
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    await buildBook(el.dataset.preview);
+    try {
+      await buildBook(el.dataset.preview);
+    } catch (err) {
+      const stage = document.getElementById('bk-stage');
+      stage.innerHTML = '<div style="color:#f4efe6;padding:40px;text-align:center;font-family:Georgia,serif;">Preview unavailable<br><small>' + (err.message || err) + '</small></div>';
+    }
     setTimeout(() => window.dispatchEvent(new Event('resize')), 100);
     setTimeout(() => window.dispatchEvent(new Event('resize')), 400);
   });
