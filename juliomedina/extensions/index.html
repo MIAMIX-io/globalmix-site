@@ -1148,6 +1148,29 @@ a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:
 }
 }
 
+
+/* Reliable card text containment (all viewports) */
+.deck{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:100%}
+.card{flex:0 1 120px;min-width:90px;max-width:160px;aspect-ratio:2/3;position:relative;overflow:hidden}
+.card .f{overflow:hidden;box-sizing:border-box;padding:14px 8px}
+.card .front b{
+  font-size:clamp(11px,2.4vw,16px);
+  max-width:100%;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  line-height:1.15;
+  padding:0 2px;
+}
+.card .front b.long{font-size:clamp(9px,2vw,13px)}
+.card .front b.mid{font-size:clamp(10px,2.2vw,14px)}
+.card .back .d{font-size:clamp(11px,2.2vw,14px);line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+.card .back .t{font-size:clamp(12px,2.4vw,16px);max-width:100%}
+@media(min-width:781px){
+  .deck{flex-wrap:nowrap;gap:10px}
+  .card{flex:1 1 0;min-width:0;max-width:none;height:210px;aspect-ratio:auto}
+  .card .front b{font-size:clamp(9px,0.9vw,13px);white-space:nowrap}
+  .card .front b.long,.card .front b.mid{font-size:clamp(8px,0.75vw,11px)}
+}
 .hamburger{display:none;background:none;border:0;color:var(--gold);font-size:24px;cursor:pointer;padding:4px;z-index:40}
 @media(max-width:780px){
   .hamburger{display:block}
@@ -1784,7 +1807,7 @@ if('IntersectionObserver' in window){
 <dialog id="bk-modal" aria-label="Book preview" style="width:min(920px,94vw);max-height:92vh;background:transparent;border:0;padding:0;">
   <div style="position:relative;width:100%;height:min(70vh,640px);background:#0e0c0c;border:1px solid #b8975a;">
     <button type="button" id="bk-close" aria-label="Close" style="position:absolute;top:8px;right:8px;z-index:10;width:40px;height:40px;background:rgba(14,12,12,.85);color:#f4efe6;border:1px solid #b8975a;font-size:22px;cursor:pointer;">×</button>
-    <div id="bk-stage" style="width:100%;height:100%;"></div>
+    <div id="bk-stage" style="width:100%;height:100%;min-height:420px;position:relative;"></div>
   </div>
 </dialog>
 
@@ -1797,6 +1820,7 @@ import * as THREE from 'three';
 
 // === paper-material (from zjy365/threejs-page-flip) ===
 const deformation = /* glsl */ `
+precision highp float;
 uniform float uProgress;
 uniform float uBend;
 uniform float uDirection;
@@ -1867,7 +1891,7 @@ class PaperBook {
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(40, 1, 0.1, 20);
     this.camera.position.set(0, 0, 3.1);
-    this.renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+    this.renderer = new THREE.WebGLRenderer({antialias:false, alpha:true, powerPreference:'default'});
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1876,6 +1900,9 @@ class PaperBook {
     this.renderer.toneMappingExposure = 1.1;
     this.canvas = this.renderer.domElement;
     stage.append(this.canvas);
+    this.canvas.style.width = '100%';
+    this.canvas.style.height = '100%';
+    this.canvas.style.display = 'block';
     this.group = new THREE.Group();
     this.scene.add(this.group);
     this.scene.add(new THREE.HemisphereLight(0xffffff, 0x9ca79b, 2.0));
@@ -2089,9 +2116,11 @@ document.querySelectorAll('nav a').forEach(a => {
 document.querySelectorAll('[data-preview]').forEach(el => {
   el.addEventListener('click', async () => {
     modal.showModal();
+    // Give iOS Safari a frame to compute dialog size before creating WebGL
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     await buildBook(el.dataset.preview);
-    // Force a resize after the dialog is open so the canvas gets correct dimensions
-    setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 100);
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 400);
   });
 });
 </script>
