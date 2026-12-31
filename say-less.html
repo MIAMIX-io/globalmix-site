@@ -78,7 +78,7 @@ header.open .mobile{display:flex}
 .mark svg{width:1.5rem;height:1.5rem}
 .spot{background:#1DB954;color:var(--ink);border-radius:999px}
 .apple{background:#FC3C44;color:var(--paper);border-radius:.7rem}
-.form{max-width:28rem;margin:2.5rem auto 0;text-align:left;border:1px solid color-mix(in srgb,var(--paper) 25%,transparent);padding:1.5rem}
+.signup-slot{max-width:28rem;margin:2.5rem auto 0}
 .form h3{margin:0;font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
 .form p{color:var(--ash);font-size:.875rem;line-height:1.55}
 label{display:block;margin-top:1.25rem;font-size:.875rem;font-weight:700}
@@ -151,6 +151,10 @@ body.playing{padding-bottom:5rem}
   .ticker-track{animation:none}
 }
 </style>
+<script>
+  (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+  ml('account', '2896716');
+</script>
 </head>
 <body>
 <header id="head">
@@ -210,14 +214,9 @@ body.playing{padding-bottom:5rem}
       <p class="sr">Spotify and Apple Music</p>
       <p class="kicker" style="margin-top:2rem">Out January 22</p>
       <p class="kicker" style="margin-top:.75rem;color:var(--ash)">Prod. by Allan Blank</p>
-      <form class="form" id="signup" novalidate>
-        <h3>The drop, then the rest</h3>
-        <p>The Say Less link, then new music the day it lands. Saved on this device.</p>
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required>
-        <p class="err" id="err" hidden></p>
-        <button class="btn" type="submit">Get the link</button>
-      </form>
+      <div class="signup-slot">
+        <div class="ml-embedded" data-form="jnay2x"></div>
+      </div>
     </div>
   </section>
 
@@ -269,7 +268,6 @@ const LANES = [
   {id:"rock", index:"04", name:"Rock", bpm:136, pocket:"Guitars with dirt on them. Louder, not longer.", note:"Backbeat and grit. The guitars stay dirty."}
 ];
 const TICKER = ["Julio Medina", "Say Less", "Allan Blank", "January 22"];
-const KEY = "jm-presave-v1";
 let lane = "hiphop";
 let playing = false;
 let step = -1;
@@ -508,27 +506,6 @@ const bars = () => document.querySelector("[data-meter].on, .detail.on [data-met
   }
   requestAnimationFrame(paint);
 })();
-
-const form = document.getElementById("signup");
-const err = document.getElementById("err");
-function savedView(record) {
-  form.innerHTML = `<p class="kicker" style="color:var(--signal)">You are on the list</p>
-    <p style="margin:.9rem 0 0;font-size:1.5rem;font-weight:800;letter-spacing:-.03em;color:var(--paper);overflow-wrap:anywhere">${record.email}</p>
-    <p>Say Less first. Then new music, the day it lands. Saved on this device.</p>
-    <button class="btn" type="button" id="reset" style="width:auto;background:none;color:var(--paper);text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:4px">Use a different email</button>`;
-  document.getElementById("reset").addEventListener("click", () => { localStorage.removeItem(KEY); location.reload(); });
-}
-try { const raw = localStorage.getItem(KEY); if (raw) { const p = JSON.parse(raw); if (p.email) savedView(p); } } catch (e) {}
-form.addEventListener("submit", e => {
-  e.preventDefault();
-  const email = document.getElementById("email");
-  if (!email) return;
-  const next = email.value.trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(next)) { err.hidden = false; err.textContent = "Use a real email so the link can find you."; return; }
-  const record = {email: next, at: new Date().toISOString()};
-  localStorage.setItem(KEY, JSON.stringify(record));
-  savedView(record);
-});
 </script>
 </body>
 </html>
