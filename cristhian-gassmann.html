@@ -163,7 +163,7 @@ main>#about{
 .networks a{display:grid;place-items:center;width:44px;height:44px}
 .social{display:flex;align-items:center;flex-wrap:wrap;gap:16px 30px;margin-top:30px}
 dialog{overscroll-behavior:contain}
-dialog img{display:block;width:100%;height:min(54vh,600px);object-fit:contain;background:#060908}
+dialog img{display:block;width:100%;aspect-ratio:16/10;height:auto;max-height:60vh;object-fit:cover;object-position:50% 25%;background:#060908}
 dialog .row{margin:12px 0}
 dialog button{padding:8px}
 dialog a{color:var(--metal);text-decoration:underline;text-underline-offset:4px}
@@ -172,7 +172,7 @@ dialog .panel{padding-bottom:24px}
 dialog .panel a{display:inline-block;margin:0 18px 10px 0}
 body:has(dialog[open]){overflow:hidden}
 [hidden]{display:none!important}
-@media(max-width:740px){.hero .portrait{aspect-ratio:5/4;max-height:none}.hero{padding-block:24px 48px}.hero img{object-position:50% 0%}.project:first-child .art{aspect-ratio:1.6}.split .art{aspect-ratio:1.6}.grid{gap:36px}}
+@media(max-width:740px){.hero .portrait{aspect-ratio:5/4;max-height:none}.hero{padding-block:24px 48px}.hero img{object-position:50% 0%}.project:first-child .art{aspect-ratio:1.6}.split .art{aspect-ratio:1.6}.grid{gap:36px}dialog img{aspect-ratio:4/5;max-height:55vh}}
 @media(prefers-reduced-motion:reduce){.project img{transition:none}}
 </style></head>
 <body id="top">
