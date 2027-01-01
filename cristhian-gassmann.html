@@ -47,8 +47,9 @@ nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 .burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer;padding:6px}
 @media(max-width:1024px){
   .burger{display:block;margin-left:auto}
-  .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .35s}
-  .links.open{max-height:420px}
+  .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+  .links.open{display:flex;max-height:calc(100dvh - 68px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain}
+  .links a{flex-shrink:0}
   .links a{width:100%;padding:14px 22px;border-top:1px solid var(--line)}
 }
 
@@ -286,6 +287,18 @@ theme.onclick=()=>{
  try{localStorage.setItem('cg-theme',choice)}catch{}
  render();
 };
+// Prefer the published Adobe family; exclude the retired serif and signature pair.
+const families = [...new Set(Array.from(document.fonts, face =>
+  face.family.replace(/["']/g, '')).filter(name =>
+  !/differently|ribbonetta|script|signature|(?:^|-)serif(?:-|$)/i.test(name)))];
+const adobe = families.find(name => /avenir/i.test(name))
+  || families.find(name => /sans|grotes|proxima|futura|neue|gothic|acumin|aktiv|poppins|montserrat/i.test(name))
+  || families[0];
+if (adobe) {
+  const root = document.documentElement;
+  const fallback = getComputedStyle(root).getPropertyValue('--sans');
+  root.style.setProperty('--sans', JSON.stringify(adobe) + ',' + fallback);
+}
 function fit(){
 for(const s of document.querySelectorAll('h1 span')){
  const w=s.parentElement.clientWidth;
