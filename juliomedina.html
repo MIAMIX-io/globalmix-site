@@ -650,7 +650,10 @@ footer{padding:28px;text-align:center;font-size:12px;color:var(--mute);border-to
 .card:nth-child(odd){transform:rotate(-1.2deg)}.card:nth-child(even){transform:rotate(1.2deg)}
 .card:hover{transform:translateY(-10px) rotate(0);box-shadow:10px 14px 0 rgba(0,0,0,.25)}
 .card i{font:italic 400 17px var(--serif);color:var(--gold);align-self:start}
-.card b{font:400 19px var(--serif);align-self:center;padding:0 2px}
+.card b{font:400 19px var(--serif);align-self:center;padding:0 2px;white-space:nowrap;line-height:1.1}
+.card.long b{font-size:13.5px;letter-spacing:-.01em}
+.card .back .t{font:400 16px var(--serif);color:var(--gold);white-space:nowrap}
+.card.long .back .t{font-size:13px}
 .card u{text-decoration:none;color:var(--gold);align-self:end;font-size:15px}
 .choice{max-width:700px;margin:0 auto;border-left:2px solid var(--gold);padding:6px 0 6px 24px}
 .choice p{font:italic 400 clamp(19px,2.3vw,23px)/1.55 var(--serif);margin:0;color:var(--iv)}
@@ -658,7 +661,7 @@ footer{padding:28px;text-align:center;font-size:12px;color:var(--mute);border-to
 #valores .close p{margin:0}#valores .close .big{font:400 clamp(22px,3vw,30px)/1.4 var(--serif);max-width:640px;margin:0 auto 28px}
 #valores .close .sig{font:500 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 #valores .close .sub{font:italic 400 18px var(--serif);color:#E4DACB;margin-top:8px}
-@media(max-width:780px){.card{flex-basis:calc(25% - 14px);min-width:78px;padding:12px 2px}.card b{font-size:14px}.card i,.card u{font-size:13px}}
+@media(max-width:780px){.card{flex-basis:calc(25% - 14px);min-width:78px;padding:12px 2px}.card b{font-size:13px}.card.long b{font-size:10.5px;letter-spacing:-.02em}.card i,.card u{font-size:12px}.card.long .back .t{font-size:11px}}
 @media(max-width:780px){section{padding:80px 0}.two,.story,.book{grid-template-columns:1fr;gap:40px}.book .cover,.bk-trig{max-width:230px}#top .ph{inset:0;opacity:.45}nav div{gap:18px}nav b{display:none}.frame{margin-right:16px}.frame::before{right:0}}
 @media(max-width:780px){
   #galeria .wrap{padding:0}
@@ -689,6 +692,8 @@ footer{padding:28px;text-align:center;font-size:12px;color:var(--mute);border-to
 @media(max-width:780px){
   .card{flex-basis:calc(33.33% - 10px);min-width:96px}
   .card b{font-size:12.5px}
+  .card.long b{font-size:10px;letter-spacing:-.02em}
+  .card.long .back .t{font-size:11px}
 }
 #phil{position:relative}
 #phil::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,12,12,.85),rgba(14,12,12,.3) 55%,rgba(14,12,12,0))}
@@ -1267,9 +1272,9 @@ a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:
 <div class="card" role="button" tabindex="0" aria-pressed="false"><div class="in"><div class="f front"><i>II</i><b>Integrity</b><u>◆</u></div><div class="f back"><span class="g">◆</span><span class="t">Integrity</span><span class="d">Acting the same when no one is watching.</span></div></div></div>
 <div class="card" role="button" tabindex="0" aria-pressed="false"><div class="in"><div class="f front"><i>III</i><b>Honesty</b><u>◆</u></div><div class="f back"><span class="g">◆</span><span class="t">Honesty</span><span class="d">Telling the truth, even when it costs you.</span></div></div></div>
 <div class="card" role="button" tabindex="0" aria-pressed="false"><div class="in"><div class="f front"><i>IV</i><b>Respect</b><u>◆</u></div><div class="f back"><span class="g">◆</span><span class="t">Respect</span><span class="d">Seeing the dignity in every person.</span></div></div></div>
-<div class="card" role="button" tabindex="0" aria-pressed="false"><div class="in"><div class="f front"><i>V</i><b>Responsibility</b><u>◆</u></div><div class="f back"><span class="g">◆</span><span class="t">Responsibility</span><span class="d">Owning your choices and what follows.</span></div></div></div>
+<div class="card long" role="button" tabindex="0" aria-pressed="false"><div class="in"><div class="f front"><i>V</i><b>Responsibility</b><u>◆</u></div><div class="f back"><span class="g">◆</span><span class="t">Responsibility</span><span class="d">Owning your choices and what follows.</span></div></div></div>
 <div class="card" role="button" tabindex="0" aria-pressed="false"><div class="in"><div class="f front"><i>VI</i><b>Gratitude</b><u>◆</u></div><div class="f back"><span class="g">◆</span><span class="t">Gratitude</span><span class="d">Honoring all that carried you here.</span></div></div></div>
-<div class="card" role="button" tabindex="0" aria-pressed="false"><div class="in"><div class="f front"><i>VII</i><b>Perseverance</b><u>◆</u></div><div class="f back"><span class="g">◆</span><span class="t">Perseverance</span><span class="d">The quiet strength to rise after every fall.</span></div></div></div>
+<div class="card long" role="button" tabindex="0" aria-pressed="false"><div class="in"><div class="f front"><i>VII</i><b>Perseverance</b><u>◆</u></div><div class="f back"><span class="g">◆</span><span class="t">Perseverance</span><span class="d">The quiet strength to rise after every fall.</span></div></div></div>
 </div>
 <p class="small hint">Tap a card to turn it over</p>
 <div class="copy"><p>7 Values is the podcast I host to explore the experiences, decisions, and lessons that define each person.</p>
