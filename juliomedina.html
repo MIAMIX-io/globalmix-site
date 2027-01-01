@@ -6,7 +6,7 @@
 <meta property="og:site_name" content="Julio Medina">
 <meta property="og:title" content="Julio Medina | Author">
 <meta property="og:description" content="A life shaped by experience. A voice shaped by truth.">
-<meta property="og:url" content="https://globalmix.network/">
+<meta property="og:url" content="https://www.globalmix.network/juliomedina.html">
 <meta property="og:image" content="https://globalmix.network/images/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -53,7 +53,7 @@ section{padding:110px 0}
 .small{font:500 12px var(--sans);letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
 nav{position:fixed;inset:0 0 auto;z-index:20;padding:calc(14px + env(safe-area-inset-top,0px)) 0 14px;background:rgba(14,12,12,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(184,151,90,.25)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px}
-nav b{font:400 19px var(--serif)}nav div{display:flex;gap:26px;font-size:13px;overflow-x:auto}
+nav b{font:400 19px var(--serif)}.logo{text-decoration:none;color:var(--iv)}.logo:hover{color:var(--gold)}.nav-links{display:flex;gap:26px;font-size:13px;overflow-x:auto}
 nav a{text-decoration:none;color:var(--mute);white-space:nowrap}nav a:hover,nav a:focus-visible{color:var(--gold);outline:0}
 #top{min-height:100svh;display:grid;align-items:center;position:relative;overflow:hidden;padding:120px 0 80px}
 #top .ph{position:absolute;inset:0 0 0 38%;background:center 15%/cover url(images/julio/PHOTO-2026-10-31-20-11-11%202_upscalev2.jpg)}
@@ -156,13 +156,39 @@ button.btn.bk-btn{
   cursor:pointer;
 }
 
-/* 3D Book Reader Dialog */
+/* 3D Book Reader Dialog – full-screen */
 #bk-modal{
-  width:min(920px,94vw);
-  max-width:94vw;
-  max-height:92vh;
-  overflow:visible;
-  color:var(--ink);
+  position:fixed !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:none !important;
+  background:rgba(14,12,12,.97) !important;
+  color:var(--iv);
+  display:none;
+  flex-direction:column;
+  z-index:200;
+  overflow:hidden;
+}
+#bk-modal[style*="display: flex"],
+#bk-modal[style*="display:flex"]{
+  display:flex !important;
+}
+#bk-stage{
+  flex:1;
+  position:relative;
+  width:100%;
+  min-height:0;
+  background:#0e0c0c;
+}
+#bk-stage canvas{
+  width:100% !important;
+  height:100% !important;
+  display:block;
 }
 #bk-modal::backdrop{
   background:rgba(10,8,8,.9);
@@ -676,7 +702,7 @@ footer{padding:28px;text-align:center;font-size:12px;color:var(--mute);border-to
     width: 100%;
     /* 90vw gives the portrait photo plenty of height to display both faces without clipping */
     height: 82vh;
-    background: center top / cover no-repeat url(https://globalmix.network/images/julio/PHOTO-2026-10-PAST.jpg);
+    background: center top / cover no-repeat url(https://www.globalmix.network/images/julio/PHOTO-2026-10-PAST.jpg);
     /* Softly blends the bottom of the photo into the black background behind the text */
     -webkit-mask-image: linear-gradient(180deg, #000 65%, transparent 100%);
     mask-image: linear-gradient(180deg, #000 65%, transparent 100%);
@@ -1147,11 +1173,43 @@ a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:
   .card u{width:82%}
 }
 }
+
+
+/* Reliable card text containment (all viewports) */
+.deck{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:100%}
+.card{flex:0 1 120px;min-width:90px;max-width:160px;aspect-ratio:2/3;position:relative;overflow:hidden}
+.card .f{overflow:hidden;box-sizing:border-box;padding:14px 8px}
+.card .front b{
+  font-size:clamp(11px,2.4vw,16px);
+  max-width:100%;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  line-height:1.15;
+  padding:0 2px;
+}
+.card .front b{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.card .front b.long{font-size:clamp(7.5px,1.6vw,10.5px);letter-spacing:-.01em}
+.card .front b.mid{font-size:clamp(8.5px,1.8vw,12px)}
+.card .back .d{font-size:clamp(11px,2.2vw,14px);line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+.card .back .t{font-size:clamp(12px,2.4vw,16px);max-width:100%}
+@media(min-width:781px){
+  .deck{flex-wrap:nowrap;gap:10px}
+  .card{flex:1 1 0;min-width:0;max-width:none;height:210px;aspect-ratio:auto}
+  .card .front b{font-size:clamp(9px,0.9vw,13px);white-space:nowrap}
+  .card .front b.long{font-size:clamp(7px,0.65vw,9.5px);letter-spacing:-.015em}.card .front b.mid{font-size:clamp(7.5px,0.7vw,10.5px)}
+}
+.hamburger{display:none;background:none;border:0;color:var(--gold);font-size:24px;cursor:pointer;padding:4px;z-index:40}
+@media(max-width:780px){
+  .hamburger{display:block}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(14,12,12,.95);flex-direction:column;padding:20px;gap:16px;border-bottom:1px solid rgba(184,151,90,.25);z-index:30}
+  nav.open .nav-links{display:flex}
+  nav b{display:block}
+}
 </style>
 
 </head><body>
-<nav><div class="wrap"><b>Julio Medina</b><div><a href="#sobre">About</a><a href="#historia">Story</a><a href="#podcast">Podcast</a><a href="#valores">7 Values</a><a href="#libros">Books</a><a href="#galeria">Gallery</a><a href="#contacto">Contact</a></div></div></nav>
-<header id="top"><div class="ph"></div><div class="wrap"><p class="small">Author · Memoirist · Storyteller</p><h1>Julio<br>Medina</h1><hr class="rule"><p class="t">A life shaped by experience. A voice shaped by truth.</p><a class="btn" href="#libros">Explore my books</a></div></header>
+<nav><div class="wrap"><a href="#top" class="logo"><b>Julio Medina</b></a><button class="hamburger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><div class="nav-links"><a href="#sobre">About</a><a href="#historia">Story</a><a href="#podcast">Podcast</a><a href="#valores">7 Values</a><a href="#libros">Books</a><a href="#galeria">Gallery</a><a href="#contacto">Contact</a></div></div></nav>
+<header id="top"><div class="ph"></div><div class="wrap"><p class="small">Author · Memoirist · Storyteller</p><h1>Julio<br>Medina</h1><hr class="rule"><p class="t">A life shaped by experience. A voice shaped by truth.</p><a class="btn" href="#libros">Explore my books</a><a class="btn" href="#podcast">7 Values Podcast</a></div></header>
 
 <section id="sobre" class="light"><div class="wrap two"><div>
 <h2>Identity, survival, love, exile, and the courage to begin again.</h2>
@@ -1174,7 +1232,7 @@ a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:
 <div class="wrap">
 <p class="small" style="text-align:center;margin:0">7 Values Podcast · Listen</p>
 <h2 class="eps-h">Latest episodes</h2>
-<p class="eps-sub">Real stories, honest conversations, and the values we refuse to betray.</p>
+<p class="eps-sub">Real stories, honest conversations, and the values we refuse to betray.</p><p style="text-align:center;margin:24px 0 0"><a class="btn" href="mailto:iamjuliomedina@gmail.com?subject=Notify%20me%20about%207%20Values%20Podcast">Notify me when Episode 1 drops</a></p>
 <div class="eps" id="eps" aria-roledescription="carousel" aria-label="Podcast episodes">
 <div class="eps-vp">
 <div class="eps-track" tabindex="0">
@@ -1273,41 +1331,7 @@ a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:
 <dialog id="lb"><img alt=""><button aria-label="Close">×</button></dialog>
 
 <!-- Interactive 3D Open-Book Preview Dialog -->
-<dialog id="bk-modal" aria-label="Book preview">
-  <div class="bkr-box">
-    <button type="button" class="bkr-x" aria-label="Close book preview">×</button>
-    <div class="bkr-stage">
-      <div class="bkr-book">
-        <!-- 3D Front Cover that swings open when the reader launches -->
-        <div class="bkr-fc" aria-hidden="true">
-          <div class="bkr-fc-f"><img alt=""></div>
-          <div class="bkr-fc-b"></div>
-        </div>
-        <!-- Left & Right Spread Pages -->
-        <div class="bkr-pg bkr-l">
-          <div class="bkr-head"></div>
-          <div class="bkr-body"></div>
-          <div class="bkr-foot"></div>
-        </div>
-        <div class="bkr-pg bkr-r">
-          <div class="bkr-head"></div>
-          <div class="bkr-body"></div>
-          <div class="bkr-foot"></div>
-        </div>
-        <!-- 3D Animated Turning Page Leaf -->
-        <div class="bkr-leaf" aria-hidden="true">
-          <div class="bkr-leaf-f"><div class="bkr-head"></div><div class="bkr-body"></div><div class="bkr-foot"></div></div>
-          <div class="bkr-leaf-b"><div class="bkr-head"></div><div class="bkr-body"></div><div class="bkr-foot"></div></div>
-        </div>
-      </div>
-    </div>
-    <div class="bkr-ctl">
-      <button type="button" class="bkr-nav pv" aria-label="Previous page">‹ Previous</button>
-      <span class="bkr-stat" aria-live="polite"></span>
-      <button type="button" class="bkr-nav nx" aria-label="Next page">Next page ›</button>
-    </div>
-  </div>
-</dialog>
+
 
 <section id="contacto"><div class="wrap"><p class="small">Connect</p><h2 style="margin-top:14px">Julio Medina</h2>
 
@@ -1426,248 +1450,10 @@ if(hint){
 if('IntersectionObserver' in window){
   new IntersectionObserver(e=>{inView=e[0].isIntersecting},{threshold:.25}).observe(document.querySelector('.deck'));
 }
-if(!reduce)setInterval(tick,EVERY);
+// Auto-shuffle disabled for better UX; use the Shuffle button only
 })();
 </script>
-<script>
-(()=>{
-// Interactive 3D Open-Book Preview Reader
-// Edit or replace any of the page HTML strings below with your exact manuscript excerpts.
-const BOOKS={
-  adictos:{
-    title:"Adictos",
-    cover:"images/julio/PHOTO-2026-10-31-21-ADICTOS_upscale.jpg",
-    pages:[
-      {
-        head:"Julio Medina",
-        foot:"i",
-        html:'<div class="bkr-title-card"><img class="bkr-mini" src="images/julio/PHOTO-2026-10-31-21-ADICTOS_upscale.jpg" alt=""><p class="bkr-kicker">Book Preview</p><h4>Adictos</h4><hr class="rule"><p class="bkr-sub">Everyone is addicted to something<br><em>By Julio Medina</em></p></div>'
-      },
-      {
-        head:"Dedication",
-        foot:"ii",
-        html:'<div style="display:flex;flex-direction:column;justify-content:space-between;height:100%;text-align:right;font-style:italic;padding:12px 0"><p style="margin:0">To the person I was when I thought I wasn’t<br>going to make it.</p><p style="margin:28px 0 0">To my sister, Yanita.<br>To Maria S.<br>To Bri B.<br>And to Israel S.<br>For being there when I needed it most.<br>There aren’t many people I can say that about.<br>Thank you.</p></div>'
-      },
-      {
-        head:"Prologue",
-        foot:"1",
-        html:'<p class="bkr-kicker">Opening</p><h4>Prologue</h4><p class="drop">I did not write this book because I had reached any conclusions.</p><p>I wrote it because I grew tired of running from certain questions.</p><p>For years, I believed that the important stories were the ones that happened outside of us: the journeys, the losses, the moves to new countries, the people who arrive and the people who leave.</p><p>With time, I came to understand that the hardest battles almost always take place in silence.<br>No one sees them. No one applauds them.<br>And many times, we cannot even explain that they are happening.</p>'
-      },
-      {
-        head:"Adictos",
-        foot:"2",
-        html:'<p>This book was born in one of those moments.<br>A moment when my life kept moving forward, but something inside me demanded to be faced.</p><p>I did not write these pages to convince anyone of anything. I did not write these pages to seem stronger, wiser, or braver than I really am.<br>I wrote them because I needed to understand which parts of myself I had lost along the way. And which ones were still worth saving.</p><p>If this book has a purpose, perhaps it is that. To remind us that there are emptinesses no city can fill. Wounds no change of scenery can heal. And questions that stay with us until we finally find the courage to listen to them.</p><p>This book is the result of trying to do exactly that. Even when the truth is uncomfortable. Even when it hurts. Even when it comes too late. Or right on time.</p>'
-      },
-      {
-        head:"Chapter I · Hotel lobby",
-        foot:"3",
-        html:'<p class="bkr-kicker">Chapter I</p><h4>“Hotel lobby”</h4><p class="drop">I am not staying at this hotel.</p><p>And yet, I have been sitting in the lobby for nearly an hour as if I belong here.<br>Back straight. Legs crossed. Phone in hand.<br>If anyone were to ask, I already have an answer prepared.<br>I’m waiting for my boyfriend. The reservation is under his name. He’ll be here any minute.</p><p>I’ve repeated it so many times in my head that it almost feels true.<br>But no one has asked. Not the receptionist. Not the guests dragging designer suitcases through the entrance.</p>'
-      },
-      {
-        head:"Adictos",
-        foot:"4",
-        html:'<p>Not the couples walking hand in hand across the lobby, talking about dinner reservations or tomorrow’s excursions.<br>No one.</p><p>There is something deeply humiliating about realizing that the lie you prepared to protect yourself was never going to be necessary because no one was paying attention in the first place.</p><p>I keep looking at my phone. Every now and then I swipe the screen to keep up the performance.<br>As if I have messages waiting. As if someone is about to text me. As if there is a place where I belong and people waiting to hear from me.</p>'
-      },
-      {
-        head:"Chapter I · Hotel lobby",
-        foot:"5",
-        html:'<p>I learned quickly that, in places like this, the difference between fitting in and being thrown out rarely depends on what you say.<br>It depends on what you look like.<br>Security doesn’t watch stories. It watches behavior.<br>If you look like someone who belongs, they usually leave you alone.</p><p>So I stay still. Too still.<br>The air conditioning falls from the ceiling like an invisible cold rain. It seeps through my shirt and leaves my skin chilled, but I do not move.</p><p>Moving too much attracts attention. Wandering without a destination attracts attention. Looking around for too long attracts attention.<br>Everything attracts attention when you are desperately trying not to attract any.</p>'
-      },
-      {
-        head:"Adictos",
-        foot:"6",
-        html:'<p>So I remain motionless.<br>Playing the strangest role of my life.<br>The role of a normal person.</p><p>Sometimes I watch the automatic doors open and close.<br>A family walks in. A couple walks out.<br>A businessman crosses the lobby talking on the phone.<br>A group of friends returns from the beach, still covered in salt.</p><p>Everyone seems to be heading somewhere. Everyone seems to have a destination.<br>A room. A reservation. An address. A plan.<br>I have none of those things.<br>All I have is this chair. This phone. And the next few hours to survive.</p>'
-      },
-      {
-        head:"Chapter I · Hotel lobby",
-        foot:"7",
-        html:'<p>No one looks at me twice. And maybe that should be comforting. But it isn’t.<br>Because when you’ve felt alone for too long, invisibility stops feeling like protection and starts feeling like a sentence.</p><p>Sometimes you need someone to see you.<br>Not out of vanity. Not out of pride.<br>Simply to confirm that you still exist. To remind yourself that you are still a person and not a ghost drifting among other bodies.</p><p>I am here. Sitting in the middle of a crowded hotel.<br>And yet I could disappear right now and probably nothing would change.<br>The front desk would keep operating. The doors would keep opening. The guests would keep arriving. The city would keep breathing.</p>'
-      },
-      {
-        head:"Adictos",
-        foot:"8",
-        html:'<p>And that hurts more than it should.<br>Because I am not waiting for anyone.<br>There is no boyfriend. There is no reservation.<br>There is no key card hidden in a pocket. There is no bed waiting for me upstairs.<br>There is no one wondering where I am. There is no one who will walk through those doors looking for me.<br>I am simply trying to get through the night. That’s all. Survive a few more hours. Make it to tomorrow.</p><p>And while I hold on to this small lie with a calm face and steady shoulders, my mind begins to travel backward.<br>Because stories never begin where we think they do.<br>People believe collapse happens suddenly. That one morning you wake up and realize you’ve lost everything.<br>But it doesn’t work that way.<br>The real falls are slow. Silent.<br>They begin long before anyone notices them. Long before you understand them yourself.</p>'
-      },
-      {
-        head:"Chapter I · Hotel lobby",
-        foot:"9",
-        html:'<p>And as I watch the reflection of the lights shimmer across the polished marble of the lobby, I realize that this story did not begin here.<br>It did not begin in Miami. It did not begin in this hotel. It did not even begin when I ran out of places to sleep.<br>It began much earlier.<br>It began the day I crossed a border believing I was stepping into a new life.<br>It began with the promises I made to myself. With the expectations I carried. With the version of myself I imagined I would find on the other side.</p><p>The story I have told a few times was not exactly a lie. But it wasn’t the truth either.<br>It was a simplified version. A version that was easier to say out loud. The version I could tell without feeling something break inside me.<br>Because some truths have edges. And when you’re still bleeding, learning how to name them can feel impossible.</p><p>But tonight is different. Maybe because I’m tired. Maybe because there is nothing left to protect. Maybe because holding on to a lie for too long becomes more exhausting than facing the truth.<br>So I’m going to tell it. All of it.</p>'
-      },
-      {
-        head:"Continue Reading",
-        foot:"10",
-        html:'<div class="bkr-cta-box"><p class="bkr-kicker">End of Preview</p><h4>Read the Full Book</h4><hr class="rule" style="margin:14px auto 18px"><p>Explore every chapter of <em>Adictos</em>—a raw meditation on attachment, migration, resilience, and human truth.</p><div class="bkr-cta-links"><a href="https://www.amazon.com/dp/B0HGT75RG5" target="_blank" rel="noopener">Buy on Amazon</a></div></div>'
-      }
-    ]
-  },
-  chamboli:{
-    title:"From Chamboli to Miami",
-    cover:"images/julio/PHOTO-2026-10-31-20MIAMI_upscale.jpg",
-    pages:[
-      {
-        head:"Julio Medina",
-        foot:"i",
-        html:'<div class="bkr-title-card"><img class="bkr-mini" src="images/julio/PHOTO-2026-10-31-20MIAMI_upscale.jpg" alt=""><p class="bkr-kicker">Autobiography · 2025</p><h4>From Chamboli to Miami</h4><hr class="rule"><p class="bkr-sub">A True Story of Survival and Freedom<br><em>(De Chamboli a Miami)</em></p></div>'
-      },
-      {
-        head:"Chapter 1 · Chamboli",
-        foot:"1",
-        html:'<p class="bkr-kicker">Chapter One</p><h4>1: Chamboli</h4><p class="drop">I was born in a forgotten corner of Havana called Chamboli, a place where life isn’t lived—it is survived. It was a neighborhood with a name of its own, yet a face sculpted by hopelessness. The streets had no asphalt, and the houses looked like remnants of an endless war.</p><p>Unplastered cinder-block walls, zinc roofs corroded by time, and floors of bare packed earth made up our world—turning into a swamp with the first rains. During hurricane season, the wind didn’t just tear away the roofs; it carried off our hope as well.</p>'
-      },
-      {
-        head:"From Chamboli to Miami",
-        foot:"2",
-        html:'<p>I am the youngest of my siblings, and our tiny house seemed to crumble with every gust of wind. We shared a single bed, and in our humble kitchen, my mother—with an almost magical ability—managed to feed our hungry mouths with whatever little she could find. With luck, we ate once a day; otherwise, we turned to sugar water or salt water to quiet the roar of our empty stomachs.</p><p>My mother was the core that kept our family standing. She was as strong as a rock and as silent as a tomb. She rarely spoke of her sorrows, though her eyes gave them away.</p>'
-      },
-      {
-        head:"Chapter 1 · Chamboli",
-        foot:"3",
-        html:'<p>Her hands were worn raw from washing other people’s clothes, her body marked by raising a group of children alone in a country that no longer had anything left to offer. She never mentioned politics, except when a curse slipped from her lips upon returning empty-handed from the market.</p><p>I remember the endless hours she spent in interminable lines just to bring home a little rice or a meager piece of chicken, barely enough for all of us. When there was nothing at all, her voice told us stories that distracted us, at least a little, from the hunger.</p>'
-      },
-      {
-        head:"From Chamboli to Miami",
-        foot:"4",
-        html:'<p>Going to school was a daily obligation, though I didn’t always manage to get there. Sometimes I had no shoes; other times, I preferred to avoid being mocked for my worn-out clothes and unkempt appearance.</p><p>I was skinny—not from age, but from scarcity—and quiet, more out of fear than shyness. I learned early that in Chamboli, surviving meant hardening yourself. Not physically, but in your soul. I learned not to cry, to endure, to swallow my rage, to stay silent in the face of insults. I learned to disappear whenever necessary.</p>'
-      },
-      {
-        head:"Chapter 1 · Chamboli",
-        foot:"5",
-        html:'<p>My sister Yanita was my protector and guide. Though not much older than me, she stepped into the role of mother whenever our own mother could give no more.</p><p>She dressed me, combed my hair, and shielded me from the harshness of life. One day, she waited for me outside school to share half of her croquette sandwich with me, knowing I hadn’t eaten. She saved me more times than I can remember, and she taught me how to be strong without losing tenderness.</p>'
-      },
-      {
-        head:"From Chamboli to Miami",
-        foot:"6",
-        html:'<p>Nights in Chamboli stretched out in the darkness. Often, there was no electricity, and our only lights were candles or makeshift lamps. Through the walls, you could hear the laughter, the arguments, and the crying of the neighbors. The neighborhood had a life of its own, even if it was so often filled with pain.</p><p>I remember lying down staring at the ceiling, dreaming of someday knowing another world. A place where I could walk without fear, without hunger or shame; where I could be myself, without pretending to have a hardness that did not live in my spirit.</p>'
-      },
-      {
-        head:"Continue Reading",
-        foot:"7",
-        html:'<div class="bkr-cta-box"><p class="bkr-kicker">End of Chapter 1</p><h4>Continue the Journey</h4><hr class="rule" style="margin:14px auto 18px"><p>Read the complete unfiltered testimony of survival, exile, and reinvention in English or Spanish.</p><div class="bkr-cta-links"><a href="https://www.thriftbooks.com/w/from-chamboli-to-miami-a-true-story-of-survival-and-freedom_julio-medina/56320548/" target="_blank" rel="noopener">English Edition</a><a href="https://books.apple.com/us/book/de-chamboli-a-miami/id6751433060" target="_blank" rel="noopener">Spanish Edition (Apple Books)</a><a href="https://www.amazon.com/dp/B0FGP1MJK4" target="_blank" rel="noopener">Spanish Ebook on Amazon</a></div></div>'
-      }
-    ]
-  }
-};
 
-const modal=document.getElementById('bk-modal');
-if(!modal)return;
-const fcImg=modal.querySelector('.bkr-fc-f img'),
-      pgL=modal.querySelector('.bkr-l'),
-      pgR=modal.querySelector('.bkr-r'),
-      leaf=modal.querySelector('.bkr-leaf'),
-      leafF=modal.querySelector('.bkr-leaf-f'),
-      leafB=modal.querySelector('.bkr-leaf-b'),
-      btnPv=modal.querySelector('.bkr-nav.pv'),
-      btnNx=modal.querySelector('.bkr-nav.nx'),
-      stat=modal.querySelector('.bkr-stat'),
-      btnClose=modal.querySelector('.bkr-x');
-
-const isMob=()=>matchMedia('(max-width:780px)').matches;
-const reduce=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-let curBook=null,idx=0,flipping=false;
-
-function fillPage(node,pg){
-  node.querySelector('.bkr-head').textContent=pg?pg.head:'';
-  node.querySelector('.bkr-body').innerHTML=pg?pg.html:'';
-  node.querySelector('.bkr-foot').textContent=pg?pg.foot:'';
-  node.scrollTop=0;
-}
-
-function render(){
-  if(!curBook)return;
-  const pgs=curBook.pages;
-  if(isMob()){
-    pgR.classList.add('mob-hide');
-    fillPage(pgL,pgs[idx]);
-    btnPv.disabled=idx<=0;
-    btnNx.disabled=idx>=pgs.length-1;
-    stat.textContent='Page '+(idx+1)+' of '+pgs.length;
-  }else{
-    pgR.classList.remove('mob-hide');
-    const spreadStart=idx-(idx%2);
-    idx=spreadStart;
-    fillPage(pgL,pgs[spreadStart]);
-    fillPage(pgR,pgs[spreadStart+1]||null);
-    btnPv.disabled=spreadStart<=0;
-    btnNx.disabled=spreadStart+2>=pgs.length;
-    stat.textContent='Pages '+(spreadStart+1)+'–'+Math.min(spreadStart+2,pgs.length)+' of '+pgs.length;
-  }
-}
-
-function turn(dir){
-  if(!curBook||flipping)return;
-  const pgs=curBook.pages;
-  if(isMob()||reduce()){
-    const step=isMob()?dir:dir*2;
-    const next=idx+step;
-    if(next<0||next>=pgs.length)return;
-    idx=next;
-    render();
-    return;
-  }
-  const next=idx+dir*2;
-  if(next<0||next>=pgs.length)return;
-  flipping=true;
-
-  if(dir>0){
-    fillPage(leafF,pgs[idx+1]||null);
-    fillPage(leafB,pgs[next]);
-    fillPage(pgR,pgs[next+1]||null);
-    leaf.className='bkr-leaf turn-nx';
-  }else{
-    fillPage(leafB,pgs[idx]);
-    fillPage(leafF,pgs[next+1]||null);
-    fillPage(pgL,pgs[next]);
-    leaf.className='bkr-leaf turn-pv';
-  }
-
-  setTimeout(()=>{
-    idx=next;
-    render();
-    leaf.className='bkr-leaf';
-    flipping=false;
-  },620);
-}
-
-function openBook(key){
-  const b=BOOKS[key];
-  if(!b)return;
-  curBook=b;
-  idx=0;
-  flipping=false;
-  leaf.className='bkr-leaf';
-  fcImg.src=b.cover;
-  fcImg.alt=b.title+' cover';
-  modal.classList.remove('is-open');
-  render();
-  modal.showModal();
-  if(reduce()){
-    modal.classList.add('is-open');
-  }else{
-    requestAnimationFrame(()=>requestAnimationFrame(()=>modal.classList.add('is-open')));
-  }
-}
-
-function closeBook(){
-  modal.classList.remove('is-open');
-  modal.close();
-}
-
-document.querySelectorAll('[data-preview]').forEach(el=>{
-  el.addEventListener('click',()=>openBook(el.dataset.preview));
-});
-
-btnPv.onclick=()=>turn(-1);
-btnNx.onclick=()=>turn(1);
-btnClose.onclick=closeBook;
-modal.addEventListener('click',e=>{if(e.target===modal)closeBook()});
-modal.addEventListener('close',()=>modal.classList.remove('is-open'));
-modal.addEventListener('keydown',e=>{
-  if(e.key==='ArrowRight')turn(1);
-  else if(e.key==='ArrowLeft')turn(-1);
-});
-window.addEventListener('resize',()=>{if(modal.open)render()});
-})();
-</script>
 <script>
 (()=>{
 const d=document.getElementById('lb'),im=d.querySelector('img'),box=document.getElementById('show');
@@ -2045,4 +1831,488 @@ if('IntersectionObserver' in window){
 }else load();
 })();
 </script>
+<div id="bk-modal" role="dialog" aria-label="Book preview" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(14,12,12,.96);flex-direction:column;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 28px;border-bottom:1px solid rgba(184,151,90,.4);flex-shrink:0;background:rgba(14,12,12,.6);">
+    <div>
+      <div style="font:500 11px/1 Poppins,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#B8975A;">Look Inside</div>
+      <div id="bk-title" style="font:400 22px/1.2 Lora,Georgia,serif;color:#F4EFE6;margin-top:4px;">Book</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a id="bk-buy" href="#" target="_blank" rel="noopener" style="padding:10px 20px;border:1px solid #B8975A;color:#B8975A;text-decoration:none;font:500 12px/1 Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;">Buy</a>
+      <button type="button" id="bk-close" aria-label="Close" style="width:42px;height:42px;background:transparent;color:#F4EFE6;border:1px solid #B8975A;font-size:24px;cursor:pointer;border-radius:2px;">×</button>
+    </div>
+  </div>
+  <div id="bk-stage" style="flex:1;position:relative;min-height:0;"></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 28px;border-top:1px solid rgba(184,151,90,.4);flex-shrink:0;background:rgba(14,12,12,.6);">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <button type="button" id="bk-prev" aria-label="Previous" style="width:44px;height:44px;border:1px solid #B8975A;background:transparent;color:#F4EFE6;font-size:20px;cursor:pointer;border-radius:2px;">←</button>
+      <span id="bk-count" style="font:500 13px/1 Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#B8975A;min-width:100px;text-align:center;">Cover</span>
+      <button type="button" id="bk-next" aria-label="Next" style="width:44px;height:44px;border:1px solid #B8975A;background:transparent;color:#F4EFE6;font-size:20px;cursor:pointer;border-radius:2px;">→</button>
+    </div>
+    <div style="font:300 12px/1 Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B9B0A4;">Click sides or use arrows</div>
+  </div>
+</div>
+
+<script type="module">
+const BOOKS = {
+  adictos: {
+    title: "Adictos",
+    buy: "https://www.amazon.com/dp/B0HGT75RG5",
+    pages: [
+      { type: "cover", url: "https://www.globalmix.network/images/julio/PHOTO-2026-10-31-21-ADICTOS_upscale.jpg" },
+      { type: "text", title: "Dedication", lines: [
+        "To the person I was when I thought",
+        "I wasn’t going to make it.",
+        "",
+        "To my sister, Yanita.",
+        "To Maria S.",
+        "To Bri B.",
+        "And to Israel S.",
+        "",
+        "For being there when I needed it most.",
+        "There aren’t many people I can say that about.",
+        "Thank you."
+      ]},
+      { type: "text", title: "Prologue", lines: [
+        "I did not write this book because I had",
+        "reached any conclusions.",
+        "",
+        "I wrote it because I grew tired of running",
+        "from certain questions.",
+        "",
+        "For years, I believed that the important",
+        "stories were the ones that happened outside",
+        "of us: the journeys, the losses, the moves",
+        "to new countries, the people who arrive",
+        "and the people who leave.",
+        "",
+        "With time, I came to understand that the",
+        "hardest battles almost always take place",
+        "in silence. No one sees them. No one",
+        "applauds them. And many times, we cannot",
+        "even explain that they are happening."
+      ]},
+      { type: "text", title: "Adictos", lines: [
+        "This book was born in one of those moments.",
+        "A moment when my life kept moving forward,",
+        "but something inside me demanded to be faced.",
+        "",
+        "I did not write these pages to convince",
+        "anyone of anything. I did not write these",
+        "pages to seem stronger, wiser, or braver",
+        "than I really am.",
+        "",
+        "I wrote them because I needed to understand",
+        "which parts of myself I had lost along",
+        "the way. And which ones were still worth saving."
+      ]},
+      { type: "text", title: "Adictos", lines: [
+        "If this book has a purpose, perhaps it is",
+        "that. To remind us that there are emptinesses",
+        "no city can fill. Wounds no change of scenery",
+        "can heal. And questions that stay with us",
+        "until we finally find the courage to listen",
+        "to them.",
+        "",
+        "This book is the result of trying to do",
+        "exactly that. Even when the truth is",
+        "uncomfortable. Even when it hurts.",
+        "Even when it comes too late. Or right on time."
+      ]},
+      { type: "text", title: "Chapter I · Hotel lobby", lines: [
+        "There is no boyfriend. There is no reservation.",
+        "There is no key card hidden in a pocket.",
+        "There is no bed waiting for me upstairs.",
+        "",
+        "There is no one wondering where I am.",
+        "There is no one who will walk through those",
+        "doors looking for me.",
+        "",
+        "I am simply trying to get through the night.",
+        "That’s all. Survive a few more hours.",
+        "Make it to tomorrow."
+      ]},
+      { type: "text", title: "Chapter I · Hotel lobby", lines: [
+        "And while I hold on to this small lie with",
+        "a calm face and steady shoulders, my mind",
+        "begins to travel backward.",
+        "",
+        "Because stories never begin where we think",
+        "they do. People believe collapse happens",
+        "suddenly. That one morning you wake up and",
+        "realize you’ve lost everything.",
+        "",
+        "But it doesn’t work that way.",
+        "The real falls are slow. Silent.",
+        "They begin long before anyone notices them."
+      ]},
+      { type: "text", title: "End of Preview", lines: [
+        "Continue reading the full book.",
+        "",
+        "Adictos is a raw meditation on attachment,",
+        "migration, resilience, and human truth.",
+        "",
+        "What are you willing to lose to keep",
+        "feeding the thing you cannot let go of?"
+      ]},
+      { type: "cover", url: "https://www.globalmix.network/images/julio/PHOTO-2026-10-31-21-ADICTOS_upscale.jpg" }
+    ]
+  },
+  chamboli: {
+    title: "From Chamboli to Miami",
+    buy: "https://www.amazon.com/dp/B0FGP1MJK4",
+    pages: [
+      { type: "cover", url: "https://www.globalmix.network/images/julio/PHOTO-2026-10-31-20MIAMI_upscale.jpg" },
+      { type: "text", title: "From Chamboli to Miami", lines: [
+        "A True Story of Survival and Freedom",
+        "",
+        "From the humble corners of Chamboli,",
+        "in Havana, to the lights and challenges",
+        "of Miami.",
+        "",
+        "This is my real, unfiltered testimony:",
+        "that of a Cuban man who went through pain,",
+        "repression, prison, migration, and hope",
+        "to build a new life far from fear."
+      ]},
+      { type: "text", title: "Chapter 1 · Chamboli", lines: [
+        "I was born in a forgotten corner of Havana",
+        "called Chamboli, a place where life isn’t",
+        "lived—it is survived.",
+        "",
+        "I was skinny—not from age, but from scarcity—",
+        "and quiet, more out of fear than shyness.",
+        "I learned early that in Chamboli, surviving",
+        "meant hardening yourself. Not physically,",
+        "but in your soul."
+      ]},
+      { type: "text", title: "Chapter 1 · Chamboli", lines: [
+        "I learned not to cry, to endure, to swallow",
+        "my rage, to stay silent in the face of insults.",
+        "I learned to disappear whenever necessary.",
+        "",
+        "My sister Yanita was my protector and guide.",
+        "Though not much older than me, she stepped",
+        "into the role of mother whenever our own",
+        "mother could give no more."
+      ]},
+      { type: "text", title: "Chapter 1 · Chamboli", lines: [
+        "She dressed me, combed my hair, and shielded",
+        "me from the harshness of life. One day, she",
+        "waited for me outside school to share half",
+        "of her croquette sandwich with me, knowing",
+        "I hadn’t eaten.",
+        "",
+        "She saved me more times than I can remember,",
+        "and she taught me how to be strong without",
+        "losing tenderness."
+      ]},
+      { type: "text", title: "Nights in Chamboli", lines: [
+        "Nights in Chamboli stretched out in the",
+        "darkness. Often, there was no electricity,",
+        "and our only lights were candles or",
+        "makeshift lamps.",
+        "",
+        "Through the walls, you could hear the laughter,",
+        "the arguments, and the crying of the neighbors.",
+        "The neighborhood had a life of its own,",
+        "even if it was so often filled with pain."
+      ]},
+      { type: "text", title: "End of Chapter 1", lines: [
+        "Continue the journey.",
+        "",
+        "Read the complete unfiltered testimony of",
+        "survival, exile, and reinvention—in English",
+        "or Spanish.",
+        "",
+        "From Chamboli to Miami."
+      ]},
+      { type: "cover", url: "https://www.globalmix.network/images/julio/PHOTO-2026-10-31-20MIAMI_upscale.jpg" }
+    ]
+  }
+};
+
+function makePage(title, lines) {
+  const c = document.createElement('canvas');
+  c.width = 900; c.height = 1260;
+  const ctx = c.getContext('2d');
+  // Paper background
+  ctx.fillStyle = '#f6f1e7';
+  ctx.fillRect(0, 0, 900, 1260);
+  // Subtle edge shading
+  const g = ctx.createLinearGradient(0, 0, 28, 0);
+  g.addColorStop(0, 'rgba(0,0,0,0.08)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 28, 1260);
+
+  ctx.fillStyle = '#5E1A26';
+  ctx.font = 'italic 36px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(title || '', 450, 120);
+
+  ctx.strokeStyle = '#B8975A';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(160, 150);
+  ctx.lineTo(740, 150);
+  ctx.stroke();
+
+  ctx.fillStyle = '#2b2622';
+  ctx.font = '24px Georgia, serif';
+  ctx.textAlign = 'left';
+  const startY = 220;
+  const lineH = 42;
+  (lines || []).forEach((l, i) => {
+    if (!l) return;
+    ctx.fillText(l, 90, startY + i * lineH);
+  });
+
+  // Footer
+  ctx.fillStyle = '#8a6d3b';
+  ctx.font = '16px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Julio Medina', 450, 1200);
+  return c;
+}
+
+let THREE = null;
+let engine = null;
+const modal = document.getElementById('bk-modal');
+const stage = document.getElementById('bk-stage');
+const closeBtn = document.getElementById('bk-close');
+const prevBtn = document.getElementById('bk-prev');
+const nextBtn = document.getElementById('bk-next');
+const countEl = document.getElementById('bk-count');
+const titleEl = document.getElementById('bk-title');
+const buyEl = document.getElementById('bk-buy');
+
+function closeModal() {
+  modal.style.display = 'none';
+  document.body.style.overflow = '';
+  if (engine) engine.stop();
+  // Do not clear stage — the Three.js canvas must stay attached
+}
+closeBtn.onclick = closeModal;
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+document.querySelectorAll('nav a').forEach(a => {
+  a.addEventListener('click', () => document.querySelector('nav').classList.remove('open'));
+});
+
+class FlipBookEngine {
+  constructor(THREE, container) {
+    this.THREE = THREE;
+    this.container = container;
+    this.pageW = 1.15;
+    this.pageH = 1.58;
+    this.sheets = [];
+    this.turnedCount = 0;
+    this.turning = false;
+    this.rafId = null;
+    this.running = false;
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.PerspectiveCamera(28, 1, 0.5, 20);
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.setClearColor(0x0e0c0c, 0);
+    this.renderer.domElement.style.width = '100%';
+    this.renderer.domElement.style.height = '100%';
+    this.renderer.domElement.style.display = 'block';
+    this.renderer.domElement.style.position = 'absolute';
+    this.renderer.domElement.style.inset = '0';
+    container.style.position = 'relative';
+    container.appendChild(this.renderer.domElement);
+    this.bookGroup = new THREE.Group();
+    this.bookGroup.scale.set(1.12, 1.12, 1);
+    this.scene.add(this.bookGroup);
+    const light = new THREE.HemisphereLight(0xffffff, 0x444444, 1.6);
+    this.scene.add(light);
+    this.resize();
+  }
+  async loadBook(pages) {
+    const THREE = this.THREE;
+    this.sheets.forEach(s => {
+      this.bookGroup.remove(s.mesh);
+      s.mesh.geometry?.dispose();
+    });
+    this.sheets = [];
+    this.turnedCount = 0;
+    const loader = new THREE.TextureLoader();
+    loader.setCrossOrigin('anonymous');
+    const loadOne = (page) => new Promise(resolve => {
+      if (page && page.type === 'text') {
+        const canvas = makePage(page.title, page.lines);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        resolve(tex);
+        return;
+      }
+      const url = page && page.url;
+      if (!url) { resolve(new THREE.Texture()); return; }
+      loader.load(url, tex => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.needsUpdate = true;
+        resolve(tex);
+      }, undefined, () => {
+        const canvas = makePage((page && page.title) || 'Cover', ['Cover image unavailable', '', 'The pages are still here.']);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.needsUpdate = true;
+        resolve(tex);
+      });
+    });
+    const textures = await Promise.all(pages.map(loadOne));
+    const sheetCount = Math.ceil(textures.length / 2);
+    const geo = new THREE.PlaneGeometry(this.pageW, this.pageH);
+    for (let i = 0; i < sheetCount; i++) {
+      const front = textures[i * 2];
+      const back = textures[i * 2 + 1] || front;
+      const mat = new THREE.MeshBasicMaterial({ map: front });
+      const backMat = new THREE.MeshBasicMaterial({ map: back });
+      const mesh = new THREE.Mesh(geo, mat);
+      const backMesh = new THREE.Mesh(geo, backMat);
+      backMesh.rotation.y = Math.PI;
+      mesh.add(backMesh);
+      mesh.frustumCulled = false;
+      this.bookGroup.add(mesh);
+      this.sheets.push({ mesh });
+    }
+    this.updateStack();
+    this.updateCount();
+    // Force a couple of frames so the new textures appear immediately
+    if (this.renderer && this.scene && this.camera) {
+      this.renderer.render(this.scene, this.camera);
+    }
+  }
+  updateStack() {
+    const N = this.sheets.length;
+    for (let i = 0; i < N; i++) {
+      const s = this.sheets[i];
+      const turned = i < this.turnedCount;
+      s.mesh.rotation.y = turned ? -Math.PI : 0;
+      s.mesh.position.x = turned ? -this.pageW * 0.48 : this.pageW * 0.48;
+      s.mesh.position.z = (i + 1) * 0.006;
+      s.mesh.visible = true;
+    }
+    const closed = this.turnedCount === 0 || this.turnedCount >= N;
+    this.bookGroup.position.x = closed ? (this.turnedCount === 0 ? -this.pageW * 0.2 : this.pageW * 0.2) : 0;
+  }
+  updateCount() {
+    const N = this.sheets.length;
+    if (this.turnedCount === 0) countEl.textContent = 'Cover';
+    else if (this.turnedCount >= N) countEl.textContent = 'End';
+    else countEl.textContent = 'Page ' + (this.turnedCount + 1);
+    prevBtn.disabled = this.turnedCount <= 0;
+    nextBtn.disabled = this.turnedCount >= N;
+  }
+  turnForward() { this.animateTurn(1); }
+  turnBackward() { this.animateTurn(-1); }
+  animateTurn(dir) {
+    if (this.turning) return;
+    const N = this.sheets.length;
+    const target = this.turnedCount + dir;
+    if (target < 0 || target > N) return;
+    const sheetIndex = dir > 0 ? this.turnedCount : this.turnedCount - 1;
+    const sheet = this.sheets[sheetIndex];
+    if (!sheet) return;
+    this.turning = true;
+    const from = dir > 0 ? 0 : -Math.PI;
+    const to = dir > 0 ? -Math.PI : 0;
+    const duration = 520;
+    const start = performance.now();
+    const ease = t => t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const p = ease(t);
+      sheet.mesh.rotation.y = from + (to - from) * p;
+      // Slight lift while turning
+      sheet.mesh.position.z = 0.04 + Math.sin(p * Math.PI) * 0.08;
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        this.turnedCount = target;
+        this.turning = false;
+        this.updateStack();
+        this.updateCount();
+      }
+    };
+    requestAnimationFrame(step);
+  }
+  resize() {
+    const w = Math.max(this.container.clientWidth || 0, window.innerWidth);
+    const h = Math.max(this.container.clientHeight || 0, window.innerHeight - 140);
+    this.camera.aspect = w / Math.max(h, 1);
+    // Fit the open book so it fills ~78% of the stage height (and stays inside the width)
+    const targetFill = 0.78;
+    const fovRad = (this.camera.fov * Math.PI) / 180;
+    const distH = (this.pageH / targetFill) / (2 * Math.tan(fovRad / 2));
+    const openW = this.pageW * 1.85;
+    const distW = (openW / Math.max(this.camera.aspect, 0.6)) / (2 * Math.tan(fovRad / 2));
+    const dist = Math.max(distH, distW * 0.92) * 0.96;
+    this.camera.position.set(0, 0.02, dist);
+    this.camera.lookAt(0, 0, 0);
+    this.camera.updateProjectionMatrix();
+    this.renderer.setSize(w, h, false);
+    const canvas = this.renderer.domElement;
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.display = 'block';
+    canvas.style.position = 'absolute';
+    canvas.style.inset = '0';
+  }
+  start() {
+    if (this.running) return;
+    this.running = true;
+    const tick = () => { if (!this.running) return; this.renderer.render(this.scene, this.camera); this.rafId = requestAnimationFrame(tick); };
+    tick();
+  }
+  stop() { this.running = false; if (this.rafId) cancelAnimationFrame(this.rafId); }
+}
+
+prevBtn.onclick = () => engine && engine.turnBackward();
+nextBtn.onclick = () => engine && engine.turnForward();
+
+document.querySelectorAll('[data-preview]').forEach(el => {
+  el.addEventListener('click', async () => {
+    const book = BOOKS[el.dataset.preview];
+    if (!book) return;
+    titleEl.textContent = book.title;
+    buyEl.href = book.buy;
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    // Only show the loading message if we do not already have a canvas
+    if (!engine) {
+      stage.innerHTML = '<div style="color:#F4EFE6;padding:60px;text-align:center;font-family:Georgia,serif;">Opening book…</div>';
+    }
+    try {
+      if (!THREE) THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+      if (!engine) {
+        stage.innerHTML = '';
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        engine = new FlipBookEngine(THREE, stage);
+        window.addEventListener('resize', () => engine && engine.resize());
+        stage.addEventListener('click', e => {
+          if (engine && engine.turning) return;
+          const r = stage.getBoundingClientRect();
+          if (e.clientX - r.left > r.width / 2) engine.turnForward();
+          else engine.turnBackward();
+        });
+      }
+      engine.resize();
+      engine.start();
+      await engine.loadBook(book.pages);
+      engine.resize();
+      requestAnimationFrame(() => engine && engine.resize());
+    } catch (err) {
+      stage.innerHTML = '<div style="color:#F4EFE6;padding:40px;text-align:center;">Could not open preview<br><small>' + (err.message || err) + '</small></div>';
+    }
+  });
+});
+</script>
+</script>
+
+
+
 </body></html>
