@@ -1,4 +1,0 @@
-;/*FB_PKG_DELIM*/
-
-__d("PolarisNidoGraduationDialogQuery_instagramRelayOperation",[],(function(t,n,r,o,a,i){a.exports="28013454165019484"}),null);
-__d("PolarisPostRoot.entrypoint",["JSResourceForInteraction","PolarisDesktopPostPageRelatedMediaGridQuery$Parameters","PolarisPostActionLoadPostQueryShortcodeQuery$Parameters","gkx","justknobx"],(function(t,n,r,o,a,i,l){"use strict";var e={getPreloadProps:function(t){var e=t.routeParams.shortcode,n=t.routeProps.media_owner_id,o=r("gkx")("4150")&&r("justknobx")._("9017");return{queries:babelHelpers.extends({},o&&{polarisPostQuery:{options:{},parameters:r("PolarisPostActionLoadPostQueryShortcodeQuery$Parameters"),variables:{shortcode:e}}},{polarisRelatedMediaQuery:{options:{},parameters:r("PolarisDesktopPostPageRelatedMediaGridQuery$Parameters"),variables:{count:7,media_owner_id:n}}})}},root:r("JSResourceForInteraction")("PolarisPostRoot.react").__setRef("PolarisPostRoot.entrypoint")};l.default=e}),98);

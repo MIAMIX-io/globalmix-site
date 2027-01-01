@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="RE">
+  <style>
+    rect { fill: #FFF8E8 }
+    #r { fill: #1B1220 }
+    #e { fill: #DE2A7C }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #060A1F }
+      #r { fill: #F6F1E7 }
+      #e { fill: #FF5A73 }
+    }
+  </style>
+  <rect width="64" height="64" rx="13"/>
+  <path id="r" fill-rule="evenodd" d="M8 48V16H21C36 16 37 33 27 36L34 48H26L19 37H15V48ZM15 22V31H21C28 31 28 22 21 22Z"/>
+  <path id="e" d="M36 16H57V22H43V29H55V35H43V42H57V48H36Z"/>
+</svg>
