@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="CG">
+  <style>
+    rect { fill: #f5f5f3 }
+    path { fill: #485763 }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #071b14 }
+      path { fill: #e6c578 }
+    }
+  </style>
+  <rect width="64" height="64" rx="13"/>
+  <path d="M34 14 30 21Q27 18 22 18C10 18 10 40 22 40Q25 40 28 38L31 45Q27 48 21 48C-1 48 -1 10 22 10Q29 10 34 14Z"/>
+  <path d="M58 22 54 27Q51 23 45 23C30 23 30 48 45 48Q50 48 53 46V39H44V33H59V50Q53 54 45 54C22 54 22 17 45 17Q53 17 58 22Z"/>
+</svg>
