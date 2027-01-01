@@ -27,7 +27,7 @@ nav{gap:clamp(16px,3vw,52px);font-size:clamp(14px,1.2vw,20px)}
 
 section{padding:clamp(48px,7vw,120px) 0;border-bottom:1px solid var(--rule)}
 .hero,.split{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
-.hero{padding:4vw 0 6vw;grid-template-columns:repeat(2,minmax(0,1fr))}.hero .portrait{order:-1}.hero>div{min-width:0}
+.hero{padding-block:4vw 6vw;grid-template-columns:repeat(2,minmax(0,1fr))}.hero .portrait{order:-1}.hero>div{min-width:0}
 h1,h2,h3,p,figure{margin:0}
 h1{line-height:1;font-weight:400;letter-spacing:-.06em}
 h1 span{display:block;width:max-content;font-size:min(8vw,130px)}
@@ -64,7 +64,7 @@ dialog .label{margin:0}
 dialog h3{margin-top:20px}
 @media(max-width:740px){
 header{padding:15px 0;gap:clamp(12px,5vw,32px)}.logo{font-size:29px}nav{gap:13px;font-size:13px}
-.hero,.split,.grid{grid-template-columns:100%;gap:30px}.hero{padding:44px 0}.role{margin:25px 0}.portrait{aspect-ratio:5/4}
+.hero,.split,.grid{grid-template-columns:100%;gap:30px}.hero{padding-block:44px}.role{margin:25px 0}.portrait{aspect-ratio:5/4}
 .grid{margin-top:28px}.project:first-child .art{aspect-ratio:1.5}.split .art{order:2}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -106,8 +106,8 @@ main>#work,main>#contact{
 @media(max-width:740px){main>.hero{padding-inline:5%}}
 
 .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero .portrait{width:100%;aspect-ratio:4/5;max-height:78vh}
-.hero img{object-position:50% 19%;filter:grayscale(1)}
+.hero .portrait{width:100%;aspect-ratio:4/5;max-height:max(78vh,38vw)}
+.hero img{object-position:50% 0%;filter:grayscale(1)}
 .project{min-width:0}
 .project .art{width:100%}.project img{transition:transform .6s}
 .project:hover img{transform:scale(1.025)}
@@ -129,7 +129,7 @@ dialog .panel{padding-bottom:24px}
 dialog .panel a{display:inline-block;margin:0 18px 10px 0}
 body:has(dialog[open]){overflow:hidden}
 [hidden]{display:none!important}
-@media(max-width:740px){.hero .portrait{aspect-ratio:5/4;max-height:none}.hero{padding-block:24px 48px}.hero img{object-position:50% 5%}.project:first-child .art{aspect-ratio:1.6}.split .art{aspect-ratio:1.6}.grid{gap:36px}}
+@media(max-width:740px){.hero .portrait{aspect-ratio:5/4;max-height:none}.hero{padding-block:24px 48px}.hero img{object-position:50% 0%}.project:first-child .art{aspect-ratio:1.6}.split .art{aspect-ratio:1.6}.grid{gap:36px}}
 @media(prefers-reduced-motion:reduce){.project img{transition:none}}
 </style></head>
 <body id="top">
