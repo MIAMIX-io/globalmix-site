@@ -2091,7 +2091,7 @@ function closeModal() {
   modal.style.display = 'none';
   document.body.style.overflow = '';
   if (engine) engine.stop();
-  stage.innerHTML = '';
+  // Do not clear stage — the Three.js canvas must stay attached
 }
 closeBtn.onclick = closeModal;
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
@@ -2108,6 +2108,7 @@ class FlipBookEngine {
     this.pageH = 1.58;
     this.sheets = [];
     this.turnedCount = 0;
+    this.turning = false;
     this.rafId = null;
     this.running = false;
     this.scene = new THREE.Scene();
@@ -2152,11 +2153,13 @@ class FlipBookEngine {
       if (!url) { resolve(new THREE.Texture()); return; }
       loader.load(url, tex => {
         tex.colorSpace = THREE.SRGBColorSpace;
+        tex.needsUpdate = true;
         resolve(tex);
       }, undefined, () => {
-        const canvas = makePage('Page', ['Image unavailable']);
+        const canvas = makePage((page && page.title) || 'Cover', ['Cover image unavailable', '', 'The pages are still here.']);
         const tex = new THREE.CanvasTexture(canvas);
         tex.colorSpace = THREE.SRGBColorSpace;
+        tex.needsUpdate = true;
         resolve(tex);
       });
     });
@@ -2178,6 +2181,10 @@ class FlipBookEngine {
     }
     this.updateStack();
     this.updateCount();
+    // Force a couple of frames so the new textures appear immediately
+    if (this.renderer && this.scene && this.camera) {
+      this.renderer.render(this.scene, this.camera);
+    }
   }
   updateStack() {
     const N = this.sheets.length;
@@ -2200,8 +2207,39 @@ class FlipBookEngine {
     prevBtn.disabled = this.turnedCount <= 0;
     nextBtn.disabled = this.turnedCount >= N;
   }
-  turnForward() { if (this.turnedCount < this.sheets.length) { this.turnedCount++; this.updateStack(); this.updateCount(); } }
-  turnBackward() { if (this.turnedCount > 0) { this.turnedCount--; this.updateStack(); this.updateCount(); } }
+  turnForward() { this.animateTurn(1); }
+  turnBackward() { this.animateTurn(-1); }
+  animateTurn(dir) {
+    if (this.turning) return;
+    const N = this.sheets.length;
+    const target = this.turnedCount + dir;
+    if (target < 0 || target > N) return;
+    const sheetIndex = dir > 0 ? this.turnedCount : this.turnedCount - 1;
+    const sheet = this.sheets[sheetIndex];
+    if (!sheet) return;
+    this.turning = true;
+    const from = dir > 0 ? 0 : -Math.PI;
+    const to = dir > 0 ? -Math.PI : 0;
+    const duration = 520;
+    const start = performance.now();
+    const ease = t => t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const p = ease(t);
+      sheet.mesh.rotation.y = from + (to - from) * p;
+      // Slight lift while turning
+      sheet.mesh.position.z = 0.04 + Math.sin(p * Math.PI) * 0.08;
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        this.turnedCount = target;
+        this.turning = false;
+        this.updateStack();
+        this.updateCount();
+      }
+    };
+    requestAnimationFrame(step);
+  }
   resize() {
     const w = Math.max(this.container.clientWidth || 0, window.innerWidth);
     const h = Math.max(this.container.clientHeight || 0, window.innerHeight - 140);
@@ -2244,15 +2282,19 @@ document.querySelectorAll('[data-preview]').forEach(el => {
     buyEl.href = book.buy;
     modal.style.display = 'flex';
     document.body.style.overflow = 'hidden';
-    stage.innerHTML = '<div style="color:#F4EFE6;padding:60px;text-align:center;font-family:Georgia,serif;">Opening book…</div>';
+    // Only show the loading message if we do not already have a canvas
+    if (!engine) {
+      stage.innerHTML = '<div style="color:#F4EFE6;padding:60px;text-align:center;font-family:Georgia,serif;">Opening book…</div>';
+    }
     try {
       if (!THREE) THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
-      stage.innerHTML = '';
-      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
       if (!engine) {
+        stage.innerHTML = '';
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
         engine = new FlipBookEngine(THREE, stage);
         window.addEventListener('resize', () => engine && engine.resize());
         stage.addEventListener('click', e => {
+          if (engine && engine.turning) return;
           const r = stage.getBoundingClientRect();
           if (e.clientX - r.left > r.width / 2) engine.turnForward();
           else engine.turnBackward();
