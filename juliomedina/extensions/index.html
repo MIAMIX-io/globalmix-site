@@ -1214,6 +1214,47 @@ a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:
   nav.open .nav-links{display:flex}
   nav b{display:block}
 }
+
+/* Long value titles: force a size that fits the card, even with uppercase tracking */
+.card b.long,
+.card.long b,
+#valores .card b.long,
+.wine .card b.long,
+#podcast .card b.long{
+  font-size:10px !important;
+  letter-spacing:.01em !important;
+  white-space:nowrap !important;
+  max-width:100% !important;
+  overflow:hidden !important;
+  text-overflow:clip !important;
+  line-height:1 !important;
+}
+.card .back .t.long,
+.card.long .back .t{
+  font-size:11px !important;
+  letter-spacing:.02em !important;
+  white-space:nowrap !important;
+}
+@media(max-width:780px){
+  .card b.long,
+  .card.long b,
+  #valores .card b.long{
+    font-size:8.5px !important;
+    letter-spacing:0 !important;
+  }
+  .card .back .t.long,
+  .card.long .back .t{
+    font-size:9.5px !important;
+    letter-spacing:0 !important;
+  }
+}
+@media(max-width:480px){
+  .card b.long,
+  .card.long b{
+    font-size:7.5px !important;
+    letter-spacing:-.01em !important;
+  }
+}
 </style>
 
 </head><body>
@@ -1272,9 +1313,9 @@ a.plat:hover,a.plat:focus-visible{background:var(--gold);color:var(--k);outline:
 <div class="card" role="button" tabindex="0" aria-pressed="false"><div class="in"><div class="f front"><i>II</i><b>Integrity</b><u>◆</u></div><div class="f back"><span class="g">◆</span><span class="t">Integrity</span><span class="d">Acting the same when no one is watching.</span></div></div></div>
 <div class="card" role="button" tabindex="0" aria-pressed="false"><div class="in"><div class="f front"><i>III</i><b>Honesty</b><u>◆</u></div><div class="f back"><span class="g">◆</span><span class="t">Honesty</span><span class="d">Telling the truth, even when it costs you.</span></div></div></div>
 <div class="card" role="button" tabindex="0" aria-pressed="false"><div class="in"><div class="f front"><i>IV</i><b>Respect</b><u>◆</u></div><div class="f back"><span class="g">◆</span><span class="t">Respect</span><span class="d">Seeing the dignity in every person.</span></div></div></div>
-<div class="card long" role="button" tabindex="0" aria-pressed="false"><div class="in"><div class="f front"><i>V</i><b>Responsibility</b><u>◆</u></div><div class="f back"><span class="g">◆</span><span class="t">Responsibility</span><span class="d">Owning your choices and what follows.</span></div></div></div>
+<div class="card long" role="button" tabindex="0" aria-pressed="false"><div class="in"><div class="f front"><i>V</i><b class="long">Responsibility</b><u>◆</u></div><div class="f back"><span class="g">◆</span><span class="t long">Responsibility</span><span class="d">Owning your choices and what follows.</span></div></div></div>
 <div class="card" role="button" tabindex="0" aria-pressed="false"><div class="in"><div class="f front"><i>VI</i><b>Gratitude</b><u>◆</u></div><div class="f back"><span class="g">◆</span><span class="t">Gratitude</span><span class="d">Honoring all that carried you here.</span></div></div></div>
-<div class="card long" role="button" tabindex="0" aria-pressed="false"><div class="in"><div class="f front"><i>VII</i><b>Perseverance</b><u>◆</u></div><div class="f back"><span class="g">◆</span><span class="t">Perseverance</span><span class="d">The quiet strength to rise after every fall.</span></div></div></div>
+<div class="card long" role="button" tabindex="0" aria-pressed="false"><div class="in"><div class="f front"><i>VII</i><b class="long">Perseverance</b><u>◆</u></div><div class="f back"><span class="g">◆</span><span class="t long">Perseverance</span><span class="d">The quiet strength to rise after every fall.</span></div></div></div>
 </div>
 <p class="small hint">Tap a card to turn it over</p>
 <div class="copy"><p>7 Values is the podcast I host to explore the experiences, decisions, and lessons that define each person.</p>
