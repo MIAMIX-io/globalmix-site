@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Julio Medina — Say Less</title>
+<meta name="description" content="Say Less, the new single from Julio Medina. Out January 22. Produced by Allan Blank. Miami.">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="say-less/favicon.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="say-less/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="say-less/apple-touch-icon.png">
+<link rel="canonical" href="https://www.globalmix.network/say-less.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Julio Medina">
+<meta property="og:title" content="Julio Medina — Say Less">
+<meta property="og:description" content="Say Less. Out January 22. Produced by Allan Blank.">
+<meta property="og:url" content="https://www.globalmix.network/say-less.html">
+<meta property="og:image" content="https://www.globalmix.network/say-less/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Julio Medina — Say Less">
+<meta name="twitter:description" content="Say Less. Out January 22. Produced by Allan Blank.">
+<meta name="twitter:image" content="https://www.globalmix.network/say-less/poster.jpg">
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "97b12db47e0e4b969e136916748c8e9b"}'></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#070707;--paper:#f3f3f0;--ash:#9a9a94;--line:#2a2a2a;--signal:#c8102e;--sans:"Syne",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);font-weight:500;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,a{font-family:inherit}
+button{cursor:pointer}
+a{color:inherit}
+img,video{max-width:100%}
+.hero-grade{max-width:none}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.kicker{font-weight:700;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;line-height:1.2}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+header{position:fixed;inset:0 0 auto;z-index:40;border-bottom:1px solid transparent;transition:background .2s,border-color .2s}
+header.on,header.open{border-color:var(--line);background:color-mix(in srgb,var(--ink) 92%,transparent);backdrop-filter:blur(12px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:72rem;margin:0 auto;padding:max(.875rem,env(safe-area-inset-top)) 1.25rem .75rem}
+.bar a{text-decoration:none}
+.desk{display:none;gap:1.5rem}
+.desk a{color:color-mix(in srgb,var(--paper) 80%,transparent);text-decoration:none}
+.desk a:hover{color:var(--paper)}
+.menu-btn{width:2.75rem;height:2.75rem;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--paper)}
+.mobile{display:none;flex-direction:column;border-top:1px solid var(--line);padding:0 1.25rem}
+header.open .mobile{display:flex}
+.mobile a{text-decoration:none;border-bottom:1px solid var(--line);padding:1rem 0}
+#top{position:relative;display:flex;flex-direction:column;min-height:185svh;overflow:hidden;background:var(--ink)}
+.hero-grade{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center center;transform:scale(1.12);transform-origin:center center;filter:contrast(1.5) brightness(.92) saturate(.15) grayscale(.7)}
+.hero-wash{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 72%,transparent) 0%,color-mix(in srgb,var(--ink) 34%,transparent) 20%,color-mix(in srgb,var(--ink) 22%,transparent) 42%,color-mix(in srgb,var(--ink) 78%,transparent) 70%,var(--ink) 90%),linear-gradient(102deg,color-mix(in srgb,var(--signal) 18%,transparent),transparent 40% 72%,color-mix(in srgb,var(--ink) 28%,transparent))}
+.hero-copy{position:relative;z-index:1;max-width:72rem;margin:0 auto;width:100%;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:8rem 1.25rem 2.5rem}
+.hero-foot{position:relative;z-index:1;max-width:72rem;width:100%;margin:auto auto 0;padding:2rem 1.25rem 4.5rem}
+.hero-foot .actions{margin-top:0}
+.display{font-weight:800;font-size:clamp(3.35rem,14vw,10.75rem);line-height:.8;letter-spacing:-.05em;margin:.9rem 0 0}
+.quote{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.75rem,3.4vw,2.75rem);line-height:1.25;margin:1.4rem 0 0}
+.actions{display:flex;flex-direction:column;gap:.75rem;margin-top:2rem}
+.btn{min-height:3rem;display:inline-flex;align-items:center;justify-content:center;padding:0 1.5rem;font-size:.875rem;font-weight:700;letter-spacing:.02em;text-decoration:none;border:0;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.btn-solid{background:var(--signal);color:var(--paper)}
+.btn-line{background:color-mix(in srgb,var(--ink) 30%,transparent);color:var(--paper);border:1px solid color-mix(in srgb,var(--paper) 70%,transparent);backdrop-filter:blur(6px)}
+.lanes-mini button{width:100%;text-align:left;background:none;border:0;border-top:1px solid color-mix(in srgb,var(--paper) 40%,transparent);color:inherit;padding:.75rem 0 0;transition:border-color .18s ease,color .18s ease}
+.lanes-mini{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.75rem 1.5rem}
+.lanes-mini .kicker{color:var(--signal);display:block}
+.lanes-mini span+span{display:block;margin-top:.25rem;font-size:.875rem;font-weight:700}
+.ticker{overflow:hidden;border-block:1px solid color-mix(in srgb,var(--paper) 28%,transparent)}
+.ticker-track{display:flex;width:max-content;animation:ticker 32s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker span{display:flex;align-items:center;gap:4.5rem;padding:1.15rem 3rem}
+.dot{width:.375rem;height:.375rem;background:var(--signal)}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.rail{border-bottom:1px solid color-mix(in srgb,var(--paper) 20%,transparent)}
+.rail-in,.wrap{max-width:72rem;margin:0 auto;padding-left:1.25rem;padding-right:1.25rem}
+.rail-in{display:flex;justify-content:space-between;align-items:baseline;padding-top:1rem;padding-bottom:1rem}
+#music{border-top:1px solid color-mix(in srgb,var(--paper) 30%,transparent);text-align:left}
+.music-in{max-width:72rem;margin:0 auto;padding:4.5rem 1.25rem 5.5rem}
+.music-split{display:grid;gap:2.75rem;align-items:center}
+.poster-title{font-family:"Bodoni Moda",Didot,serif;font-weight:500;font-size:clamp(3.4rem,8vw,6.75rem);line-height:.92;text-transform:uppercase;margin:.8rem 0 0}
+.marks{display:flex;justify-content:flex-start;gap:1rem;margin-top:1rem}
+.signup-slot{max-width:26rem;width:100%;margin:0}
+.mark{width:3rem;height:3rem;display:grid;place-items:center}
+.mark svg{width:1.5rem;height:1.5rem}
+.spot{background:#1DB954;color:var(--ink);border-radius:999px}
+.apple{background:#FC3C44;color:var(--paper);border-radius:.7rem}
+.form h3{margin:0;font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+.form p{color:var(--ash);font-size:.875rem;line-height:1.55}
+label{display:block;margin-top:1.25rem;font-size:.875rem;font-weight:700}
+input{width:100%;margin-top:.5rem;background:transparent;border:1px solid color-mix(in srgb,var(--paper) 30%,transparent);color:var(--paper);padding:.75rem;font:inherit;font-size:1rem}
+input:focus{outline:none;border-color:var(--paper)}
+.form button{width:100%;margin-top:1.25rem;background:var(--paper);color:var(--ink);transition:background .18s ease,color .18s ease}
+.play,.menu-btn,.dock button,.row-main{transition:background .18s ease,color .18s ease,border-color .18s ease,filter .18s ease}
+@media(hover:hover){
+  .btn-solid:hover{background:var(--paper);color:var(--ink)}
+  .btn-line:hover{background:var(--signal);color:var(--paper);border-color:var(--signal)}
+  .lanes-mini button:hover{border-top-color:var(--signal)}
+  .lanes-mini button:hover span+span{color:var(--signal)}
+  .form button:hover{background:var(--signal);color:var(--paper)}
+  .play:hover,.dock button:hover{filter:brightness(1.2)}
+  .menu-btn:hover{border-color:var(--signal);color:var(--signal)}
+  .row-main:hover b{color:var(--signal)}
+}
+.err{margin-top:.75rem;background:var(--signal);color:var(--paper);padding:.5rem .75rem;font-size:.875rem;font-weight:700}
+#lanes{background:var(--paper);color:var(--ink);border-top:8px solid var(--signal);scroll-margin-top:4.25rem}
+#music{scroll-margin-top:4.25rem}
+#lanes .rail{border-color:color-mix(in srgb,var(--ink) 15%,transparent)}
+.lanes-in{padding-top:5rem;padding-bottom:6rem}
+.lanes-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem}
+.lanes-head h2{margin:.6rem 0 0;max-width:36rem;font-size:clamp(2.25rem,5vw,3.75rem);line-height:1;letter-spacing:-.03em;font-weight:800}
+.lanes-head p{max-width:18rem;margin:0;font-size:.875rem;line-height:1.55;color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.rows{margin-top:3rem;border-top:2px solid var(--ink)}
+.row{display:flex;border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.row.open{background:var(--ink);color:var(--paper)}
+.row-main{flex:1;min-height:4rem;display:flex;align-items:center;gap:1rem;background:none;border:0;color:inherit;text-align:left;padding:.8rem .25rem}
+.row-main b{font-size:clamp(1.25rem,3vw,1.85rem);letter-spacing:-.03em}
+.bpm{margin-left:auto;font-size:.875rem;font-weight:500}
+.play{width:4rem;flex:none;border:0;border-left:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--signal);color:var(--paper);display:grid;place-items:center}
+.detail{display:none;gap:1.5rem;border-bottom:2px solid var(--ink);padding:1.5rem .25rem}
+.detail.on{display:grid}
+.detail h3{margin:0;font-size:1.125rem}
+.note{font-family:var(--serif);font-weight:400;font-size:1.125rem;line-height:1.55;color:color-mix(in srgb,var(--ink) 75%,transparent);margin:.7rem 0 0}
+.steps{display:flex;gap:.25rem;margin-top:1.5rem}
+.steps i{width:.4rem;height:2rem;background:var(--line);display:block}
+.steps i.on{background:var(--signal)}
+.steps i.beat{background:color-mix(in srgb,var(--ink) 55%,transparent)}
+.meter{height:9rem;display:flex;align-items:flex-end;gap:3px;border:1px solid var(--line);background:var(--ink);padding:.5rem}
+.meter i{flex:1;height:100%;transform-origin:bottom;background:var(--paper);transform:scaleY(.08)}
+.meter i.hot{background:var(--signal)}
+footer{border-top:8px solid var(--signal);background:var(--ink);color:var(--paper)}
+.foot{max-width:72rem;margin:0 auto;padding:2.5rem 1.25rem max(1.5rem,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:1.5rem}
+.foot strong{font-size:1.5rem;font-weight:800;letter-spacing:-.03em}
+.foot nav{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--signal)}
+.dock{position:fixed;inset:auto 0 0;z-index:40;background:var(--paper);color:var(--ink);border-top:1px solid var(--ink);display:none}
+.dock.on{display:block}
+.dock-in{max-width:72rem;margin:0 auto;padding:.75rem 1.25rem max(.75rem,env(safe-area-inset-bottom));display:flex;align-items:center;gap:1rem}
+.dock button{width:2.75rem;height:2.75rem;border:0;background:var(--signal);color:var(--paper);display:grid;place-items:center}
+.dock .steps{margin:0 0 0 auto}
+.dock .steps i{height:1.5rem;width:.25rem}
+.dock .steps i.beat{background:color-mix(in srgb,var(--ink) 55%,transparent)}
+.dock .steps i:not(.on):not(.beat){background:color-mix(in srgb,var(--ink) 20%,transparent)}
+body.playing{padding-bottom:5rem}
+@media(min-width:860px){
+  .music-split{grid-template-columns:minmax(0,1.15fr) minmax(16rem,.85fr);gap:3.5rem;align-items:center}
+  .signup-slot{justify-self:end}
+}
+@media(min-width:640px){
+  .actions{flex-direction:row}
+  .lanes-mini{grid-template-columns:repeat(4,1fr)}
+  .detail.on{grid-template-columns:1.2fr 1fr}
+  .bpm{display:block}
+  .foot{flex-direction:row;align-items:flex-end;justify-content:space-between}
+}
+@media(max-width:639px){#top{min-height:165svh}.hero-foot{padding-bottom:3.5rem}.bpm{display:none}.hero-grade{transform:none;object-position:center center}}
+@media(min-width:768px){.desk{display:flex}.menu-btn,.mobile{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ticker-track{animation:none}
+}
+</style>
+<script>
+  (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+  ml('account', '2896716');
+</script>
+</head>
+<body>
+<header id="head">
+  <div class="bar">
+    <a class="kicker" href="#top">Julio Medina</a>
+    <nav class="desk" aria-label="Page">
+      <a class="kicker" href="#music">Say Less</a>
+      <a class="kicker" href="#lanes">Lanes</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav"><span class="sr">Open menu</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav id="mobile-nav" class="mobile" aria-label="Page" hidden>
+    <a class="kicker" href="#music">Say Less</a>
+    <a class="kicker" href="#lanes">Lanes</a>
+  </nav>
+</header>
+
+<section id="top">
+  <video class="hero-grade" autoplay muted loop playsinline poster="say-less/poster.jpg" aria-hidden="true">
+    <source src="say-less/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-wash"></div>
+  <div class="hero-copy">
+    <p class="kicker">New single · Miami</p>
+    <h1 class="display">Julio<br>Medina</h1>
+    <p class="quote">Say Less.</p>
+  </div>
+  <div class="hero-foot">
+    <div class="actions">
+      <a class="btn btn-solid" href="#music">Out January 22</a>
+      <button class="btn btn-line" type="button" id="hear">Hear the lanes</button>
+    </div>
+    <ul class="lanes-mini">
+      <li><button type="button" data-pick="rnb"><span class="kicker">01</span><span>R&B and Pop</span></button></li>
+      <li><button type="button" data-pick="dance"><span class="kicker">02</span><span>Dance / Electronic</span></button></li>
+      <li><button type="button" data-pick="hiphop"><span class="kicker">03</span><span>Hip-Hop / Rap</span></button></li>
+      <li><button type="button" data-pick="rock"><span class="kicker">04</span><span>Rock</span></button></li>
+    </ul>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<main>
+  <section id="music">
+    <div class="rail"><div class="rail-in"><p class="kicker" style="color:var(--signal)">01</p><p class="kicker" style="color:color-mix(in srgb,var(--paper) 70%,transparent)">The single</p></div></div>
+    <div class="music-in">
+      <div class="music-split">
+        <div>
+          <p class="kicker">Julio Medina</p>
+          <h2 class="poster-title">Say Less</h2>
+          <p class="kicker" style="margin-top:2rem;color:color-mix(in srgb,var(--paper) 80%,transparent)">Available on</p>
+          <div class="marks" aria-hidden="true">
+            <span class="mark spot"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.4 16.2a.65.65 0 0 1-.9.22c-2.45-1.5-5.54-1.84-9.18-1a.65.65 0 1 1-.3-1.27c4-.9 7.42-.52 10.16 1.15.3.18.4.57.22.9Zm1.16-2.6a.8.8 0 0 1-1.1.27c-2.8-1.72-7.08-2.22-10.4-1.22a.8.8 0 0 1-.46-1.54c3.8-1.14 8.53-.59 11.76 1.4.35.22.46.68.2 1.09Zm.12-2.7C15.3 9.05 9.55 8.86 6.4 9.82a.95.95 0 1 1-.55-1.82c3.6-1.1 9.95-.88 13.88 1.4a.95.95 0 0 1-.95 1.65Z"/></svg></span>
+            <span class="mark apple"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.2 17.6a2.3 2.3 0 1 1-1.84-2.25V6.4l9.2-1.85v8.55a2.3 2.3 0 1 1-1.84-2.25V7.15l-5.52 1.1v9.35Z"/></svg></span>
+          </div>
+          <p class="sr">Spotify and Apple Music</p>
+          <p class="kicker" style="margin-top:2rem">Out January 22</p>
+          <p class="kicker" style="margin-top:.75rem;color:var(--ash)">Prod. by Allan Blank</p>
+        </div>
+        <div class="signup-slot">
+          <div class="ml-embedded" data-form="jnay2x"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lanes">
+    <div class="rail"><div class="rail-in"><p class="kicker" style="color:var(--signal)">02</p><p class="kicker" style="color:color-mix(in srgb,var(--ink) 60%,transparent)">The catalog</p></div></div>
+    <div class="wrap lanes-in">
+      <div class="lanes-head">
+        <div>
+          <p class="kicker" style="color:var(--signal)">Four lanes · One voice</p>
+          <h2>Press play. The sketch changes with the lane.</h2>
+        </div>
+        <p>Studio sketches, not the masters. Say Less is still in the room. These are the colors the catalog moves through.</p>
+      </div>
+      <div class="rows" id="rows"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <strong>Julio Medina</strong>
+      <p class="kicker" style="color:var(--ash);margin:.5rem 0 0">Artist · Miami</p>
+    </div>
+    <nav>
+      <a class="kicker" href="https://www.instagram.com/iamedinauthor/" target="_blank" rel="noreferrer">Instagram</a>
+      <a class="kicker" href="https://www.globalmix.network/juliomedina">Author page</a>
+      <a class="kicker" href="#music">Say Less</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <div class="dock-in">
+    <button type="button" id="dock-stop" aria-label="Stop sketch"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg></button>
+    <div>
+      <p id="dock-name" style="margin:0;font-weight:800;font-size:.875rem">Hip-Hop / Rap</p>
+      <p class="kicker" id="dock-bpm" style="color:color-mix(in srgb,var(--ink) 70%,transparent)">92 bpm · studio sketch</p>
+    </div>
+    <div class="steps" id="dock-steps" aria-hidden="true"></div>
+  </div>
+</div>
+
+<script>
+const LANES = [
+  {id:"rnb", index:"01", name:"R&B and Pop", bpm:78, pocket:"Slow pocket. Close voice. The line sits in front of the beat.", note:"Midnight chords, a soft drum, a chorus that stays after one pass."},
+  {id:"dance", index:"02", name:"Dance / Electronic", bpm:124, pocket:"Four on the floor. The room moves before the hook does.", note:"Club pressure with a pop topline. Built for a Miami night that does not clock out."},
+  {id:"hiphop", index:"03", name:"Hip-Hop / Rap", bpm:92, pocket:"Say Less lives here. Direct. No extra words.", note:"Cadence first, then the 808. Produced with Allan Blank."},
+  {id:"rock", index:"04", name:"Rock", bpm:136, pocket:"Guitars with dirt on them. Louder, not longer.", note:"Backbeat and grit. The guitars stay dirty."}
+];
+const TICKER = ["Julio Medina", "Say Less", "Allan Blank", "January 22"];
+let lane = "hiphop";
+let playing = false;
+let step = -1;
+
+const head = document.getElementById("head");
+const menuBtn = document.querySelector(".menu-btn");
+const mobile = document.getElementById("mobile-nav");
+addEventListener("scroll", () => head.classList.toggle("on", scrollY > 24), {passive:true});
+menuBtn.addEventListener("click", () => {
+  const open = head.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+  mobile.hidden = !open;
+  menuBtn.querySelector(".sr").textContent = open ? "Close menu" : "Open menu";
+});
+mobile.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { head.classList.remove("open"); mobile.hidden = true; menuBtn.setAttribute("aria-expanded","false"); }));
+
+const track = document.getElementById("ticker");
+for (let copy = 0; copy < 2; copy++) {
+  TICKER.forEach(item => {
+    const s = document.createElement("span");
+    s.innerHTML = `<span class="kicker">${item}</span><span class="dot"></span>`;
+    track.appendChild(s);
+  });
+}
+
+const video = document.querySelector("video");
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) video.pause();
+
+const rows = document.getElementById("rows");
+const playIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>`;
+const pauseIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>`;
+function renderRows() {
+  rows.innerHTML = LANES.map(item => {
+    const open = item.id === lane;
+    const live = open && playing;
+    return `<div>
+      <div class="row${open ? " open" : ""}">
+        <button class="row-main" type="button" data-open="${item.id}" aria-expanded="${open}">
+          <span class="kicker" style="color:var(--signal);width:2rem">${item.index}</span>
+          <b>${item.name}</b>
+          <span class="bpm">${item.bpm} bpm</span>
+        </button>
+        <button class="play" type="button" data-toggle="${item.id}" aria-label="${live ? "Stop" : "Play"} ${item.name} sketch">${live ? pauseIcon : playIcon}</button>
+      </div>
+      <div class="detail${open ? " on" : ""}">
+        <div>
+          <h3>${item.pocket}</h3>
+          <p class="note">${item.note}</p>
+          <div class="steps" data-steps="${item.id}"></div>
+        </div>
+        <div class="meter" data-meter="${item.id}" role="img" aria-label="Lane level meter"></div>
+      </div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll("[data-steps]").forEach(el => {
+    el.innerHTML = Array.from({length:16}, (_, i) => `<i data-i="${i}"></i>`).join("");
+  });
+  document.querySelectorAll("[data-meter]").forEach(el => {
+    el.innerHTML = Array.from({length:28}, (_, i) => `<i class="${i % 7 === 0 ? "hot" : ""}"></i>`).join("");
+  });
+}
+renderRows();
+const dockSteps = document.getElementById("dock-steps");
+dockSteps.innerHTML = Array.from({length:16}, (_, i) => `<i data-i="${i}"></i>`).join("");
+
+function paintSteps() {
+  document.querySelectorAll(".steps i").forEach(i => {
+    const n = Number(i.dataset.i);
+    i.classList.toggle("on", playing && n === step);
+    i.classList.toggle("beat", n % 4 === 0 && !(playing && n === step));
+  });
+}
+
+const engine = (() => {
+  let ctx, master, analyser, hat, drive, timer = 0, next = 0, n = 0, current = "hiphop", running = false;
+  const curve = new Float32Array(256);
+  for (let i = 0; i < 256; i++) curve[i] = Math.tanh(7 * ((i * 2) / 256 - 1));
+  function ensure() {
+    if (ctx) return;
+    ctx = new AudioContext();
+    master = ctx.createGain(); master.gain.value = 0.8;
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -16; comp.knee.value = 18; comp.ratio.value = 3.2; comp.attack.value = 0.004; comp.release.value = 0.18;
+    analyser = ctx.createAnalyser(); analyser.fftSize = 64; analyser.smoothingTimeConstant = 0.78;
+    master.connect(analyser); analyser.connect(comp); comp.connect(ctx.destination);
+    const len = Math.floor(ctx.sampleRate * 0.2);
+    hat = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = hat.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    drive = curve;
+  }
+  function out() { return master; }
+  function kick(t, hz, peak) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.setValueAtTime(hz, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+    g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+    o.connect(g).connect(out()); o.start(t); o.stop(t + 0.34);
+  }
+  function bass(t, freq, dur, peak) {
+    const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+    o.frequency.setValueAtTime(freq * 1.35, t); o.frequency.exponentialRampToValueAtTime(freq, t + 0.06);
+    f.type = "lowpass"; f.frequency.setValueAtTime(240, t);
+    g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(f).connect(g).connect(out()); o.start(t); o.stop(t + dur + 0.02);
+  }
+  function tone(t, freq, dur, type, peak, cutoff) {
+    const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    f.type = "lowpass"; f.frequency.setValueAtTime(cutoff, t);
+    g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.012); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(f).connect(g).connect(out()); o.start(t); o.stop(t + dur + 0.02);
+  }
+  function hatHit(t, peak, hp) {
+    const s = ctx.createBufferSource(); s.buffer = hat;
+    const f = ctx.createBiquadFilter(); f.type = "highpass"; f.frequency.value = hp;
+    const g = ctx.createGain(); g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+    s.connect(f).connect(g).connect(out()); s.start(t); s.stop(t + 0.06);
+  }
+  function clap(t, peak) {
+    [0, 0.012, 0.024].forEach(offset => {
+      const s = ctx.createBufferSource(); s.buffer = hat;
+      const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1400; f.Q.value = 0.7;
+      const g = ctx.createGain(); g.gain.setValueAtTime(peak, t + offset); g.gain.exponentialRampToValueAtTime(0.001, t + offset + 0.12);
+      s.connect(f).connect(g).connect(out()); s.start(t + offset); s.stop(t + offset + 0.14);
+    });
+  }
+  function guitar(t, freq, peak) {
+    const o = ctx.createOscillator(), sh = ctx.createWaveShaper(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+    sh.curve = drive; sh.oversample = "2x"; o.type = "sawtooth"; o.frequency.setValueAtTime(freq, t);
+    f.type = "lowpass"; f.frequency.setValueAtTime(1600, t); f.frequency.exponentialRampToValueAtTime(480, t + 0.2);
+    g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+    o.connect(sh).connect(f).connect(g).connect(out()); o.start(t); o.stop(t + 0.26);
+  }
+  function hit(s, t) {
+    if (current === "hiphop") {
+      if (s === 0 || s === 7 || s === 10) kick(t, 150, 0.9);
+      if (s === 4 || s === 12) clap(t, 0.4);
+      if (s % 2 === 0) hatHit(t, s % 4 === 0 ? 0.08 : 0.04, 7000);
+      const bassMap = {0:55, 3:55, 7:65.4, 10:49, 14:55};
+      if (bassMap[s]) bass(t, bassMap[s], 0.34, 0.55);
+    } else if (current === "rnb") {
+      if (s === 0 || s === 8 || s === 10) kick(t, 90, 0.4);
+      if (s === 4 || s === 12) hatHit(t, 0.15, 1800);
+      if (s % 4 === 2) hatHit(t, 0.035, 8000);
+      if (s === 0) [220,261.6,329.6,392].forEach(n => tone(t, n, 1.15, "triangle", 0.06, 1400));
+      if (s === 8) [196,233.1,293.7,349.2].forEach(n => tone(t, n, 1.15, "triangle", 0.055, 1400));
+      if (s === 12) tone(t, 523.25, 0.35, "sine", 0.035, 2400);
+    } else if (current === "dance") {
+      if (s % 4 === 0) kick(t, 120, 0.8);
+      if (s % 4 === 2) hatHit(t, 0.13, 9000);
+      if (s % 2 === 0) hatHit(t, 0.03, 11000);
+      const arp = [261.6,329.6,392,466.2,392,329.6,293.7,349.2];
+      if (s % 2 === 0) tone(t, arp[s / 2] || 261.6, 0.16, "square", 0.04, 1800);
+      if (s === 0 || s === 8) bass(t, s === 0 ? 55 : 41.2, 0.22, 0.48);
+      if (s === 4 || s === 12) clap(t, 0.14);
+    } else {
+      if (s === 0 || s === 8 || s === 10) kick(t, 100, 0.75);
+      if (s === 4 || s === 12) clap(t, 0.46);
+      if (s % 2 === 0) hatHit(t, 0.06, 6500);
+      const riff = [82.4,0,82.4,98,0,110,82.4,73.4];
+      const note = riff[Math.floor(s / 2)];
+      if (note && s % 2 === 0) guitar(t, note, 0.16);
+      if (s === 0) guitar(t, 164.8, 0.1);
+    }
+  }
+  function tick() {
+    if (!running) return;
+    const bpm = LANES.find(l => l.id === current).bpm;
+    const stepDur = 60 / bpm / 4;
+    while (next < ctx.currentTime + 0.12) {
+      const swung = current === "hiphop" && n % 2 === 1 ? stepDur * 0.16 : 0;
+      const s = n % 16;
+      hit(s, next + swung);
+      step = s; paintSteps();
+      n += 1; next += stepDur;
+    }
+    timer = setTimeout(tick, 25);
+  }
+  return {
+    analyser: () => analyser,
+    async start(id) {
+      current = id; ensure();
+      if (ctx.state === "suspended") await ctx.resume();
+      if (running) return;
+      running = true; n = 0; next = ctx.currentTime + 0.05;
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setValueAtTime(0.8, ctx.currentTime);
+      tick();
+    },
+    set(id) { current = id; n = 0; },
+    stop() {
+      running = false; clearTimeout(timer);
+      if (ctx && master) master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.03);
+    }
+  };
+})();
+
+function syncDock() {
+  const item = LANES.find(l => l.id === lane);
+  document.body.classList.toggle("playing", playing);
+  document.getElementById("dock").classList.toggle("on", playing);
+  document.getElementById("dock-name").textContent = item.name;
+  document.getElementById("dock-bpm").textContent = item.bpm + " bpm · studio sketch";
+}
+async function toggle(id) {
+  if (playing && id === lane) { engine.stop(); playing = false; step = -1; }
+  else { lane = id; if (playing) engine.set(id); await engine.start(id); playing = true; }
+  renderRows(); syncDock(); paintSteps();
+}
+function choose(id) {
+  lane = id;
+  if (playing) engine.set(id);
+  document.getElementById("lanes").scrollIntoView();
+  renderRows(); syncDock();
+}
+document.getElementById("hear").addEventListener("click", () => choose("hiphop"));
+document.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => choose(b.dataset.pick)));
+rows.addEventListener("click", e => {
+  const open = e.target.closest("[data-open]");
+  const tog = e.target.closest("[data-toggle]");
+  if (tog) { toggle(tog.dataset.toggle); return; }
+  if (open) { lane = open.dataset.open; if (playing) engine.set(lane); renderRows(); syncDock(); }
+});
+document.getElementById("dock-stop").addEventListener("click", () => { engine.stop(); playing = false; step = -1; renderRows(); syncDock(); paintSteps(); });
+
+const bars = () => document.querySelector("[data-meter].on, .detail.on [data-meter]");
+(function paint() {
+  const meter = document.querySelector(".detail.on .meter");
+  const node = engine.analyser();
+  if (meter && node && playing) {
+    const data = new Uint8Array(node.frequencyBinCount);
+    node.getByteFrequencyData(data);
+    [...meter.children].forEach((bar, i) => { bar.style.transform = `scaleY(${Math.max(0.06, (data[i] || 0) / 255)})`; });
+  } else if (meter) {
+    [...meter.children].forEach((bar, i) => { bar.style.transform = `scaleY(${0.08 + (i % 5) * 0.02})`; });
+  }
+  requestAnimationFrame(paint);
+})();
+</script>
+</body>
+</html>
