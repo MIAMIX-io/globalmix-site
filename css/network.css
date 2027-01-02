@@ -88,6 +88,14 @@ em { font-weight: inherit; font-style: normal }
 .rail span { font: normal 500 11px Inter, sans-serif; letter-spacing: .1em; margin-right: 12px; vertical-align: middle }
 .dark .rail a:hover, .dark .line:hover, .dark .bottom a:hover { color: var(--light) }
 .statement, #purpose { text-align: center }
+/* Single display accent for the Network introduction. */
+#about .statement h2 {
+  font: 400 clamp(36px, 6.3vw, 94px)/1.08 "swordfish", "Arial Black", var(--network-type);
+  font-synthesis: none;
+  letter-spacing: 0;
+  text-wrap: balance;
+  color: var(--navy);
+}
 .statement p, #purpose p { margin-inline: auto; max-width: 65ch }
 .split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8% }
 article, #ecosystem, #purpose { margin-top: var(--space) }

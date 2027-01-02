@@ -54,6 +54,8 @@ Start with the visual language of Travel. Pair a full-width photograph with a re
 
 ### Signature typography
 
+**Display trial** — Reserve Swordfish Regular from the existing Adobe kit for “One place, three perspectives.” in the Network introduction. Use scale for emphasis and keep its natural weight. This is the only exception to the Network heading style during review.
+
 | Identity | Display treatment | Working fonts |
 | --- | --- | --- |
 | GLOBAL MIX NETWORK | Bold, upright sans serif. Use uppercase for the hero and wordmark. Keep parent headings, company names and media titles entirely sans serif. | Nexa Heavy and Thin for the wordmark, Inter 800 for editorial headings |
