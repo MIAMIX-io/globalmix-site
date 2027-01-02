@@ -109,7 +109,6 @@ h2{font-size:clamp(2.4rem,6vw,4.2rem)}
 .xlist .meta{display:block;font-size:14px;color:var(--mut);margin-top:2px}
 .xlist .grp{font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ac2);margin:22px 0 2px}
 .xlist .grp:first-child{margin-top:0}
-.trav .xlist button{padding:12px 0}
 .xp[hidden]{display:none}
 .shot{margin:0 0 14px}
 .shotimg{aspect-ratio:16/10;width:100%;overflow:hidden}
@@ -118,8 +117,6 @@ h2{font-size:clamp(2.4rem,6vw,4.2rem)}
 .chap .shot{margin-right:12px}
 .chap .shotimg{box-shadow:12px 12px 0 var(--ac)}
 .chap .shot figcaption{margin-top:22px}
-.trav .shotimg{border:1px solid var(--line);padding:8px;background:var(--card)}
-.trav .shotimg img{height:calc(100% - 0px)}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .th{width:84px;height:58px;border:1px solid var(--line);background:var(--card) center/cover no-repeat;color:var(--mut);font:500 11px/1.25 var(--body);cursor:pointer;padding:4px;text-align:left;display:flex;align-items:flex-end}
 .th[aria-pressed="true"]{border:2px solid var(--ac);color:var(--fg)}
@@ -240,7 +237,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 #work .card{text-align:left}
 #work .track .card > img.ph{display:block;width:100%;height:220px;flex:0 0 220px;aspect-ratio:4/3;object-fit:cover;padding:0;border:0}
 #work .track .card h3,#work .track .card p{text-align:left;width:100%}
-.explore.trav{display:flex;flex-direction:column;gap:18px}
+.explore.trav{display:flex;flex-direction:column;gap:18px;--ratio:3/2;align-items:stretch}
 .trav .xpanels,.trav .xp:not([hidden]){display:contents}
 .trav .shot,.trav .thumbs,.trav .xlist,.trav .xtext{align-self:stretch;width:100%;min-width:0}
 .trav .shot{order:1;margin:0}
@@ -251,7 +248,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .trav .xlist button{width:auto;padding:12px 0}
 .trav .xlist .grp{flex-basis:100%}
 .trav .xtext{order:4}
-.explore.trav{--ratio:3/2;align-items:stretch}
 .trav .shotimg{position:relative;aspect-ratio:var(--ratio);padding:0;border:0;background:var(--card)}
 .trav .shotimg.ph{border:1px dashed var(--mut)}
 .trav .shotimg img{display:block;width:100%;height:100%;object-fit:cover;margin:0}
