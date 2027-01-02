@@ -5,6 +5,8 @@
   --light: #e5c98f;
   --bronze: #795925;
   --text: #475569;
+  --wordmark-type: "nexa", Inter, Arial, sans-serif;
+  --mark-gold: #f09000;
   --network-type: Inter, Arial, sans-serif;
   --travel-type: "Playfair Display", Georgia, serif;
   --club-type: var(--network-type);
@@ -24,9 +26,28 @@ a { color: inherit; text-decoration: none }
 header { background: rgb(255 255 255 / 96%); position: sticky; top: 0; z-index: 3; backdrop-filter: blur(12px); border-bottom: 1px solid #0001 }
 .bar, nav, .bottom, .rail { display: flex; align-items: center; justify-content: space-between }
 .bar { min-height: 84px; flex-wrap: wrap }
-.brand { font: 800 23px/1.1 var(--network-type); letter-spacing: .19em }
-.brand span { color: var(--gold) }
-.brand small { display: block; font-size: 10px; font-weight: 700; letter-spacing: .5em; text-transform: uppercase; margin-top: 5px }
+.wordmark {
+  display: inline-grid;
+  justify-items: center;
+  font-family: var(--wordmark-type);
+  font-style: normal;
+  font-weight: 50;
+  letter-spacing: -.045em;
+  line-height: 1;
+  color: var(--navy);
+}
+.wordmark .name { white-space: nowrap; word-spacing: -.1em }
+.wordmark strong { font-weight: 900 }
+.wordmark .mix { font-weight: 50; color: var(--mark-gold) }
+.wordmark .descriptor {
+  color: var(--navy);
+  font-size: .82em;
+  font-weight: 50;
+  letter-spacing: .18em;
+  padding-left: .18em;
+  margin-top: .06em;
+}
+.brand { font-size: 26px }
 nav, button, .label, .btn, .bottom, .line { font: 600 11px/1.5 Inter, Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase }
 nav { gap: clamp(22px, 3vw, 52px) }
 nav a:hover, .line:hover { color: var(--bronze) }
@@ -37,16 +58,21 @@ button { display: none; background: transparent; border: none; padding: 14px 0 1
 .btn:hover, .dark .btn:hover { background: var(--light); color: var(--ink) }
 #hero { position: relative; isolation: isolate; min-height: calc(100svh - 85px); display: grid; align-items: center }
 #hero img, #hero::before { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2 }
-#hero::before { content: ""; z-index: -1; background: linear-gradient(180deg,#05111b88,#05111bbb 50%,#050d19e6) }
+#hero::before { content: ""; z-index: -1; background: linear-gradient(180deg, #ffffff70, #ffffffed 28%, #fffffff5 46%, #ffffffe6 68%, #05111b55 80%, #050d19f2) }
 .intro { padding: 74px 6% 124px }
 p { color: var(--text); margin: 22px 0 30px; max-width: 55ch }
 .label { color: var(--bronze); letter-spacing: .26em; margin: 0 0 22px }
 .dark p { color: #eef2f7; margin-inline: auto }
 .dark h1, .dark h2, .dark h3, .dark .rail a, .dark .line, .dark .bottom a { color: #fff }
 .dark .label, .rail span, .dark h1 em, .dark h2 em, .dark h3 em { color: var(--light) }
-#hero h1 { text-shadow: 0 2px 18px rgb(0 0 0 / 45%) }
-h1, h2, h3 { font: 800 clamp(34px, 4.4vw, 68px)/1.08 var(--network-type); margin: 0; letter-spacing: -.035em }
-h1 { text-transform: uppercase; font-size: clamp(62px, 7.4vw, 138px); letter-spacing: -.055em; line-height: 1.04 }
+#hero h1.wordmark { color: var(--navy); font-size: clamp(40px, 12vw, 136px) }
+#hero .intro p { color: var(--navy); font-weight: 600 }
+#hero .intro .label { font-weight: 700 }
+#hero .btn { background: var(--navy); color: white }
+#hero .btn:hover { background: var(--ink) }
+#hero .rail { color: white }
+h2, h3 { font: 800 clamp(34px, 4.4vw, 68px)/1.08 var(--network-type); margin: 0; letter-spacing: -.035em }
+h1 { margin: 0 }
 em { font-weight: inherit; font-style: normal }
 #travel h3 { font: 400 clamp(42px, 5vw, 80px)/1.1 var(--travel-type); letter-spacing: -.035em }
 #travel h3 em { display: block; font-style: italic; color: var(--bronze); font-size: 1.18em }
@@ -89,12 +115,11 @@ footer .space { padding-bottom: 40px }
   nav a { padding: 14px }
   button:not([hidden]) + nav:not(.open) { display: none }
   #hero { min-height: calc(100svh - 73px) }
-  h1 em { display: block }
-  h1 { font-size: clamp(38px, 13vw, 100px) }
 }
 @media (max-width: 740px) {
-  .brand { font-size: 19px }
+  .brand { font-size: 22px }
   .label { font-size: 10px; letter-spacing: .18em }
+  #hero::before { background: linear-gradient(180deg, #ffffff85, #fffffff5 27%, #ffffffe6 68%, #05111b55 80%, #050d19fa) }
   .rail a[href="#travel"] { font-size: 21px; padding: 19px 0 }
   .rail a, .rail a[href="#club"] { font-size: 17px; padding: 19px 0 }
   .rail span { display: block; margin: 0 0 5px }

@@ -1,6 +1,6 @@
 # Global Mix brand guidelines
 
-Working draft 02 · Network, Travel and Club
+Working draft 03 · Network, Travel and Club
 
 **Global Mix Network is the parent brand.** It brings media, travel and cultural experiences together. GlobalMix Travel is a commercial sector where visitors can explore itineraries and make inquiries. A visitor who starts at the homepage should understand the wider business before choosing a destination.
 
@@ -24,7 +24,11 @@ Personal portfolios, client sites and independent businesses retain their own ty
 
 Use **GLOBAL MIX NETWORK** as the parent display name and Global Mix Network in prose. Use **GlobalMix Travel** and **GlobalMix Club** for sector names. Preserve **MIAMIX** as one word. Existing domain names, page anchors, slugs and file names keep their original spelling.
 
-Leave clear space at least the height of the capital G around the lockup. Use a white field or a quiet dark field with white lettering and light gold. Avoid stretching a logo, adding effects or baking text into a photograph.
+### Network wordmark
+
+Use the Adobe Fonts Nexa family from `https://use.typekit.net/hwh5uoc.css`. Set **GLOBAL** in Nexa Heavy in navy #0F172A and **MIX** in Nexa Thin in favicon gold #F09000 on the same line. Center **NETWORK** below in navy Nexa Thin at 82% of the top line size with 0.18em tracking. Use the same stack in the masthead and hero. Place it on white or a lightened photograph. Keep the gold specific to the mark. Travel and Club retain their own signatures.
+
+Leave clear space at least the height of the capital G around the lockup. Avoid stretching a logo, adding effects or baking text into a photograph.
 
 ## Page hierarchy
 
@@ -52,7 +56,7 @@ Start with the visual language of Travel. Pair a full-width photograph with a re
 
 | Identity | Display treatment | Working fonts |
 | --- | --- | --- |
-| GLOBAL MIX NETWORK | Bold, upright sans serif. Use uppercase for the hero and wordmark. Keep parent headings, company names and media titles entirely sans serif. | Inter 800 with Arial fallback |
+| GLOBAL MIX NETWORK | Bold, upright sans serif. Use uppercase for the hero and wordmark. Keep parent headings, company names and media titles entirely sans serif. | Nexa Heavy and Thin for the wordmark, Inter 800 for editorial headings |
 | GlobalMix Travel | Elegant serif with a playful italic flourish on Travel. Keep the supporting words upright and allow room for sweeping letterforms. | Playfair Display regular and italic with Georgia fallback |
 | GlobalMix Club | Pair a strong sans serif name with a slightly larger italic serif Club on the same baseline. | Inter 700 and Playfair Display italic |
 
@@ -60,11 +64,11 @@ Apply the sector styling inside its own feature on the Network homepage. Navigat
 
 Keep the independent companies section on opaque white. Use ink names at 24–36 px and 800 weight. Use #1E293B descriptions at 18–21 px and 500 weight. Stack each name above its description on small screens.
 
-The font families are provisional while Adobe Fonts options are under review. In css/network.css use the variables `--network-type`, `--travel-type`, `--club-type` and `--club-accent`. Keep `--travel-type` in travel.html aligned. Confirm that the chosen web project serves the required weights and true italics before changing the font links.
+Nexa is the selected Network wordmark family. The sector fonts remain provisional. In css/network.css use the variables `--network-type`, `--travel-type`, `--club-type` and `--club-accent`. Keep `--travel-type` in travel.html aligned. Confirm that the chosen web project serves the required weights and true italics before changing the font links.
 
 | Element | Desktop | Small screens |
 | --- | --- | --- |
-| Main title | 62–138 px, line height 1.04 | 38–100 px, allow a deliberate break before Network |
+| Network wordmark | 12vw up to 136 px | 12vw down to 40 px, always two lines |
 | Section headings | 34–68 px, line height 1.08 | 34 px with natural wrapping |
 | Body | 16–22 px, line height 1.6–1.75 | At least 16 px |
 | Labels | 11 px, tracking 0.16–0.26 em | 10–11 px, reduce tracking |
@@ -93,4 +97,4 @@ Distinguish examples from completed work. Verify names, events, dates, partnersh
 - General Network and Travel inquiries currently go to **support@miamix.io**. Use distinct, encoded subjects. Preserve personal and client addresses unless the owner requests a change. Email drafts require the visitor to send them. Sheet delivery requires a matching row.
 - Use one clear H1, meaningful headings, visible keyboard focus and descriptive link names. Aim for 4.5:1 text contrast, 3:1 for large text, 44 px touch targets and reduced-motion support. Use empty alt text for purely decorative images.
 - Review at 390, 768 and 1440 px, plus keyboard-only navigation. Check sticky header offsets, menu dismissal, image loading, long text and the return path from Travel. Check links and mail destinations before release.
-- Treat the three-section navigation, wordmark styling and hero copy as draft decisions until approved. Record future decisions here so the next edit starts from the same brief.
+- Treat the three-section navigation and hero copy as draft decisions until approved. Record future decisions here so the next edit starts from the same brief.
