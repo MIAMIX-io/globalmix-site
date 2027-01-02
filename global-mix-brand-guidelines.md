@@ -26,7 +26,7 @@ Use **GLOBAL MIX NETWORK** as the parent display name and Global Mix Network in 
 
 ### Network wordmark
 
-Use the Adobe Fonts Nexa family from `https://use.typekit.net/hwh5uoc.css`. Set **GLOBAL** in Nexa Heavy in navy #0F172A and **MIX** in Nexa Thin in favicon gold #F09000 on the same line. Center **NETWORK** below in navy Nexa Regular at 82% of the top line size with −0.025em tracking. Use the same stack in the masthead and hero. Place it on white or a lightened photograph. Keep the gold specific to the mark. Travel and Club retain their own signatures.
+Use the Adobe Fonts Nexa family from `https://use.typekit.net/hwh5uoc.css`. Set **GLOBAL** in Nexa Heavy in navy #0F172A and **MIX** in Nexa Thin in bronze gold #795925 on the same line. Center **NETWORK** below in navy Nexa Book at 76% of the top line size with −0.025em tracking and a −0.07em top margin. Use the same stack in the masthead and hero. Place it on white or a lightened photograph. Keep the gold specific to the mark. Travel and Club retain their own signatures.
 
 Leave clear space at least the height of the capital G around the lockup. Avoid stretching a logo, adding effects or baking text into a photograph.
 
@@ -54,30 +54,30 @@ Start with the visual language of Travel. Pair a full-width photograph with a re
 
 ### Signature typography
 
-On the Network homepage use Commissioner Variable for P1 paragraphs (400), P2 eyebrow labels (600–700) and “Behind the story” (750). Use Nexa Regular for navigation and link buttons. The Adobe web kit maps Nexa Thin to 100, Regular to 500 and Heavy to 800.
+On the Network homepage use Commissioner Variable for P1 paragraphs (400), P2 eyebrow labels (600–700) and “Behind the story” (750). Use Nexa Regular for navigation and link buttons. The Adobe web kit maps Nexa Thin to 100, Book to 400, Regular to 500 and Heavy to 800.
 
 | Identity | Display treatment | Working fonts |
 | --- | --- | --- |
-| GLOBAL MIX NETWORK | Bold, upright sans serif. Use uppercase for the hero and wordmark. Keep parent headings, company names and media titles entirely sans serif. | Nexa Heavy, Thin and Regular for the wordmark, Inter 800 for other editorial headings |
+| GLOBAL MIX NETWORK | Bold, upright sans serif. Use uppercase for the hero and wordmark. Keep parent headings, company names and media titles entirely sans serif. | Nexa Heavy, Thin and Book for the wordmark, Inter 800 for other editorial headings |
 | GlobalMix Travel | Elegant serif with a playful italic flourish on Travel. Keep the supporting words upright and allow room for sweeping letterforms. | Playfair Display regular and italic with Georgia fallback |
 | GlobalMix Club | Pair a strong sans serif name with a slightly larger italic serif Club on the same baseline. | Inter 700 and Playfair Display italic |
 
 Apply the sector styling inside its own feature on the Network homepage. Reserve tracked uppercase for short labels. Keep headings white on navy and use champagne for emphasis. On white, use dark ink for headings and bronze for small accents.
 
-Keep the independent companies section on opaque white. Use ink names at 24–36 px and 800 weight. Use #1E293B descriptions at 18–21 px and 500 weight. Stack each name above its description on small screens.
+Keep the independent companies section on opaque white. Use ink names at 23–35 px and 800 weight. Use #1E293B descriptions at 17–20 px and 500 weight. Stack each name above its description on small screens.
 
 Nexa is the selected Network wordmark family. The sector fonts remain provisional. In css/network.css use the variables `--network-type`, `--travel-type`, `--club-type` and `--club-accent`. Keep `--travel-type` in travel.html aligned. Confirm that the chosen web project serves the required weights and true italics before changing the font links.
 
 | Element | Desktop | Small screens |
 | --- | --- | --- |
-| Network wordmark | 12vw up to 136 px | 12vw down to 40 px, always two lines |
-| Section headings | 34–68 px, line height 1.08 | 34 px with natural wrapping |
-| Body | 16–22 px, line height 1.6–1.75 | At least 16 px |
-| Labels | 11 px, tracking 0.16–0.26 em | 10–11 px, reduce tracking |
+| Network wordmark | 11.5vw up to 132 px | 11.5vw down to 39 px, always two lines |
+| Section headings | 33–67 px, line height 1.08 | 33 px with natural wrapping |
+| Body | 15–21 px, line height 1.6–1.7 | At least 15 px |
+| Labels | 10 px, tracking 0.16–0.26 em | 10 px, reduce tracking |
 | Content | 1180 px maximum, 6% side margins | One column with 6% side margins |
 | Section spacing | 8vw up to 120 px | At least 64 px |
 
-Keep body copy near 55–65 characters per line. Use rounded image corners up to 24 px within a spread. Full-width images run to the edge. Favor one pill-shaped primary action and simple underlined secondary links. Use a shallow raised edge on primary buttons, lift on hover and compress on press. Secondary links use a lighter shadow. Allow one 8 ms pulse for supported touch clicks. Respect reduced motion by disabling transforms and vibration. Use original photography or cleared assets. Check crops at both breakpoints, especially faces and horizon lines.
+Keep body copy near 55–65 characters per line. Use square image corners. Extend Media and MIAMIX photographs to the left edge and Travel to the right. Stack photographs at full screen width on phones. Italicize “One place”, “Behind the story” and “It began”. Favor one pill-shaped primary action and simple underlined secondary links. Use a shallow raised edge on primary buttons, lift on hover and compress on press. Secondary links use a lighter shadow. Allow one 8 ms pulse for supported touch clicks. Respect reduced motion by disabling transforms and vibration. Use original photography or cleared assets. Check crops at both breakpoints, especially faces and horizon lines.
 
 ## Editorial voice
 
