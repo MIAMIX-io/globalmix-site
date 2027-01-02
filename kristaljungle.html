@@ -313,7 +313,7 @@
                     <div class="space-y-6">
                         <div class="flex items-center gap-4">
                             <span class="text-gold">Email:</span>
-                            <span>info@globalmix.online</span>
+                            <span>support@miamix.io</span>
                         </div>
                         <div class="flex items-center gap-4">
                             <span class="text-gold">WhatsApp:</span>
@@ -355,6 +355,7 @@
                             Send Request
                         </button>
                     </form>
+            <p class="text-center text-sm mt-4">Or email <a class="underline" href="mailto:support@miamix.io?subject=kristaljungle%20inquiry">support@miamix.io</a></p>
                 </div>
             </div>
         </div>
@@ -386,9 +387,10 @@
             fetch(scriptURL, { 
                 method: 'POST', 
                 body: new FormData(form),
-                mode: 'no-cors' // Crucial to prevent CORS errors on simple forms
+                mode: 'cors'
             })
-            .then(() => {
+            .then(response => {
+                if (!response.ok) throw new Error('Inquiry delivery failed')
                 form.reset();
                 successMsg.classList.remove('hidden');
             })
@@ -396,7 +398,7 @@
                 console.error('Error!', error.message);
                 submitBtn.disabled = false;
                 submitBtn.innerText = originalText;
-                alert('There was an error sending your message. Please try again.');
+                alert('Delivery unconfirmed. Please email support@miamix.io.');
             });
         });
     </script>

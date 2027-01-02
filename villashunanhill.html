@@ -54,7 +54,7 @@ box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 
 <header id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
 <div class="absolute inset-0 z-0">
-<img src="villashunanhill01.JPG" alt="Villas Hunanhill Environment" class="w-full h-full object-cover">
+<img src="images/villashunanhill/villashunanhill01.JPG" alt="Villas Hunanhill Environment" class="w-full h-full object-cover">
 <div class="hero-gradient absolute inset-0"></div>
 </div>
 
@@ -94,7 +94,7 @@ Located just 10 minutes from Tulum center, Villas Hunanhill is a specialized eco
 </div>
 <div class="relative">
 <div class="aspect-square bg-stone-300 rounded-[40px] overflow-hidden shadow-2xl">
-<img src="villashunanhill02.JPG" alt="Healing Sanctuary" class="w-full h-full object-cover">
+<img src="images/villashunanhill/villashunanhill02.JPG" alt="Healing Sanctuary" class="w-full h-full object-cover">
 </div>
 <div class="absolute -bottom-6 -right-6 bg-healing text-white p-8 rounded-3xl hidden md:block max-w-[260px]">
 <p class="italic text-lg mb-2">"Health and sustainability, perfectly combined."</p>
@@ -162,7 +162,7 @@ Located just 10 minutes from Tulum center, Villas Hunanhill is a specialized eco
 <section class="relative py-24 px-6 text-center overflow-hidden">
   
 <div class="absolute inset-0 z-0">
-<img src="villh03.jpg" alt="Investment Background" class="w-full h-full object-cover">
+<img src="images/villashunanhill/villh03.jpg" alt="Investment Background" class="w-full h-full object-cover">
 <div class="absolute inset-0 bg-white/30"></div>
 </div>
 
@@ -217,7 +217,7 @@ Located just 10 minutes from Tulum center, Villas Hunanhill is a specialized eco
 </div>
 <div>
 <p class="text-xs uppercase tracking-widest text-stone-400">Official Email</p>
-<p class="text-xl font-bold">info@globalmix.online</p>
+<p class="text-xl font-bold">support@miamix.io</p>
 </div>
 </div>
 </div>
@@ -237,6 +237,7 @@ Located just 10 minutes from Tulum center, Villas Hunanhill is a specialized eco
 <button type="submit" id="submit-btn" class="w-full bg-healing text-white font-bold py-5 rounded-full uppercase tracking-widest hover:bg-black transition shadow-lg">Request Full Brochure</button>
 <div id="form-msg" class="hidden text-center text-sm font-bold text-healing mt-4"></div>
 </form>
+            <p class="text-center text-sm mt-4">Or email <a class="underline" href="mailto:support@miamix.io?subject=villashunanhill%20inquiry">support@miamix.io</a></p>
 </div>
 </div>
 </section>
@@ -262,6 +263,7 @@ Located just 10 minutes from Tulum center, Villas Hunanhill is a specialized eco
 
     fetch(scriptURL, { method: 'POST', body: new FormData(form) })
       .then(response => {
+        if (!response.ok) throw new Error('Inquiry delivery failed')
         msg.innerText = "Thank you! Your request has been sent successfully.";
         msg.classList.remove('hidden');
         form.reset();
@@ -273,7 +275,7 @@ Located just 10 minutes from Tulum center, Villas Hunanhill is a specialized eco
       })
       .catch(error => {
         console.error('Error!', error.message);
-        msg.innerText = "Oops! Something went wrong. Please try again.";
+        msg.innerText = "Delivery unconfirmed. Please email support@miamix.io.";
         msg.classList.remove('hidden');
         msg.style.color = "red";
         btn.innerText = "Request Full Brochure";

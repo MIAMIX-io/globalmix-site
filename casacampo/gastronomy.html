@@ -126,7 +126,7 @@
         #hero {
             position: relative; height: 85vh; overflow: hidden;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            background-image: url('/images/campo04.png');
+            background-image: url('/images/casacampo/campo04.png');
             background-position: center; background-size: cover; background-repeat: no-repeat;
             background-attachment: scroll;
         }
@@ -192,9 +192,9 @@
         .card-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; transition: transform 0.7s ease; filter: brightness(0.8); }
         .feature-card:hover .card-bg { transform: scale(1.05); filter: brightness(0.6); }
         
-        .card-1 .card-bg { background-image: url('/images/gastronomy04.png'); }
+        .card-1 .card-bg { background-image: url('/images/casacampo/gastronomy04.png'); }
         .card-2 .card-bg { background-image: url('https://images.unsplash.com/photo-1765850258613-9e671f59a9ad?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); }
-        .card-3 .card-bg { background-image: url('/images/gastronomy05.png'); }
+        .card-3 .card-bg { background-image: url('/images/casacampo/gastronomy05.png'); }
 
         .card-overlay {
             position: absolute; top: 0; left: 0; right: 0; bottom: 0;
@@ -362,7 +362,7 @@
 
                 </div>
             </div>
-            <div class="image-block reveal reveal-delay-1" style="background-image: url('/images/gastronomy02.png');"></div>
+            <div class="image-block reveal reveal-delay-1" style="background-image: url('/images/casacampo/gastronomy02.png');"></div>
         </div>
     </section>
 
@@ -408,7 +408,7 @@
                 <p style="color: var(--text-mid); font-size: 0.9rem;">Whether you are booking a table for the evening or inquiring about a private corporate retreat, please provide your details below.</p>
             </div>
 
-            <form action="#" method="POST">
+            <form id="booking-form" action="mailto:support@miamix.io" method="post" enctype="text/plain">
                 <div class="form-grid">
                     <div class="form-group">
                         <label for="name">Full Name</label>
@@ -444,10 +444,18 @@
                     </div>
 
                     <div class="form-group full-width" style="margin-top: 20px;">
-                        <button type="submit" class="btn-primary" style="width: 100%; padding: 20px; text-align: center;">Submit Inquiry</button>
+                        <button type="submit" class="btn-primary" style="width: 100%; padding: 20px; text-align: center;">Prepare email request</button>
                     </div>
                 </div>
+                <p>Send the draft in your email app to support@miamix.io. Availability is confirmed separately.</p>
             </form>
+            <script>
+                document.getElementById('booking-form').addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    const details = Array.from(new FormData(this), ([field, value]) => field + ': ' + value);
+                    location.href = 'mailto:support@miamix.io?subject=Casa%20Campo%20gastronomy&body=' + encodeURIComponent(details.join('\n'));
+                });
+            </script>
         </div>
     </section>
 
@@ -469,15 +477,15 @@
             <div class="footer-col">
                 <h4>Estate</h4>
                 <ul>
-                    <li><a href="casacampo">The Concept</a></li>
-                    <li><a href="casacampo#architecture">Architecture</a></li>
-                    <li><a href="casacampo#arrival">The Arrival</a></li>
+                    <li><a href="/casacampo">The Concept</a></li>
+                    <li><a href="/casacampo#architecture">Architecture</a></li>
+                    <li><a href="/casacampo#arrival">The Arrival</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h4>Contact</h4>
                 <ul>
-                    <li><a href="mailto:info@casacampo.com.ar">info@casacampo.com.ar</a></li>
+                    <li><a href="mailto:support@miamix.io">support@miamix.io</a></li>
                     <li><a href="tel:+5493442000000">+54 9 3442 000 000</a></li>
                     <li><a href="#">Instagram</a></li>
                     <li><a href="#">WhatsApp</a></li>
