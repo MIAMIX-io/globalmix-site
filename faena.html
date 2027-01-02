@@ -314,8 +314,9 @@ Conceived by Alan Faena and designed by Brandon Haw Architecture, the masterplan
 </div>
 <button type="submit" id="submitBtn" class="bg-red text-white w-full py-5 uppercase tracking-[0.3em] text-[11px] font-bold hover:bg-black transition">Submit Inquiry</button>
 <p id="success" class="hidden text-green-600 text-[11px] font-bold uppercase text-center mt-4">Message sent successfully.</p>
-<p id="error" class="hidden text-red-600 text-[11px] font-bold uppercase text-center mt-4">Error sending message. Please try again.</p>
+<p id="error" class="hidden text-red-600 text-[11px] font-bold uppercase text-center mt-4">Delivery unconfirmed. Please email info@globalmix.network.</p>
 </form>
+            <p class="text-center text-sm mt-4">Or email <a class="underline" href="mailto:info@globalmix.network?subject=faena%20inquiry">info@globalmix.network</a></p>
 </div>
 </div>
 </section>
@@ -388,6 +389,7 @@ form.addEventListener('submit', e => {
 
   fetch(scriptURL, { method: 'POST', body: new FormData(form)})
     .then(response => {
+        if (!response.ok) throw new Error('Inquiry delivery failed')
       document.getElementById('success').classList.remove('hidden');
       document.getElementById('error').classList.add('hidden');
       form.reset();

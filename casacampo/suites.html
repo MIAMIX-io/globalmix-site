@@ -127,7 +127,7 @@
         #hero {
             position: relative; height: 85vh; overflow: hidden;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            background-image: url('/images/suites01.png');
+            background-image: url('/images/casacampo/suites01.png');
             background-position: center; background-size: cover; background-repeat: no-repeat;
             background-attachment: scroll;
         }
@@ -313,7 +313,7 @@
             <li><a href="aviation">Aviation</a></li>
             <li><a href="suites" class="active">Suites</a></li>
             <li><a href="gastronomy">Gastronomy</a></li>
-            <li><a href="https://www.globalmix.network/observatorio" class="nav-cta">Observatorio</a></li>
+            <li><a href="/casacampo/observatorio" class="nav-cta">Observatorio</a></li>
         </ul>
     </nav>
 
@@ -362,7 +362,7 @@
                     </div>
                 </div>
             </div>
-            <div class="image-block reveal reveal-delay-1" style="background-image: url('/images/suites02.png');"></div>
+            <div class="image-block reveal reveal-delay-1" style="background-image: url('/images/casacampo/suites02.png');"></div>
         </div>
     </section>
 
@@ -375,16 +375,16 @@
 
         <div class="gallery-grid reveal reveal-delay-1">
             <div class="gallery-item">
-                <img src="/images/suites03.png" alt="Suite Interior" class="gallery-img">
+                <img src="/images/casacampo/suites03.png" alt="Suite Interior" class="gallery-img">
             </div>
             <div class="gallery-item gallery-tall">
-                <img src="/images/suites04.png" alt="Bathroom & Amenities" class="gallery-img">
+                <img src="/images/casacampo/suites04.png" alt="Bathroom & Amenities" class="gallery-img">
             </div>
             <div class="gallery-item">
-                <img src="/images/observatorio04.png" alt="Private Deck View" class="gallery-img">
+                <img src="/images/casacampo/observatorio04.png" alt="Private Deck View" class="gallery-img">
             </div>
             <div class="gallery-item gallery-wide">
-                <img src="/images/spa06.PNG" alt="Panoramic Suite View" class="gallery-img" style="object-position: bottom;">            </div>
+                <img src="/images/casacampo/spa06.PNG" alt="Panoramic Suite View" class="gallery-img" style="object-position: bottom;">            </div>
             </div>
     </section>
 
@@ -396,7 +396,7 @@
                 <p style="color: var(--text-mid); font-size: 0.9rem;">Select your dates below. Due to our high exclusivity (max 22 guests), we recommend booking well in advance.</p>
             </div>
 
-            <form id="booking-form" action="#" method="POST" onsubmit="event.preventDefault(); document.getElementById('booking-alert').style.display='block';">
+            <form id="booking-form" action="mailto:info@casacampo.com.ar" method="post" enctype="text/plain">
                 <div class="booking-grid">
                     <div class="form-group">
                         <label for="checkin">Check-In</label>
@@ -417,14 +417,19 @@
                     </div>
 
                     <div class="form-group full" style="margin-top: 10px;">
-                        <button type="submit" class="btn-primary" style="width: 100%; padding: 20px; text-align: center;">Search Availability</button>
+                        <button type="submit" class="btn-primary" style="width: 100%; padding: 20px; text-align: center;">Prepare email request</button>
                     </div>
                 </div>
-                
-                <div id="booking-alert" class="availability-alert">
-                    Thank you. A reservation specialist will contact you shortly to confirm availability and finalize your booking.
-                </div>
+
+                <p>Send the draft in your email app to info@casacampo.com.ar. Availability is confirmed separately.</p>
             </form>
+            <script>
+                document.getElementById('booking-form').addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    const details = Array.from(new FormData(this), ([field, value]) => field + ': ' + value);
+                    location.href = 'mailto:info@casacampo.com.ar?subject=Casa%20Campo%20suites&body=' + encodeURIComponent(details.join('\n'));
+                });
+            </script>
         </div>
     </section>
 
@@ -440,15 +445,15 @@
                     <li><a href="aviation">Private Aviation</a></li>
                     <li><a href="suites">Bespoke Suites</a></li>
                     <li><a href="gastronomy">Regional Gastronomy</a></li>
-                    <li><a href="https://www.globalmix.network/observatorio">Observatorio</a></li>
+                    <li><a href="/casacampo/observatorio">Observatorio</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h4>Estate</h4>
                 <ul>
-                    <li><a href="casacampo">The Concept</a></li>
-                    <li><a href="casacampo#architecture">Architecture</a></li>
-                    <li><a href="casacampo#arrival">The Arrival</a></li>
+                    <li><a href="/casacampo">The Concept</a></li>
+                    <li><a href="/casacampo#architecture">Architecture</a></li>
+                    <li><a href="/casacampo#arrival">The Arrival</a></li>
                 </ul>
             </div>
             <div class="footer-col">

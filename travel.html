@@ -55,7 +55,7 @@
                 <a href="#destinations" class="hover:text-gold transition-colors">Destinations</a>
                 <a href="#antarctica" class="hover:text-gold transition-colors">Antarctica</a>
                 <a href="#essence" class="hover:text-gold transition-colors">Our Essence</a>
-                <a href="mailto:info@globalmix.online?subject=Luxury Travel Inquiry" class="bg-slate-900 text-white px-8 py-3 rounded-full hover:bg-gold-gradient transition-all duration-300 shadow-sm">Inquire Now</a>
+                <a href="mailto:info@globalmix.network?subject=Luxury Travel Inquiry" class="bg-slate-900 text-white px-8 py-3 rounded-full hover:bg-gold-gradient transition-all duration-300 shadow-sm">Inquire Now</a>
             </div>
             <button class="md:hidden text-slate-800">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -363,17 +363,8 @@
             <hr class="w-20 mx-auto border-gold mb-12">
             <h3 class="text-xl font-light mb-8 text-slate-500">Ready to write your next chapter?</h3>
             
-            <div id="form-success" class="hidden mb-8 p-6 bg-slate-50 border border-gold/20 text-slate-700 rounded-2xl animate-pulse">
-                <p class="font-bold text-gold uppercase tracking-widest text-xs mb-2">Message Prepared</p>
-                <p class="text-sm">Please press "Send" in your email application to connect with our concierge team.</p>
-            </div>
-
-            <form id="leadForm" onsubmit="handleInquiry(event)" class="flex flex-col md:flex-row gap-4 max-w-2xl mx-auto p-2 bg-slate-50 rounded-full border border-slate-100 shadow-sm">
-                <input type="email" id="inquiryEmail" placeholder="Your email address" required class="flex-1 bg-transparent px-8 py-4 rounded-full text-sm focus:outline-none">
-                <button type="submit" id="submitBtn" class="bg-slate-900 text-white px-12 py-4 rounded-full hover:bg-gold-gradient transition-all duration-300 font-bold uppercase text-[10px] tracking-widest whitespace-nowrap">
-                    Request Itinerary
-                </button>
-            </form>
+            <a href="mailto:info@globalmix.network?subject=Travel%20itinerary%20request" class="inline-block bg-slate-900 text-white px-12 py-4 rounded-full font-bold uppercase text-xs tracking-widest">Request itinerary by email</a>
+            <p class="mt-4 text-sm">Send your request to info@globalmix.network.</p>
         </div>
     </section>
 
@@ -416,7 +407,7 @@
                 <div>
                     <h4 class="font-bold uppercase text-[10px] tracking-[0.3em] text-slate-900 mb-8">Contact</h4>
                     <ul class="space-y-4 text-xs text-slate-500 font-light uppercase tracking-widest">
-                        <li class="lowercase tracking-normal"><a href="mailto:info@globalmix.online" class="hover:text-gold transition-colors">info@globalmix.online</a></li>
+                        <li class="lowercase tracking-normal"><a href="mailto:info@globalmix.network" class="hover:text-gold transition-colors">info@globalmix.network</a></li>
                         <li><a href="#" class="hover:text-gold transition-colors">Instagram</a></li>
                         <li><a href="#" class="hover:text-gold transition-colors">LinkedIn</a></li>
                         <li><a href="#" class="hover:text-gold transition-colors">Concierge Team</a></li>
@@ -451,36 +442,6 @@
             observer.observe(section);
         });
 
-        async function handleInquiry(event) {
-            event.preventDefault();
-            const userEmail = document.getElementById('inquiryEmail').value;
-            const submitButton = document.getElementById('submitBtn');
-            const formContainer = document.getElementById('leadForm');
-            const successBox = document.getElementById('form-success');
-
-            submitButton.innerText = "SENDING...";
-            submitButton.disabled = true;
-
-            const scriptURL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
-
-            try {
-                const formData = new URLSearchParams();
-                formData.append('email', userEmail);
-
-                await fetch(scriptURL, { method: 'POST', body: formData });
-
-                formContainer.classList.add('hidden');
-                successBox.classList.remove('hidden');
-                successBox.innerHTML = `
-                    <p class="font-bold text-gold uppercase tracking-widest text-xs mb-2">Request Received</p>
-                    <p class="text-sm">Thank you. A luxury travel consultant will contact you at <b>${userEmail}</b> shortly.</p>
-                `;
-            } catch (error) {
-                console.error('Error!', error.message);
-                submitButton.innerText = "ERROR - TRY AGAIN";
-                submitButton.disabled = false;
-            }
-        }
     </script>
 </body>
 </html>
