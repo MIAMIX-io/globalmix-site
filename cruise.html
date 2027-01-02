@@ -224,7 +224,7 @@
             // Action handler for the inquiry button inside the modal
             const handleTripAction = (e, trip) => {
                 e.preventDefault();
-                const email = "info@globalmix.online";
+                const email = "support@miamix.io";
                 const subject = encodeURIComponent(`Requesting Voyage Details: ${trip.title}`);
                 const body = encodeURIComponent(`Hello Global Mix VIP Team,\n\nPlease send me the full itinerary, suite availability, and details for the "${trip.title}" voyage with ${trip.line}.\n\nThank you!`);
                 const mailtoLink = `mailto:${email}?subject=${subject}&body=${body}`;
@@ -387,7 +387,7 @@
                             <div>
                                 <h5 className="text-[10px] font-bold tracking-[0.5em] uppercase mb-10 text-neutral-400">Consultation</h5>
                                 <p className="text-neutral-500 text-xs mb-8 font-light leading-relaxed">Reach out to our VIP team to design your oceanic experience.</p>
-                                <a href="mailto:info@globalmix.online" className="text-blue-500 font-bold tracking-widest uppercase text-[10px] hover:text-white transition-colors border-b border-blue-500 pb-1">
+                                <a href="mailto:support@miamix.io" className="text-blue-500 font-bold tracking-widest uppercase text-[10px] hover:text-white transition-colors border-b border-blue-500 pb-1">
                                     Contact Us
                                 </a>
                             </div>

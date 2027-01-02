@@ -396,7 +396,7 @@
                 <p style="color: var(--text-mid); font-size: 0.9rem;">Select your dates below. Due to our high exclusivity (max 22 guests), we recommend booking well in advance.</p>
             </div>
 
-            <form id="booking-form" action="mailto:info@casacampo.com.ar" method="post" enctype="text/plain">
+            <form id="booking-form" action="mailto:support@miamix.io" method="post" enctype="text/plain">
                 <div class="booking-grid">
                     <div class="form-group">
                         <label for="checkin">Check-In</label>
@@ -421,13 +421,13 @@
                     </div>
                 </div>
 
-                <p>Send the draft in your email app to info@casacampo.com.ar. Availability is confirmed separately.</p>
+                <p>Send the draft in your email app to support@miamix.io. Availability is confirmed separately.</p>
             </form>
             <script>
                 document.getElementById('booking-form').addEventListener('submit', function (event) {
                     event.preventDefault();
                     const details = Array.from(new FormData(this), ([field, value]) => field + ': ' + value);
-                    location.href = 'mailto:info@casacampo.com.ar?subject=Casa%20Campo%20suites&body=' + encodeURIComponent(details.join('\n'));
+                    location.href = 'mailto:support@miamix.io?subject=Casa%20Campo%20suites&body=' + encodeURIComponent(details.join('\n'));
                 });
             </script>
         </div>
@@ -459,7 +459,7 @@
             <div class="footer-col">
                 <h4>Contact</h4>
                 <ul>
-                    <li><a href="mailto:info@casacampo.com.ar">info@casacampo.com.ar</a></li>
+                    <li><a href="mailto:support@miamix.io">support@miamix.io</a></li>
                     <li><a href="tel:+5493442000000">+54 9 3442 000 000</a></li>
                     <li><a href="#">Instagram</a></li>
                     <li><a href="#">WhatsApp</a></li>
