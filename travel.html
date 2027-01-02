@@ -3,17 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global Mix Travel | Bespoke Luxury Travel & Expeditions</title>
+    <title>GlobalMix Travel | Bespoke Luxury Travel & Expeditions</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@200;300;400;600&display=swap" rel="stylesheet">
     <style>
+        :root { --travel-type: 'Playfair Display', Georgia, serif; }
+        .travel-mark { font: 400 1.65rem/1.1 var(--travel-type); letter-spacing: -.04em; color: #0f172a; }
+        .travel-mark em { color: #795925; }
         body {
             font-family: 'Inter', sans-serif;
             scroll-behavior: smooth;
             -webkit-font-smoothing: antialiased;
         }
         h1, h2, h3, .serif {
-            font-family: 'Playfair Display', serif;
+            font-family: var(--travel-type);
         }
         .bg-gold-gradient {
             background: linear-gradient(135deg, #b89149 0%, #e5c98f 50%, #b89149 100%);
@@ -48,8 +51,7 @@
     <nav class="fixed w-full z-50 nav-glass border-b border-slate-100">
         <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
             <a href="/" aria-label="Global Mix Network home" class="flex flex-col">
-                <span class="text-xl md:text-2xl font-bold tracking-[0.2em] text-slate-800">GLOBAL<span class="text-gold">MIX</span></span>
-                <span class="text-[10px] uppercase tracking-[0.4em] font-light opacity-60">Travel</span>
+                <span class="travel-mark">GlobalMix <em>Travel</em></span>
             </a>
             <div class="hidden md:flex space-x-10 items-center text-[11px] uppercase tracking-[0.2em] font-semibold">
                 <a href="#destinations" class="hover:text-gold transition-colors">Destinations</a>
@@ -74,7 +76,7 @@
         <div class="relative z-10 text-center px-6 max-w-5xl">
             <span class="text-white text-xs md:text-sm letter-spacing-wide uppercase mb-6 block opacity-90 font-light">Hand-Crafted Journeys for the Discerning</span>
             <h1 class="text-5xl md:text-8xl text-white font-bold mb-8 leading-[1.1] tracking-tight">
-                Luxury & <span class="italic font-bold text-[#05080c] drop-shadow-[0_0_15px_rgba(255,255,255,0.7)]">Adventure</span> <br>In Perfect Harmony
+                Luxury & <span class="italic font-normal text-[#f4daaa] drop-shadow-md">Adventure</span> <br>In Perfect Harmony
             </h1>
             <p class="text-white/80 text-lg md:text-2xl mb-12 max-w-3xl mx-auto font-light leading-relaxed">
                 We curate fine, tailor-made itineraries that blend refined elegance with the world’s most daring expeditions.
@@ -105,7 +107,7 @@
                     <span class="text-gold font-semibold tracking-[0.3em] uppercase text-xs block mb-4">Our Essence</span>
                     <h2 class="text-4xl md:text-6xl mb-8 leading-tight">Defining the Art of <span class="italic font-light">Fine Travel</span></h2>
                     <p class="text-slate-500 text-lg md:text-xl leading-relaxed mb-8 font-light">
-                        At Global Mix Travel, we don't just book trips; we architect memories. We believe true luxury lies in the details—those quiet, unhurried moments of awe found in the world's most remote corners, experienced with unparalleled comfort.
+                        At GlobalMix Travel, we don't just book trips; we architect memories. We believe true luxury lies in the details—those quiet, unhurried moments of awe found in the world's most remote corners, experienced with unparalleled comfort.
                     </p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
                         <div>
@@ -372,9 +374,7 @@
         <div class="max-w-7xl mx-auto">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-12 pb-20">
                 <div class="col-span-1 md:col-span-1">
-                    <div class="text-2xl font-bold tracking-[0.2em] text-slate-800 mb-8 uppercase">
-                        GLOBAL<span class="text-gold">MIX</span>
-                    </div>
+                    <div class="travel-mark mb-8">GlobalMix <em>Travel</em></div>
                     <p class="text-slate-400 font-light text-sm leading-relaxed max-w-xs">
                         Defining the intersection of adventure and sophistication. We provide access to the world's most breathtaking experiences.
                     </p>
@@ -416,7 +416,7 @@
             </div>
             
             <div class="pt-10 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center text-[9px] uppercase tracking-[0.3em] text-slate-300 font-bold">
-                <p>© Global Mix Travel · <a href="/">Global Mix Network</a></p>
+                <p>© GlobalMix Travel · <a href="/">Global Mix Network</a></p>
                 <div class="flex space-x-8 mt-6 md:mt-0">
                     <a href="#" class="hover:text-gold transition-colors">Privacy</a>
                     <a href="#" class="hover:text-gold transition-colors">Terms</a>

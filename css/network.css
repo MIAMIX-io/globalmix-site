@@ -5,12 +5,16 @@
   --light: #e5c98f;
   --bronze: #795925;
   --text: #475569;
-  --serif: "Playfair Display", Georgia, serif;
+  --network-type: Inter, Arial, sans-serif;
+  --travel-type: "Playfair Display", Georgia, serif;
+  --club-type: var(--network-type);
+  --club-accent: var(--travel-type);
+  color-scheme: light;
   --space: clamp(64px, 8vw, 120px);
 }
 * { box-sizing: border-box }
 html { scroll-padding-top: 94px }
-body { margin: 0; color: var(--navy); font: 400 16px/1.75 Inter, Arial, sans-serif }
+body { background: #fff; margin: 0; color: var(--navy); font: 400 16px/1.75 Inter, Arial, sans-serif }
 a { color: inherit; text-decoration: none }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 5px }
 .skip { position: fixed; top: -100px; background: white; padding: 10px; z-index: 5 }
@@ -20,9 +24,9 @@ a { color: inherit; text-decoration: none }
 header { background: rgb(255 255 255 / 96%); position: sticky; top: 0; z-index: 3; backdrop-filter: blur(12px); border-bottom: 1px solid #0001 }
 .bar, nav, .bottom, .rail { display: flex; align-items: center; justify-content: space-between }
 .bar { min-height: 84px; flex-wrap: wrap }
-.brand { font: 700 23px/1.1 Inter, Arial, sans-serif; letter-spacing: .19em }
+.brand { font: 800 23px/1.1 var(--network-type); letter-spacing: .19em }
 .brand span { color: var(--gold) }
-.brand small { display: block; font-size: 10px; font-weight: 500; letter-spacing: .5em; text-transform: uppercase; margin-top: 5px }
+.brand small { display: block; font-size: 10px; font-weight: 700; letter-spacing: .5em; text-transform: uppercase; margin-top: 5px }
 nav, button, .label, .btn, .bottom, .line { font: 600 11px/1.5 Inter, Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase }
 nav { gap: clamp(22px, 3vw, 52px) }
 nav a:hover, .line:hover { color: var(--bronze) }
@@ -41,13 +45,21 @@ p { color: var(--text); margin: 22px 0 30px; max-width: 55ch }
 .dark h1, .dark h2, .dark h3, .dark .rail a, .dark .line, .dark .bottom a { color: #fff }
 .dark .label, .rail span, .dark h1 em, .dark h2 em, .dark h3 em { color: var(--light) }
 #hero h1 { text-shadow: 0 2px 18px rgb(0 0 0 / 45%) }
-h1, h2, h3 { font: 400 clamp(40px, 4.7vw, 72px)/1.1 var(--serif); margin: 0; letter-spacing: -.035em }
-h1 { font-size: clamp(68px, 8.7vw, 150px); line-height: 1.04 }
-em { font-weight: 400 }
+h1, h2, h3 { font: 800 clamp(34px, 4.4vw, 68px)/1.08 var(--network-type); margin: 0; letter-spacing: -.035em }
+h1 { text-transform: uppercase; font-size: clamp(62px, 7.4vw, 138px); letter-spacing: -.055em; line-height: 1.04 }
+em { font-weight: inherit; font-style: normal }
+#travel h3 { font: 400 clamp(42px, 5vw, 80px)/1.1 var(--travel-type); letter-spacing: -.035em }
+#travel h3 em { display: block; font-style: italic; color: var(--bronze); font-size: 1.18em }
+#club h2 { font: 700 clamp(34px, 5vw, 78px)/1.12 var(--club-type); letter-spacing: -.045em }
+#club h2 em { font: italic 400 1.25em/1.12 var(--club-accent); letter-spacing: -.03em }
+#club h2 span { text-transform: uppercase }
 .intro p:not(.label) { font-size: clamp(17px, 1.45vw, 22px); max-width: 46ch; line-height: 1.6; margin-block: 26px 36px; text-wrap: balance }
 .rail { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); border-top: 1px solid #ffffff66 }
-.rail a { flex: 1; font: 400 24px var(--serif); padding: 26px 0 }
-.rail span { font: 500 11px Inter, sans-serif; letter-spacing: .1em; margin-right: 12px; vertical-align: middle }
+.rail a { flex: 1; font: 800 22px var(--network-type); padding: 26px 0 }
+.rail a[href="#travel"] { font: italic 400 27px var(--travel-type) }
+.rail a[href="#club"] { font: 700 23px var(--club-type) }
+.rail a[href="#club"] em { font: italic 400 1.16em var(--club-accent) }
+.rail span { font: normal 500 11px Inter, sans-serif; letter-spacing: .1em; margin-right: 12px; vertical-align: middle }
 .dark .rail a:hover, .dark .line:hover, .dark .bottom a:hover { color: var(--light) }
 .statement, #purpose { text-align: center }
 .statement p, #purpose p { margin-inline: auto; max-width: 65ch }
@@ -59,10 +71,13 @@ article, #ecosystem, #purpose { margin-top: var(--space) }
 #club { background: var(--navy) }
 #club .btn { background: linear-gradient(135deg,var(--gold),var(--light),var(--gold)) }
 #club .btn:hover { background: white }
-dl { margin: 42px 0 0; display: grid; grid-template-columns: 40% 1fr; border-bottom: 1px solid #cbd5e1 }
+#ecosystem { color: #0a0f18; background: #fff; padding-block: 12px }
+#ecosystem h2 { color: #0a0f18; text-wrap: balance }
+#ecosystem .label { font-size: 13px; font-weight: 700; letter-spacing: .15em; color: #694910 }
+dl { margin: 36px 0 0; display: grid; grid-template-columns: 40% 1fr; border-bottom: 1px solid #cbd5e1 }
 dt, dd { border-top: 1px solid #cbd5e1; margin: 0; padding: 28px 0 }
-dt { font: 400 clamp(22px, 2vw, 32px) var(--serif) }
-dd { color: var(--text) }
+dt { font: 800 clamp(24px, 2.4vw, 36px)/1.3 var(--network-type); color: #0a0f18; letter-spacing: -.025em }
+dd { color: #1e293b; font-size: clamp(18px, 1.45vw, 21px); font-weight: 500; line-height: 1.6 }
 #purpose p:last-child { margin-bottom: 0 }
 .bottom { margin-top: 80px; padding-top: 32px; gap: 20px; flex-wrap: wrap; border-top: 1px solid #fff4 }
 .bottom a:first-child { margin-right: auto }
@@ -75,12 +90,13 @@ footer .space { padding-bottom: 40px }
   button:not([hidden]) + nav:not(.open) { display: none }
   #hero { min-height: calc(100svh - 73px) }
   h1 em { display: block }
-  h1 { font-size: clamp(55px, 13vw, 100px) }
+  h1 { font-size: clamp(38px, 13vw, 100px) }
 }
 @media (max-width: 740px) {
   .brand { font-size: 19px }
   .label { font-size: 10px; letter-spacing: .18em }
-  .rail a { font-size: 19px; padding: 19px 0 }
+  .rail a[href="#travel"] { font-size: 21px; padding: 19px 0 }
+  .rail a, .rail a[href="#club"] { font-size: 17px; padding: 19px 0 }
   .rail span { display: block; margin: 0 0 5px }
   .split { grid-template-columns: 1fr; gap: 32px }
   #travel img { order: 0 }

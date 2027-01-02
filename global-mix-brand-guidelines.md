@@ -1,17 +1,17 @@
 # Global Mix brand guidelines
 
-Working draft 01 · Network and Travel
+Working draft 02 · Network, Travel and Club
 
-**Global Mix Network is the parent brand.** It brings media, travel and cultural experiences together. Global Mix Travel is a commercial sector where visitors can explore itineraries and make inquiries. A visitor who starts at the homepage should understand the wider business before choosing a destination.
+**Global Mix Network is the parent brand.** It brings media, travel and cultural experiences together. GlobalMix Travel is a commercial sector where visitors can explore itineraries and make inquiries. A visitor who starts at the homepage should understand the wider business before choosing a destination.
 
 ## Brand architecture
 
 | Name | Job | Primary visitor action |
 | --- | --- | --- |
 | Global Mix Network | Introduce the business at `/` using `index.html` | Explore the network or propose a partnership |
-| Global Mix Travel | Sell travel planning and experiences through `/travel.html` | Explore an itinerary or inquire |
+| GlobalMix Travel | Sell travel planning and experiences through `/travel.html` | Explore an itinerary or inquire |
 | Media & partnerships | Describe production, editorial work and campaigns | Send a project brief |
-| Global Mix Club | Introduce the community and events | Ask about membership |
+| GlobalMix Club | Introduce the community and events | Ask about membership |
 | MIAMIX | Explain the Miami roots of the business | Visit MIAMIX |
 | Independent companies | Explain the roles of QILOMBO and ON AIR TV | Identify the right team |
 | Foundation | Explain the education work in Entre Ríos | Learn about the work |
@@ -22,7 +22,7 @@ Personal portfolios, client sites and independent businesses retain their own ty
 
 ## Name and wordmark
 
-Use **Global Mix Network** on first mention, then **the Network**. Use **Global Mix Travel** for the travel business. Preserve **MIAMIX** as one word. The working wordmark follows the Travel page’s existing treatment, with **GLOBAL** in navy, **MIX** in gold and a separate spaced descriptor beneath. Use **NETWORK** on the parent and **TRAVEL** on the sector. Keep the two words separate in accessible names and prose. Existing domain names, slugs and file names keep their original spelling.
+Use **GLOBAL MIX NETWORK** as the parent display name and Global Mix Network in prose. Use **GlobalMix Travel** and **GlobalMix Club** for sector names. Preserve **MIAMIX** as one word. Existing domain names, page anchors, slugs and file names keep their original spelling.
 
 Leave clear space at least the height of the capital G around the lockup. Use a white field or a quiet dark field with white lettering and light gold. Avoid stretching a logo, adding effects or baking text into a photograph.
 
@@ -48,12 +48,24 @@ Start with the visual language of Travel. Pair a full-width photograph with a re
 | Light gold | `#E5C98F` | Italics and small labels on dark sections |
 | Bronze | `#795925` | Small accent text on white |
 
-Use Playfair Display for editorial headings and Inter for navigation, labels and body copy. Fallbacks are Georgia and Arial. On dark backgrounds, set headings explicitly in white with light gold italic accents. Keep navy headings on light backgrounds. Use one italic phrase for emphasis. Reserve tracked uppercase for short labels. Keep paragraphs in sentence case.
+### Signature typography
+
+| Identity | Display treatment | Working fonts |
+| --- | --- | --- |
+| GLOBAL MIX NETWORK | Bold, upright sans serif. Use uppercase for the hero and wordmark. Keep parent headings, company names and media titles entirely sans serif. | Inter 800 with Arial fallback |
+| GlobalMix Travel | Elegant serif with a playful italic flourish on Travel. Keep the supporting words upright and allow room for sweeping letterforms. | Playfair Display regular and italic with Georgia fallback |
+| GlobalMix Club | Pair a strong sans serif name with a slightly larger italic serif Club on the same baseline. | Inter 700 and Playfair Display italic |
+
+Apply the sector styling inside its own feature on the Network homepage. Navigation and paragraphs use Inter for legibility. Reserve tracked uppercase for short labels. Keep headings white on navy and use champagne for emphasis. On white, use dark ink for headings and bronze for small accents.
+
+Keep the independent companies section on opaque white. Use ink names at 24–36 px and 800 weight. Use #1E293B descriptions at 18–21 px and 500 weight. Stack each name above its description on small screens.
+
+The font families are provisional while Adobe Fonts options are under review. In css/network.css use the variables `--network-type`, `--travel-type`, `--club-type` and `--club-accent`. Keep `--travel-type` in travel.html aligned. Confirm that the chosen web project serves the required weights and true italics before changing the font links.
 
 | Element | Desktop | Small screens |
 | --- | --- | --- |
-| Main title | 68–150 px, line height 1.04 | 55–100 px, allow a deliberate break before Network |
-| Section headings | 40–72 px, line height 1.1 | 40 px with natural wrapping |
+| Main title | 62–138 px, line height 1.04 | 38–100 px, allow a deliberate break before Network |
+| Section headings | 34–68 px, line height 1.08 | 34 px with natural wrapping |
 | Body | 16–22 px, line height 1.6–1.75 | At least 16 px |
 | Labels | 11 px, tracking 0.16–0.26 em | 10–11 px, reduce tracking |
 | Content | 1180 px maximum, 6% side margins | One column with 6% side margins |
