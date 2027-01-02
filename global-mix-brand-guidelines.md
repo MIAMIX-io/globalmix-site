@@ -1,6 +1,6 @@
 # Global Mix brand guidelines
 
-Working draft 03 · Network, Travel and Club
+Working draft 04 · Network, Travel and Club
 
 **Global Mix Network is the parent brand.** It brings media, travel and cultural experiences together. GlobalMix Travel is a commercial sector where visitors can explore itineraries and make inquiries. A visitor who starts at the homepage should understand the wider business before choosing a destination.
 
@@ -26,7 +26,7 @@ Use **GLOBAL MIX NETWORK** as the parent display name and Global Mix Network in 
 
 ### Network wordmark
 
-Use the Adobe Fonts Nexa family from `https://use.typekit.net/hwh5uoc.css`. Set **GLOBAL** in Nexa Heavy in navy #0F172A and **MIX** in Nexa Thin in favicon gold #F09000 on the same line. Center **NETWORK** below in navy Nexa Thin at 82% of the top line size with 0.18em tracking. Use the same stack in the masthead and hero. Place it on white or a lightened photograph. Keep the gold specific to the mark. Travel and Club retain their own signatures.
+Use the Adobe Fonts Nexa family from `https://use.typekit.net/hwh5uoc.css`. Set **GLOBAL** in Nexa Heavy in navy #0F172A and **MIX** in Nexa Thin in favicon gold #F09000 on the same line. Center **NETWORK** below in navy Nexa Regular at 82% of the top line size with −0.025em tracking. Use the same stack in the masthead and hero. Place it on white or a lightened photograph. Keep the gold specific to the mark. Travel and Club retain their own signatures.
 
 Leave clear space at least the height of the capital G around the lockup. Avoid stretching a logo, adding effects or baking text into a photograph.
 
@@ -54,15 +54,15 @@ Start with the visual language of Travel. Pair a full-width photograph with a re
 
 ### Signature typography
 
-**Display trial** — Reserve Swordfish Regular from the existing Adobe kit for “One place, three perspectives.” in the Network introduction. Use scale for emphasis and keep its natural weight. This is the only exception to the Network heading style during review.
+On the Network homepage use Commissioner Variable for P1 paragraphs (400), P2 eyebrow labels (600–700) and “Behind the story” (750). Use Nexa Regular for navigation and link buttons. The Adobe web kit maps Nexa Thin to 100, Regular to 500 and Heavy to 800.
 
 | Identity | Display treatment | Working fonts |
 | --- | --- | --- |
-| GLOBAL MIX NETWORK | Bold, upright sans serif. Use uppercase for the hero and wordmark. Keep parent headings, company names and media titles entirely sans serif. | Nexa Heavy and Thin for the wordmark, Inter 800 for editorial headings |
+| GLOBAL MIX NETWORK | Bold, upright sans serif. Use uppercase for the hero and wordmark. Keep parent headings, company names and media titles entirely sans serif. | Nexa Heavy, Thin and Regular for the wordmark, Inter 800 for other editorial headings |
 | GlobalMix Travel | Elegant serif with a playful italic flourish on Travel. Keep the supporting words upright and allow room for sweeping letterforms. | Playfair Display regular and italic with Georgia fallback |
 | GlobalMix Club | Pair a strong sans serif name with a slightly larger italic serif Club on the same baseline. | Inter 700 and Playfair Display italic |
 
-Apply the sector styling inside its own feature on the Network homepage. Navigation and paragraphs use Inter for legibility. Reserve tracked uppercase for short labels. Keep headings white on navy and use champagne for emphasis. On white, use dark ink for headings and bronze for small accents.
+Apply the sector styling inside its own feature on the Network homepage. Reserve tracked uppercase for short labels. Keep headings white on navy and use champagne for emphasis. On white, use dark ink for headings and bronze for small accents.
 
 Keep the independent companies section on opaque white. Use ink names at 24–36 px and 800 weight. Use #1E293B descriptions at 18–21 px and 500 weight. Stack each name above its description on small screens.
 
@@ -77,7 +77,7 @@ Nexa is the selected Network wordmark family. The sector fonts remain provisiona
 | Content | 1180 px maximum, 6% side margins | One column with 6% side margins |
 | Section spacing | 8vw up to 120 px | At least 64 px |
 
-Keep body copy near 55–65 characters per line. Use rounded image corners up to 24 px within a spread. Full-width images run to the edge. Favor one pill-shaped primary action and simple underlined secondary links. Use original photography or cleared assets. Check crops at both breakpoints, especially faces and horizon lines.
+Keep body copy near 55–65 characters per line. Use rounded image corners up to 24 px within a spread. Full-width images run to the edge. Favor one pill-shaped primary action and simple underlined secondary links. Use a shallow raised edge on primary buttons, lift on hover and compress on press. Secondary links use a lighter shadow. Allow one 8 ms pulse for supported touch clicks. Respect reduced motion by disabling transforms and vibration. Use original photography or cleared assets. Check crops at both breakpoints, especially faces and horizon lines.
 
 ## Editorial voice
 

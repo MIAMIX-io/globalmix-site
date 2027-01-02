@@ -116,6 +116,13 @@
     </div>
   </footer>
   <script>
+    // Only provide a brief pulse for a completed touch activation.
+    document.addEventListener('click', event => {
+      if (event.pointerType !== 'touch' || !event.target.closest('a[href], button')) return
+      if (typeof navigator.vibrate === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        navigator.vibrate(8)
+      }
+    })
     const menu = document.querySelector('header button')
     const links = document.getElementById('links')
     function toggleMenu(open) {
