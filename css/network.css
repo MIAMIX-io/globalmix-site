@@ -33,12 +33,14 @@ button { display: none; background: transparent; border: none; padding: 14px 0 1
 .btn:hover, .dark .btn:hover { background: var(--light); color: var(--ink) }
 #hero { position: relative; isolation: isolate; min-height: calc(100svh - 85px); display: grid; align-items: center }
 #hero img, #hero::before { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2 }
-#hero::before { content: ""; z-index: -1; background: linear-gradient(180deg,#05111b88,#05111ba8 50%,#050d19e6) }
+#hero::before { content: ""; z-index: -1; background: linear-gradient(180deg,#05111b88,#05111bbb 50%,#050d19e6) }
 .intro { padding: 74px 6% 124px }
 p { color: var(--text); margin: 22px 0 30px; max-width: 55ch }
 .label { color: var(--bronze); letter-spacing: .26em; margin: 0 0 22px }
 .dark p { color: #eef2f7; margin-inline: auto }
-.dark .label, .rail span, #hero em { color: var(--light) }
+.dark h1, .dark h2, .dark h3, .dark .rail a, .dark .line, .dark .bottom a { color: #fff }
+.dark .label, .rail span, .dark h1 em, .dark h2 em, .dark h3 em { color: var(--light) }
+#hero h1 { text-shadow: 0 2px 18px rgb(0 0 0 / 45%) }
 h1, h2, h3 { font: 400 clamp(40px, 4.7vw, 72px)/1.1 var(--serif); margin: 0; letter-spacing: -.035em }
 h1 { font-size: clamp(68px, 8.7vw, 150px); line-height: 1.04 }
 em { font-weight: 400 }
@@ -46,7 +48,7 @@ em { font-weight: 400 }
 .rail { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); border-top: 1px solid #ffffff66 }
 .rail a { flex: 1; font: 400 24px var(--serif); padding: 26px 0 }
 .rail span { font: 500 11px Inter, sans-serif; letter-spacing: .1em; margin-right: 12px; vertical-align: middle }
-.rail a:hover, .dark .line:hover, .bottom a:hover { color: var(--light) }
+.dark .rail a:hover, .dark .line:hover, .dark .bottom a:hover { color: var(--light) }
 .statement, #purpose { text-align: center }
 .statement p, #purpose p { margin-inline: auto; max-width: 65ch }
 .split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8% }

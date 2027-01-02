@@ -13,7 +13,7 @@ Working draft 01 · Network and Travel
 | Media & partnerships | Describe production, editorial work and campaigns | Send a project brief |
 | Global Mix Club | Introduce the community and events | Ask about membership |
 | MIAMIX | Explain the Miami roots of the business | Visit MIAMIX |
-| Independent companies | Explain the roles of QILOMBO, ON AIR TV and Import US Trading Corp | Identify the right team |
+| Independent companies | Explain the roles of QILOMBO and ON AIR TV | Identify the right team |
 | Foundation | Explain the education work in Entre Ríos | Learn about the work |
 
 Media and Club are proposed navigation categories drawn from the existing homepage. Only Travel has been confirmed here as a revenue sector. A link to a company or a hosted page does not establish ownership, endorsement or membership in the Network.
@@ -48,7 +48,7 @@ Start with the visual language of Travel. Pair a full-width photograph with a re
 | Light gold | `#E5C98F` | Italics and small labels on dark sections |
 | Bronze | `#795925` | Small accent text on white |
 
-Use Playfair Display for editorial headings and Inter for navigation, labels and body copy. Fallbacks are Georgia and Arial. Use one italic phrase for emphasis. Reserve tracked uppercase for short labels. Keep paragraphs in sentence case.
+Use Playfair Display for editorial headings and Inter for navigation, labels and body copy. Fallbacks are Georgia and Arial. On dark backgrounds, set headings explicitly in white with light gold italic accents. Keep navy headings on light backgrounds. Use one italic phrase for emphasis. Reserve tracked uppercase for short labels. Keep paragraphs in sentence case.
 
 | Element | Desktop | Small screens |
 | --- | --- | --- |
